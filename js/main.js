@@ -375,7 +375,7 @@
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.textContent = originalLabel || "Send Message";
+        submitButton.innerHTML = originalLabel || "Send Message";
         submitButton.style.opacity = "1";
       }
     }
