@@ -116,7 +116,7 @@ class handler(BaseHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/json')
                 self.end_headers()
-                self.wfile.write(json.dumps({"ok": True, "message": "Message sent. I will get back to you soon."}).encode())
+                self.wfile.write(json.dumps({"ok": True, "message": "Thank you for reaching out! Your message has been sent successfully. Nikhil will get back to you soon."}).encode())
             else:
                 self.send_response(503)
                 self.send_header('Content-Type', 'application/json')

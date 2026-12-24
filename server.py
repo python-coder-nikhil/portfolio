@@ -193,7 +193,7 @@ class ContactHandler(SimpleHTTPRequestHandler):
 
         ok, message = send_contact_email(fields)
         if ok:
-            self.send_json(200, {"ok": True, "message": "Message sent. I will get back to you soon."})
+            self.send_json(200, {"ok": True, "message": "Thank you for reaching out! Your message has been sent successfully. Nikhil will get back to you soon."})
         else:
             self.send_json(503, {"ok": False, "error": message})
 

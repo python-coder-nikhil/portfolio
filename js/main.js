@@ -328,7 +328,7 @@
       }
 
       if (response.ok && data.ok) {
-        setStatus(data.message || "Message sent.", "success");
+        setStatus(data.message || "Thank you for reaching out! Your message has been sent successfully. Nikhil will get back to you soon.", "success");
         form.reset();
       } else {
         setStatus("Couldn't reach the contact service — opening your email app instead.", "error");
