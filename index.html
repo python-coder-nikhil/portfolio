@@ -1,0 +1,2072 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nikhil Sharma | Python Backend Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Nikhil Sharma, a Python Backend Developer with 4+ years of experience building scalable Django, FastAPI, REST API, PostgreSQL, Redis, AWS, and automation systems."
+    />
+    <meta
+      name="keywords"
+      content="Python Backend Developer, Django, FastAPI, REST APIs, PostgreSQL, Redis, AWS, Docker, Webhooks, SaaS Backend"
+    />
+    <meta name="author" content="Nikhil Sharma" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#060a14" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Nikhil Sharma | Python Backend Developer"
+    />
+    <meta
+      property="og:description"
+      content="Scalable backend systems, high-performance APIs, SaaS platforms, and automation pipelines built with Python, Django, FastAPI, PostgreSQL, Redis, and AWS."
+    />
+    <meta property="og:image" content="https://nikhil-sharma.vercel.app/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://nikhil-sharma.vercel.app" />
+    <link rel="canonical" href="https://nikhil-sharma.vercel.app" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Nikhil Sharma | Python Backend Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Backend systems, APIs, SaaS platforms, and automation pipelines built with Python, Django, FastAPI, PostgreSQL, Redis, and AWS."
+    />
+    <meta name="twitter:image" content="https://nikhil-sharma.vercel.app/assets/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nikhil Sharma",
+        "jobTitle": "Python Backend Developer",
+        "description": "Python Backend Developer with 4+ years of experience building scalable Django, FastAPI, REST API, PostgreSQL, Redis, AWS, and automation systems.",
+        "url": "https://nikhil-sharma.vercel.app",
+        "email": "mailto:ns998011@gmail.com",
+        "telephone": "+91-70009-88644",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New Delhi",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/nikhil-sharma-286b6221b",
+          "https://github.com/python-coder-nikhil"
+        ],
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Maharana Pratap College of Technology, Gwalior" },
+          { "@type": "EducationalOrganization", "name": "Govt Polytechnic College, Bhind" }
+        ],
+        "knowsAbout": [
+          "Python", "Django", "Django REST Framework", "FastAPI", "Flask",
+          "PostgreSQL", "MySQL", "Redis", "MongoDB", "Celery", "RabbitMQ",
+          "AWS", "Docker", "Linux", "Nginx", "REST APIs", "WebSockets",
+          "WhatsApp Business API", "Webhooks", "Playwright", "Selenium",
+          "RAG", "LangChain", "Git", "GitHub Actions"
+        ]
+      }
+    </script>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="assets/favicon-64.png"
+      type="image/png"
+      sizes="64x64"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = { corePlugins: { preflight: false } };
+    </script>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio-theme");
+          if (!theme)
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta)
+            meta.setAttribute(
+              "content",
+              theme === "light" ? "#f7f9ff" : "#060a14",
+            );
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/futuristic.css" />
+    <link rel="stylesheet" href="css/deep-dive.css" />
+    <noscript
+      ><style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true">
+      <span id="scrollProgress"></span>
+    </div>
+
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path
+            d="M20 6 9 17l-5-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24">
+          <rect
+            x="3"
+            y="5"
+            width="18"
+            height="14"
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="m3 7 9 6 9-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24">
+          <path
+            d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24">
+          <path
+            d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle
+            cx="12"
+            cy="10"
+            r="3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+          <path
+            d="M5 12h14M13 6l6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24">
+          <path
+            d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24">
+          <path
+            d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+          <path
+            d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-db" viewBox="0 0 24 24">
+          <ellipse
+            cx="12"
+            cy="5"
+            rx="8"
+            ry="3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </symbol>
+        <symbol id="icon-cloud" viewBox="0 0 24 24">
+          <path
+            d="M17.5 19H6.5a4.5 4.5 0 1 1 .9-8.9 6 6 0 0 1 11.5 1.5A4 4 0 0 1 17.5 19Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-bolt" viewBox="0 0 24 24">
+          <path
+            d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24">
+          <path
+            d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="m9 12 2 2 4-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="12"
+            r="9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </symbol>
+        <symbol id="icon-terminal" viewBox="0 0 24 24">
+          <rect
+            x="3"
+            y="4"
+            width="18"
+            height="16"
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="m7 9 3 3-3 3m5 0h5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-server" viewBox="0 0 24 24">
+          <rect
+            x="4"
+            y="4"
+            width="16"
+            height="7"
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <rect
+            x="4"
+            y="13"
+            width="16"
+            height="7"
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M8 7.5h.01M8 16.5h.01"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="12"
+            r="4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+          <path
+            d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-snake" viewBox="0 0 64 64">
+          <path
+            d="M15 45c7-2 9-10 16-10s9 8 15 4c4-3 4-9 0-12"
+            fill="none"
+            stroke="#ffd43b"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <circle cx="45" cy="24" r="7" fill="#ffd43b" />
+          <circle cx="47" cy="23" r="2" fill="#0b1020" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="Nikhil Sharma home">
+          <span class="brand-mark"
+            ><svg class="icon"><use href="#icon-snake" /></svg
+          ></span>
+          <span class="brand-text">Nikhil <span>Sharma</span></span>
+        </a>
+        <nav
+          class="primary-nav"
+          id="primaryNav"
+          aria-label="Primary navigation"
+        >
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#engineering">Engineering</a>
+          <a href="#impact">Impact</a>
+          <a href="#contact">Contact</a>
+          <a
+            class="nav-resume"
+            href="resume.pdf"
+            download
+            style="text-decoration: none; color: #000"
+            >Resume</a
+          >
+        </nav>
+        <div class="nav-actions">
+          <span class="nav-status"><i aria-hidden="true"></i>Open to work</span>
+          <button class="kbd-btn" id="kbdHelp" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+          >
+            <svg class="icon icon-sun"><use href="#icon-sun" /></svg>
+            <svg class="icon icon-moon"><use href="#icon-moon" /></svg>
+          </button>
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="primaryNav"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero fx-hero" aria-labelledby="heroTitle">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="hero-kicker">
+              <span class="pulse-dot" aria-hidden="true"></span> Python Backend
+              Developer · 4+ Years
+            </p>
+            <p class="hire-badge" role="status">
+              <span class="hire-dot" aria-hidden="true"></span> Available for
+              Hire
+            </p>
+            <h1 id="heroTitle">Nikhil Sharma</h1>
+            <p class="hero-headline">
+              <span>Building Scalable Backend Systems</span
+              ><span>APIs · SaaS · Automation · Cloud.</span>
+            </p>
+            <p class="hero-lead">
+              I design and build production-grade backend services: high-throughput
+              APIs, multi-tenant SaaS platforms, messaging infrastructure, and
+              automation pipelines — with Python, Django, FastAPI, PostgreSQL,
+              Redis, and AWS.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects"
+                >Explore My Work
+                <svg class="icon"><use href="#icon-arrow" /></svg
+              ></a>
+              <a class="btn btn-secondary" href="#contact">Let's Connect</a>
+              <a class="btn btn-ghost" href="resume.pdf" download
+                ><svg class="icon"><use href="#icon-download" /></svg> Resume</a
+              >
+            </div>
+            <div class="hero-stats" aria-label="Key highlights">
+              <div><strong>4+</strong><span>Years of Experience</span></div>
+              <div>
+                <strong>100K+</strong><span>WhatsApp messages processed daily</span>
+              </div>
+              <div><strong>45%</strong><span>API latency improvement</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="terminal-card fx-terminal">
+              <div class="terminal-bar">
+                <span></span><span></span><span></span>
+                <p>nikhil@backend: portfolio</p>
+              </div>
+              <div class="fx-term-body">
+                <div
+                  class="fx-term-output"
+                  id="fxTermOutput"
+                  aria-live="polite"
+                ></div>
+                <form class="fx-term-input-row">
+                  <span class="fx-term-prompt" aria-hidden="true">❯</span>
+                  <input
+                    class="fx-term-input"
+                    id="fxTermInput"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="type help"
+                    aria-label="Portfolio terminal command"
+                  />
+                </form>
+              </div>
+              <div class="terminal-status">
+                <span class="pulse-dot"></span> django • fastapi • postgres •
+                redis • aws
+              </div>
+            </div>
+            <div class="fx-arch" aria-hidden="true">
+              <svg
+                viewBox="0 0 360 132"
+                role="img"
+                aria-label="Backend architecture flow"
+              >
+                <rect
+                  class="node"
+                  x="8"
+                  y="46"
+                  width="86"
+                  height="40"
+                  rx="12"
+                />
+                <text x="22" y="70">Clients</text>
+                <rect
+                  class="node-alt"
+                  x="122"
+                  y="18"
+                  width="96"
+                  height="34"
+                  rx="12"
+                />
+                <text x="136" y="40">API Gateway</text>
+                <rect
+                  class="node-alt"
+                  x="122"
+                  y="80"
+                  width="96"
+                  height="34"
+                  rx="12"
+                />
+                <text x="136" y="102">Services</text>
+                <rect
+                  class="node"
+                  x="246"
+                  y="18"
+                  width="96"
+                  height="34"
+                  rx="12"
+                />
+                <text x="260" y="40">PostgreSQL</text>
+                <rect
+                  class="node"
+                  x="246"
+                  y="80"
+                  width="105"
+                  height="34"
+                  rx="12"
+                />
+                <text x="260" y="102">Redis/RabbitMQ</text>
+                <path class="link" d="M94 66 C112 66 112 35 122 35" />
+                <path class="link link-alt" d="M94 66 C112 66 112 97 122 97" />
+                <path class="link" d="M218 35 H246" />
+                <path class="link link-alt" d="M218 97 H246" />
+              </svg>
+            </div>
+            <div class="float-chip chip-top">
+              <svg class="icon"><use href="#icon-shield" /></svg> JWT + RBAC
+            </div>
+            <div class="float-chip chip-bottom">
+              <svg class="icon"><use href="#icon-cloud" /></svg> AWS Ready
+            </div>
+          </div>
+        </div>
+        <span class="fx-float">Django</span><span class="fx-float">FastAPI</span
+        ><span class="fx-float">PostgreSQL · Redis</span
+        ><span class="fx-float">AWS · Docker</span>
+      </section>
+
+      <div class="tech-marquee" aria-hidden="true">
+        <div class="tech-marquee-track">
+          <div class="tech-marquee-group">
+            <span>Python</span><i>✦</i><span>Django</span><i>✦</i><span>Django REST Framework</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Flask</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>MySQL</span><i>✦</i><span>Redis</span><i>✦</i><span>MongoDB</span><i>✦</i><span>Celery</span><i>✦</i><span>RabbitMQ</span><i>✦</i><span>REST APIs</span><i>✦</i><span>JWT · RBAC</span><i>✦</i><span>AWS</span><i>✦</i><span>Docker</span><i>✦</i><span>Linux · Nginx</span><i>✦</i><span>GitHub Actions</span><i>✦</i><span>WhatsApp Business API</span><i>✦</i><span>Webhooks · WebSockets</span><i>✦</i><span>Playwright · Selenium</span><i>✦</i><span>RAG · pgvector</span><i>✦</i><span>LangChain</span><i>✦</i><span>Swagger / OpenAPI</span><i>✦</i>
+          </div>
+          <div class="tech-marquee-group">
+            <span>Python</span><i>✦</i><span>Django</span><i>✦</i><span>Django REST Framework</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Flask</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>MySQL</span><i>✦</i><span>Redis</span><i>✦</i><span>MongoDB</span><i>✦</i><span>Celery</span><i>✦</i><span>RabbitMQ</span><i>✦</i><span>REST APIs</span><i>✦</i><span>JWT · RBAC</span><i>✦</i><span>AWS</span><i>✦</i><span>Docker</span><i>✦</i><span>Linux · Nginx</span><i>✦</i><span>GitHub Actions</span><i>✦</i><span>WhatsApp Business API</span><i>✦</i><span>Webhooks · WebSockets</span><i>✦</i><span>Playwright · Selenium</span><i>✦</i><span>RAG · pgvector</span><i>✦</i><span>LangChain</span><i>✦</i><span>Swagger / OpenAPI</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="about" aria-labelledby="aboutTitle">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">About Me</p>
+            <h2 id="aboutTitle">
+              Python Backend Developer with 4+ years of professional experience
+            </h2>
+            <p>
+              My work focuses on dependable backend software: clear API boundaries,
+              observable failure handling, secure integrations, and database performance.
+            </p>
+          </div>
+          <div class="about-grid">
+            <div class="about-visual reveal">
+              <div class="avatar-card">
+                <div class="avatar">
+                  <span>NS</span
+                  ><svg class="icon"><use href="#icon-snake" /></svg>
+                </div>
+                <div class="avatar-meta">
+                  <strong>Nikhil Sharma</strong>
+                  <span>Python • Django • FastAPI • AWS</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <strong>12+</strong
+                ><span>Projects documented in this portfolio</span>
+              </div>
+              <div class="mini-card">
+                <strong>3</strong
+                ><span>Certifications listed below</span>
+              </div>
+            </div>
+            <div class="about-copy reveal">
+              <p>
+                I’m a Python Backend Developer with 4+ years of professional
+                experience designing and maintaining production-level backend
+                applications. My work spans API design, distributed systems,
+                data pipelines, cloud infrastructure, and third-party integrations.
+              </p>
+              <p>
+                I’ve built SaaS platforms, messaging infrastructure, civic engagement
+                portals, AI-powered automation tools, and browser-based workflow
+                products. I care about clean architecture, secure APIs, database
+                performance, and deployment pipelines that let teams ship with
+                confidence.
+              </p>
+              <ul class="highlight-list">
+                <li>
+                  <svg class="icon"><use href="#icon-check" /></svg
+                  ><span
+                    ><strong>API design:</strong> multi-tenant REST APIs with
+                    secure authentication, role-based access, and clear
+                    endpoint contracts.</span
+                  >
+                </li>
+                <li>
+                  <svg class="icon"><use href="#icon-check" /></svg
+                  ><span
+                    ><strong>Messaging &amp; integrations:</strong> high-volume
+                    campaign delivery, webhook ingestion, and third-party
+                    provider abstractions.</span
+                  >
+                </li>
+                <li>
+                  <svg class="icon"><use href="#icon-check" /></svg
+                  ><span
+                    ><strong>Performance &amp; reliability:</strong> query
+                    optimisation, indexing, Redis caching, async workers, and
+                    production latency reduction.</span
+                  >
+                </li>
+                <li>
+                  <svg class="icon"><use href="#icon-check" /></svg
+                  ><span
+                    ><strong>Cloud &amp; automation:</strong> AWS deployments,
+                    Docker, CI/CD pipelines, web scraping, and AI-assisted
+                    workflows.</span
+                  >
+                </li>
+              </ul>
+              <div class="credential-list">
+                <div class="credential-item">
+                  <span>Education</span><strong>3-Year Diploma in Computer Science &amp; Engineering</strong
+                  ><small>Govt Polytechnic College, Bhind, Madhya Pradesh, India · 2016-2019</small>
+                </div>
+                <div class="credential-item">
+                  <span>Education</span><strong>B.Tech Computer Science &amp; Engineering</strong
+                  ><small>Maharana Pratap College of Technology, Gwalior, Madhya Pradesh, India · 2019-2022</small>
+                </div>
+                <div class="credential-item">
+                  <span>Certification</span
+                  ><strong>Python Full-Stack Development Certification</strong
+                  ><small>Pentagon Space, Bangalore, India · May 2022</small>
+                </div>
+                <div class="credential-item">
+                  <span>Certification</span
+                  ><strong>AWS Cloud Quest: Cloud Practitioner</strong
+                  ><small>AWS Training Badge · Oct 2026</small>
+                </div>
+                <div class="credential-item">
+                  <span>Certification</span
+                  ><strong>Claude Certified Developer - Foundations</strong
+                  ><small>Anthropic · Dec 2026</small>
+                </div>
+                <div class="credential-item">
+                  <span>Location</span><strong>New Delhi, India</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section-alt"
+        id="skills"
+        aria-labelledby="skillsTitle"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Engineering Stack</p>
+            <h2 id="skillsTitle">
+              Technologies I use to build production backend systems
+            </h2>
+            <p>
+              Python-first engineering across APIs, databases, cloud
+              infrastructure, third-party integrations, and automation.
+            </p>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card reveal fx-card-glow">
+              <div class="skill-icon">
+                <svg class="icon"><use href="#icon-code" /></svg>
+              </div>
+              <h3>Languages</h3>
+              <div class="chips">
+                <span>Python</span><span>SQL</span><span>JavaScript</span>
+              </div>
+            </article>
+            <article class="skill-card reveal fx-card-glow">
+              <div class="skill-icon">
+                <svg class="icon"><use href="#icon-terminal" /></svg>
+              </div>
+              <h3>Backend</h3>
+              <div class="chips">
+                <span>Django</span><span>Django REST Framework</span
+                ><span>FastAPI</span><span>Flask</span><span>REST APIs</span
+                ><span>Celery</span><span>RabbitMQ</span>
+              </div>
+            </article>
+            <article class="skill-card reveal fx-card-glow">
+              <div class="skill-icon">
+                <svg class="icon"><use href="#icon-db" /></svg>
+              </div>
+              <h3>Databases</h3>
+              <div class="chips">
+                <span>PostgreSQL</span><span>MySQL</span><span>Redis</span
+                ><span>SQLite</span><span>MongoDB</span>
+              </div>
+            </article>
+            <article class="skill-card reveal fx-card-glow">
+              <div class="skill-icon">
+                <svg class="icon"><use href="#icon-cloud" /></svg>
+              </div>
+              <h3>Cloud & DevOps</h3>
+              <div class="chips">
+                <span>AWS EC2</span><span>S3</span><span>RDS</span
+                ><span>SES</span><span>Docker</span><span>Linux</span
+                ><span>Nginx</span><span>Gunicorn</span
+                ><span>GitHub Actions</span>
+              </div>
+            </article>
+            <article class="skill-card reveal fx-card-glow">
+              <div class="skill-icon">
+                <svg class="icon"><use href="#icon-globe" /></svg>
+              </div>
+              <h3>Integrations</h3>
+              <div class="chips">
+                <span>WhatsApp Business API</span><span>Amazon SES</span
+                ><span>Webhooks</span><span>Firebase FCM</span
+                ><span>WebSockets</span><span>Third-Party APIs</span>
+              </div>
+            </article>
+            <article class="skill-card reveal fx-card-glow">
+              <div class="skill-icon">
+                <svg class="icon"><use href="#icon-bolt" /></svg>
+              </div>
+              <h3>AI & Automation</h3>
+              <div class="chips">
+                <span>Playwright</span><span>Selenium</span
+                ><span>BeautifulSoup</span><span>RAG Pipelines</span
+                ><span>pgvector</span><span>Ollama</span
+                ><span>Hugging Face</span><span>LangChain</span>
+              </div>
+            </article>
+            <article class="skill-card reveal fx-card-glow">
+              <div class="skill-icon">
+                <svg class="icon"><use href="#icon-server" /></svg>
+              </div>
+              <h3>Tools</h3>
+              <div class="chips">
+                <span>Git</span><span>GitHub</span><span>Postman</span
+                ><span>VS Code</span><span>pytest</span
+                ><span>Swagger/OpenAPI</span>
+              </div>
+            </article>
+          </div>
+          <div class="tech-flow reveal" aria-label="Core backend flow">
+            <span>Python</span><i>→</i><span>Django / FastAPI</span><i>→</i
+            ><span>REST APIs</span><i>→</i><span>PostgreSQL / Redis</span
+            ><i>→</i><span>AWS / Docker</span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="experience"
+        aria-labelledby="experienceTitle"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Professional Experience</p>
+            <h2 id="experienceTitle">
+              Where I have worked and what I built
+            </h2>
+            <p>
+              Backend development across SaaS platforms, messaging
+              infrastructure, automation systems, and customer-facing
+              applications.
+            </p>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <div>
+                    <h3>Python Developer</h3>
+                    <p class="company">ITSolution4India · New Delhi, India</p>
+                  </div>
+                  <div class="timeline-meta">
+                    <span class="current-badge">Current</span
+                    ><time datetime="2025-10">Oct 2025 — Present</time>
+                  </div>
+                </div>
+                <ul class="bullet-list">
+                  <li>
+                    Architected and shipped production REST APIs across
+                    multiple SaaS products using Django, FastAPI, DRF, and
+                    PostgreSQL, with Swagger/OpenAPI documentation.
+                  </li>
+                  <li>
+                    Built a high-volume WhatsApp Business platform on Meta's
+                    Cloud API for campaign delivery at scale.
+                  </li>
+                  <li>
+                    Engineered webhook-driven pipelines with Celery, RabbitMQ,
+                    and Redis for real-time delivery tracking and campaign
+                    analytics.
+                  </li>
+                  <li>
+                    Improved PostgreSQL performance on high-traffic endpoints
+                    through indexing and query optimization.
+                  </li>
+                  <li>
+                    Implemented JWT authentication, RBAC, automated
+                    workflows, and CI/CD pipelines with GitHub Actions.
+                  </li>
+                </ul>
+                <div class="chips">
+                  <span>Django</span><span>FastAPI</span><span>PostgreSQL</span
+                  ><span>Redis</span><span>Celery</span><span>RabbitMQ</span
+                  ><span>AWS</span><span>Docker</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <div>
+                    <h3>Junior Web Developer</h3>
+                    <p class="company">
+                      Gaurish Technologies Pvt Ltd · Gwalior, India
+                    </p>
+                  </div>
+                  <div class="timeline-meta">
+                    <time datetime="2023-06">Jun 2023 — Sep 2025</time>
+                  </div>
+                </div>
+                <ul class="bullet-list">
+                  <li>
+                    Developed and maintained web applications end-to-end
+                    using Python, Django, JavaScript, MySQL, HTML, and CSS.
+                  </li>
+                  <li>
+                    Built backend modules and REST APIs for customer-facing
+                    and internal business tools.
+                  </li>
+                  <li>
+                    Automated large-scale data extraction and browser
+                    workflows with Playwright, Selenium, and BeautifulSoup.
+                  </li>
+                  <li>
+                    Delivered custom admin dashboards, reporting modules, user
+                    management, and third-party API integrations.
+                  </li>
+                  <li>
+                    Optimized MySQL schemas, queries, and indexing; added
+                    validation layers and error-handling middleware.
+                  </li>
+                </ul>
+                <div class="chips">
+                  <span>Python</span><span>Django</span><span>MySQL</span
+                  ><span>JavaScript</span><span>Playwright</span
+                  ><span>Selenium</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section-alt"
+        id="projects"
+        aria-labelledby="projectsTitle"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Featured Projects</p>
+            <h2 id="projectsTitle">
+              Real-world backend projects
+            </h2>
+            <p>
+              A selection of backend platforms and automation pipelines focused
+              on reliability, scale, integrations, and measurable business
+              impact.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">01</span>
+                <h3>WhatsApp, SMS & RCS Communication SaaS Platform</h3>
+              </div>
+              <p class="project-desc">
+                A business messaging platform that helps teams send and track WhatsApp, SMS, RCS,
+                and email campaigns automatically.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>
+                    Asynchronous campaign execution across WhatsApp, SMS, RCS,
+                    and email providers.
+                  </li>
+                  <li>
+                    AI-assisted custom template spam/risk checks before campaign
+                    send.
+                  </li>
+                  <li>
+                    Idempotent webhook processing and duplicate-event
+                    protection.
+                  </li>
+                  <li>
+                    Rate limiting, retries, circuit breakers, and failure
+                    recovery.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Campaign management, WhatsApp/SMS/RCS templates, AI template
+                  moderation, contact lists, delivery reporting, credit usage,
+                  provider abstraction, and tenant-isolated messaging pipelines.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> automated communication workflows and
+                reduced manual operational effort by 80%.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>Django</span><span>DRF</span
+                ><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span
+                ><span>RabbitMQ</span><span>Celery</span><span>RCS</span
+                ><span>AI Moderation</span><span>Docker</span
+                ><span>WebSockets</span>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">02</span>
+                <h3>Bulk Email Marketing SaaS Platform</h3>
+              </div>
+              <p class="project-desc">
+                A bulk email platform that helps marketing teams send large campaigns,
+                track engagement, and control sending costs.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>
+                    Queued bulk delivery with AWS SES/Postfix-style provider
+                    abstraction.
+                  </li>
+                  <li>
+                    Campaign scheduling, recipient segmentation, and send-rate
+                    controls.
+                  </li>
+                  <li>
+                    Open/click tracking, bounce handling, and credit management.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Campaign builder, template management, audience uploads,
+                  delivery analytics, suppression handling, and usage metering.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> automates large-scale email operations
+                while protecting sender reputation and controlling costs.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>Django/DRF</span><span>FastAPI</span
+                ><span>MySQL/PostgreSQL</span><span>AWS SES</span
+                ><span>Postfix</span><span>Redis</span><span>Celery</span>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">03</span>
+                <h3>Outbound & Inbound Calling Infrastructure</h3>
+              </div>
+              <p class="project-desc">
+                Phone infrastructure for outbound calling campaigns and inbound support routing,
+                with custom IVR flows and agent handoff.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>
+                    Multi-tenant architecture for isolated calling environments.
+                  </li>
+                  <li>Call lifecycle management and telephony integration.</li>
+                  <li>
+                    Custom IVR/flow-builder logic, voice playback, recording,
+                    and agent handoff reliability.
+                  </li>
+                  <li>Containerized services for scalable deployment.</li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Tenant routing, outbound campaigns, inbound IVR menus, custom
+                  voice prompts, recording playback, agent call options, custom
+                  flow builder, status webhooks, retry handling, and operational
+                  controls.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> supports automated outbound campaigns
+                and inbound customer support/IVR workflows for multiple clients.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>FastAPI</span><span>Asterisk</span
+                ><span>SIP</span><span>IVR</span><span>Voice</span
+                ><span>Flow Builder</span><span>Docker</span>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">04</span>
+                <h3>Django Wallet-Based Session Billing System</h3>
+              </div>
+              <p class="project-desc">
+                Session billing system with wallet ledger transactions,
+                per-minute usage tracking, and duplicate-deduction protection.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>Wallet ledger design for accurate balance tracking.</li>
+                  <li>
+                    Per-minute session billing with concurrent usage handling.
+                  </li>
+                  <li>Idempotent deductions to prevent duplicate charges.</li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Wallet top-ups, session metering, transaction history, balance
+                  guards, and auditable ledger entries.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> reliable usage-based billing for
+                session-driven products.
+              </p>
+              <div class="chips">
+                <span>Django REST Framework</span><span>PostgreSQL</span
+                ><span>Wallet Ledger</span><span>JWT</span>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">05</span>
+                <h3>Webhook Automation & Integration System</h3>
+              </div>
+              <p class="project-desc">
+                Event-driven integration layer for webhook ingestion, entity
+                matching, idempotency, security, and reliable error handling.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>Secure webhook ingestion with signature validation.</li>
+                  <li>Entity matching and idempotent event processing.</li>
+                  <li>
+                    Retry, dead-letter handling, and observability for failed
+                    events.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Provider adapters, event normalization, replay controls,
+                  delivery logs, and failure recovery workflows.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> dependable third-party integrations
+                with safe event processing.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>FastAPI</span><span>Django</span
+                ><span>Webhooks</span><span>Redis</span>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">06</span>
+                <h3>Kype — AI News & Crypto Alerting Platform</h3>
+              </div>
+              <p class="project-desc">
+                An alerting platform where users describe what they want to monitor
+                in plain English and get notified when matching updates appear.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>
+                    Task parsing and intent/entity extraction for news, markets,
+                    and crypto alerts.
+                  </li>
+                  <li>
+                    Category-based provider routing, including CoinGecko
+                    streaming APIs for crypto and price categories.
+                  </li>
+                  <li>
+                    Deduplication, relevance filtering, retries, and reliable
+                    notification delivery.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Natural-language task creation, category monitors, source
+                  adapters, alert rules, and real-time notification delivery.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> automates monitoring across general
+                news, markets, and crypto categories with real-time client
+                notifications.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>FastAPI</span><span>Playwright</span
+                ><span>Perplexity</span><span>Gemini</span
+                ><span>CoinGecko Streaming</span><span>PostgreSQL</span
+                ><span>Redis</span><span>WebSockets</span>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">07</span>
+                <h3>E-Commerce Admin Panel</h3>
+              </div>
+              <p class="project-desc">
+                Full-stack e-commerce admin panel covering role management, vendor management,
+                inventory tracking, order and payment lifecycle, live notifications, in-app chat, and announcements.
+              </p>
+              <div class="project-block">
+                <h4>What I built</h4>
+                <ul>
+                  <li>
+                    Granular RBAC, vendor onboarding with ORM-level data isolation, and product catalog with stock tracking and low-stock alerts.
+                  </li>
+                  <li>
+                    Order lifecycle state machine, payment transaction tracking, refund workflows, and shipment integration.
+                  </li>
+                  <li>
+                    Real-time notifications and live staff-to-customer chat via Django Channels and WebSockets, plus role-targeted announcement management.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>All eight modules</summary>
+                <p>
+                  JWT and Google OAuth auth, custom RBAC with per-resource permissions, vendor management with scoped data isolation,
+                  product catalog and inventory with low-stock alerts, order and payment lifecycle with refund workflows,
+                  real-time WebSocket notifications, live chat with message history, and role-targeted announcement management.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Key impact:</strong> one admin system covering all eight operational domains —
+                roles, vendors, inventory, orders, payments, notifications, chat, and announcements — with vendor-scoped isolation and real-time delivery.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>Django/DRF</span><span>PostgreSQL</span
+                ><span>Redis</span><span>Django Channels</span><span>WebSockets</span
+                ><span>JWT</span><span>RBAC</span><span>Social Login</span
+                ><span>REST APIs</span>
+              </div>
+            </article>
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">08</span>
+                <h3>Agentic Image-to-Video Generation Platform</h3>
+              </div>
+              <p class="project-desc">
+                An AI pipeline that turns a still image into a short video by detecting elements like water, smoke, or clouds and animating them realistically.
+              </p>
+              <div class="project-block">
+                <h4>Architecture &amp; challenges</h4>
+                <ul>
+                  <li>
+                    Built a custom dataset and training workflow from scratch
+                    for motion-sensitive image elements.
+                  </li>
+                  <li>
+                    Combined transformers/GenAI models with agentic routing for
+                    detection, segmentation, motion planning, and rendering.
+                  </li>
+                  <li>
+                    Parallelized frame generation and post-processing to improve
+                    throughput and reduce render time.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features &amp; solution</summary>
+                <p>
+                  Image upload, element detection, motion synthesis, model
+                  routing, render queue, and downloadable video output.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> turns static images into realistic
+                animated videos using multiple AI models in one platform.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>FastAPI</span
+                ><span>Hugging Face Transformers</span><span>GenAI</span
+                ><span>Agentic AI</span><span>YOLO/SAM</span><span>OpenCV</span
+                ><span>NumPy</span><span>Parallel Processing</span>
+              </div>
+            </article>
+          </div>
+          <div class="projects-more-actions reveal">
+            <button
+              class="btn btn-secondary"
+              id="toggleProjects"
+              type="button"
+              aria-expanded="false"
+              aria-controls="projectsMore"
+            >
+              Show More Projects
+            </button>
+          </div>
+
+          <div class="projects-grid projects-more is-hidden" id="projectsMore">
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">09</span>
+                <h3>Haryana Namo Sewa Portal</h3>
+              </div>
+              <p class="project-desc">
+                Civic engagement platform supporting volunteers, beneficiaries,
+                events, notifications, and AI-assisted assignment workflows at
+                scale.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>
+                    Secure REST APIs for OTP auth, JWT token versioning, and
+                    RBAC.
+                  </li>
+                  <li>
+                    Real-time notifications through Django Channels and Firebase
+                    FCM.
+                  </li>
+                  <li>
+                    AI-assisted event matching and volunteer ranking with
+                    RAG-powered assistance.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Volunteer onboarding, beneficiary management, event workflows,
+                  notifications, and AI-assisted matching.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> supports 10,000+ active volunteers and
+                beneficiaries.
+              </p>
+              <div class="chips">
+                <span>Django 5</span><span>DRF</span><span>PostgreSQL</span
+                ><span>Redis</span><span>Channels</span><span>Firebase FCM</span
+                ><span>DeepInfra AI</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://bjpharyananamosewa.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Live Site
+                  <svg class="icon"><use href="#icon-external" /></svg
+                ></a>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">10</span>
+                <h3>AI-Powered Chatbot & RAG Platform</h3>
+              </div>
+              <p class="project-desc">
+                Full-stack chatbot platform with secure multi-user support,
+                knowledge-base ingestion, semantic search, and session-aware
+                conversational memory.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>
+                    Vector similarity search with sentence transformers and
+                    pgvector.
+                  </li>
+                  <li>
+                    Isolated user data, conversation history, and knowledge
+                    bases.
+                  </li>
+                  <li>
+                    JWT auth, Google OAuth, and multi-model interaction through
+                    Ollama.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Knowledge-base ingestion, semantic retrieval, chat sessions,
+                  model routing, and tenant-safe user data.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> context-aware responses with semantic
+                search up to 40% faster.
+              </p>
+              <div class="chips">
+                <span>Django</span><span>DRF</span><span>React</span
+                ><span>PostgreSQL</span><span>pgvector</span><span>Ollama</span
+                ><span>JWT</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/python-coder-nikhil/Production-ready-AI-chatbot"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub <svg class="icon"><use href="#icon-external" /></svg
+                ></a>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">11</span>
+                <h3>AI-Powered Video Automation Platform</h3>
+              </div>
+              <p class="project-desc">
+                End-to-end pipeline that scrapes vehicle listings, processes
+                media, generates AI content and voiceovers, and publishes videos
+                automatically.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>
+                    Parallel scraping and processing across 150+ client-provided
+                    websites.
+                  </li>
+                  <li>
+                    Fault-tolerant workflows that continue when individual sites
+                    or vehicles fail.
+                  </li>
+                  <li>
+                    Media processing, content generation, and YouTube publishing
+                    automation.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Listing ingestion, media normalization, script/voice
+                  generation, render jobs, and publishing automation.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> reduced manual content production
+                effort by approximately 70%.
+              </p>
+              <div class="chips">
+                <span>FastAPI</span><span>Python</span><span>Playwright</span
+                ><span>BeautifulSoup</span><span>PostgreSQL</span
+                ><span>AWS EC2</span><span>S3</span><span>YouTube API</span>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow">
+              <div class="project-top">
+                <span class="project-index">12</span>
+                <h3>Multi-Browser Marketplace Posting Automation</h3>
+              </div>
+              <p class="project-desc">
+                React dashboard + Node.js API + browser extensions for Chrome, Firefox, and Edge —
+                sellers manage inventory in the web app and the extensions handle all marketplace posting automatically.
+              </p>
+              <div class="project-block">
+                <h4>What I built</h4>
+                <ul>
+                  <li>
+                    Chrome (MV3), Firefox (WebExtensions), and Edge extensions — auth against a Node.js API, fetch listings, fill and submit marketplace forms.
+                  </li>
+                  <li>
+                    Node.js REST API for authentication, listing data, category workflow config, and status ingestion.
+                  </li>
+                  <li>
+                    IndexedDB inside the extension for local job queue, listing cache, and posting state across service worker restarts.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Extensions, API &amp; dashboard</summary>
+                <p>
+                  React inventory dashboard, Node.js API, and three browser extensions sharing one API surface.
+                  Category-specific form workflows stored in the API, IndexedDB local queue in the extension, safe posting intervals, and listing lifecycle tracking in the dashboard.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Key impact:</strong> full-stack system — React dashboard, Node.js API, and three
+                browser extensions — handling posting across categories, countries, and localized marketplace interfaces.
+              </p>
+              <div class="chips">
+                <span>JavaScript</span><span>React.js</span
+                ><span>Node.js</span><span>Chrome MV3</span
+                ><span>Firefox WebExtensions</span><span>Edge Extensions</span
+                ><span>IndexedDB</span><span>REST APIs</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://zenlitepro.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Live Site
+                  <svg class="icon"><use href="#icon-external" /></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="engineering"
+        aria-labelledby="engineeringTitle"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Engineering Decisions</p>
+            <h2 id="engineeringTitle">Engineering decisions and trade-offs</h2>
+            <p>
+              Five real problems I investigated, the decisions I made, and what changed.
+            </p>
+          </div>
+
+          <div class="case-grid">
+            <details class="case-study reveal fx-card-glow">
+              <summary>
+                <span class="case-index">01</span
+                ><span class="case-title"
+                  >Multi-tenant WhatsApp webhook isolation & idempotency</span
+                ><span class="case-tag">Reliability / Security</span>
+              </summary>
+              <div class="case-body">
+                <div class="case-item">
+                  <strong>Problem</strong>
+                  <p>
+                    Shared provider webhooks can leak tenant context, arrive out
+                    of order, or retry repeatedly, causing duplicate messages
+                    and inconsistent delivery state.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Why it was difficult</strong>
+                  <p>
+                    Multiple accounts share the same provider surface, so tenant
+                    resolution, event ordering, and delivery tracking must be
+                    correct under retries and partial failures.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Investigation</strong>
+                  <p>
+                    Traced tenant resolution, webhook signatures, event keys,
+                    delivery-state transitions, and retry paths across the
+                    messaging pipeline.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Decision</strong>
+                  <p>
+                    Chose tenant-scoped idempotency keys, normalized event
+                    envelopes, per-account processing boundaries, and explicit
+                    dead-letter/retry handling over provider-specific shortcuts.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Solution</strong>
+                  <p>
+                    Implemented signature validation, entity matching,
+                    duplicate-event protection, delivery-state management, and
+                    isolated campaign processing.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Outcome</strong>
+                  <p>
+                    More dependable multi-tenant messaging workflows with safer
+                    retries and clearer failure recovery.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-study reveal fx-card-glow">
+              <summary>
+                <span class="case-index">02</span
+                ><span class="case-title"
+                  >Transaction-safe wallet billing under concurrency</span
+                ><span class="case-tag">Data Integrity</span>
+              </summary>
+              <div class="case-body">
+                <div class="case-item">
+                  <strong>Problem</strong>
+                  <p>
+                    Per-minute session billing must deduct wallet balance
+                    exactly once even when sessions overlap, requests retry, or
+                    workers race.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Why it was difficult</strong>
+                  <p>
+                    A simple balance update can lose updates or double-charge
+                    under concurrent requests; billing state must stay auditable
+                    and recoverable.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Investigation</strong>
+                  <p>
+                    Examined balance mutation paths, session lifecycle events,
+                    retry behavior, and transaction boundaries around usage
+                    metering.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Decision</strong>
+                  <p>
+                    Used ledger-style transaction records, idempotent deduction
+                    keys, and database constraints rather than mutable
+                    balance-only updates.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Solution</strong>
+                  <p>
+                    Built wallet transactions, per-minute metering,
+                    duplicate-deduction protection, and transaction history for
+                    auditability.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Outcome</strong>
+                  <p>
+                    Reliable usage-based billing with stronger consistency
+                    guarantees for concurrent sessions.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-study reveal fx-card-glow">
+              <summary>
+                <span class="case-index">03</span
+                ><span class="case-title"
+                  >Bulk email orchestration across provider limits</span
+                ><span class="case-tag">Scale / Integrations</span>
+              </summary>
+              <div class="case-body">
+                <div class="case-item">
+                  <strong>Problem</strong>
+                  <p>
+                    Bulk campaigns must respect provider quotas, handle bounces
+                    and complaints, track delivery state, and control credit
+                    usage without overwhelming recipients or senders.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Why it was difficult</strong>
+                  <p>
+                    External email providers have rate limits, inconsistent
+                    status callbacks, and reputation constraints; naive sending
+                    creates throttling, duplicates, and poor deliverability.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Investigation</strong>
+                  <p>
+                    Reviewed provider quotas, callback semantics, recipient
+                    suppression needs, campaign scheduling, and cost/credit
+                    accounting paths.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Decision</strong>
+                  <p>
+                    Separated campaign planning from delivery execution, added
+                    provider abstraction, throttled workers, and made credit
+                    metering explicit.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Solution</strong>
+                  <p>
+                    Implemented queued bulk sending with AWS SES/Postfix-style
+                    integration, Redis/Celery workers, tracking, suppression
+                    handling, and reporting.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Outcome</strong>
+                  <p>
+                    Scalable bulk email operations with better control over
+                    throughput, reputation, and customer credits.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-study reveal fx-card-glow">
+              <summary>
+                <span class="case-index">04</span
+                ><span class="case-title"
+                  >Event-driven webhook integrations with replay safety</span
+                ><span class="case-tag">Integrations / Security</span>
+              </summary>
+              <div class="case-body">
+                <div class="case-item">
+                  <strong>Problem</strong>
+                  <p>
+                    Third-party webhooks are inconsistent: payloads vary,
+                    deliveries duplicate, signatures must be verified, and
+                    failed events must be recoverable.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Why it was difficult</strong>
+                  <p>
+                    Bad event handling creates duplicate side effects, missed
+                    updates, and security risk; providers do not guarantee
+                    ordering or exactly-once delivery.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Investigation</strong>
+                  <p>
+                    Mapped provider payload differences, signature validation
+                    requirements, entity matching keys, and failure modes across
+                    integrations.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Decision</strong>
+                  <p>
+                    Normalized events before business logic, enforced idempotent
+                    consumers, and kept replay/dead-letter controls explicit.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Solution</strong>
+                  <p>
+                    Built an integration layer with signature checks, entity
+                    matching, deduplication, retries, and observability for
+                    failed events.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Outcome</strong>
+                  <p>
+                    Dependable third-party integrations that are safer to retry
+                    and easier to debug in production.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-study reveal fx-card-glow">
+              <summary>
+                <span class="case-index">05</span
+                ><span class="case-title"
+                  >Production latency and reliability root-cause work</span
+                ><span class="case-tag">Performance / Debugging</span>
+              </summary>
+              <div class="case-body">
+                <div class="case-item">
+                  <strong>Problem</strong>
+                  <p>
+                    Backend services needed lower latency and more stable
+                    behavior under real production traffic, not just correct
+                    endpoints.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Why it was difficult</strong>
+                  <p>
+                    Latency and intermittent failures often come from query
+                    bottlenecks, connection pressure, synchronous work, and
+                    service dependencies rather than a single bad line of code.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Investigation</strong>
+                  <p>
+                    Profiled hot paths, reviewed database access patterns,
+                    connection usage, background-job boundaries, and failure
+                    logs across services.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Decision</strong>
+                  <p>
+                    Optimized bottlenecks first, moved heavy work to workers
+                    where appropriate, and kept reliability changes small and
+                    measurable.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Solution</strong>
+                  <p>
+                    Applied query/index/caching improvements, asynchronous
+                    processing, and tighter error handling across Django/FastAPI
+                    services.
+                  </p>
+                </div>
+                <div class="case-item">
+                  <strong>Outcome</strong>
+                  <p>
+                    Measurable latency improvement on high-traffic endpoints
+                    with more predictable production behavior.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="impact" aria-labelledby="impactTitle">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Achievements & Impact</p>
+            <h2 id="impactTitle">
+              Measured results from production systems
+            </h2>
+            <p>
+              Key results from APIs, messaging platforms, automation pipelines,
+              and database optimization.
+            </p>
+          </div>
+          <div class="metrics-grid">
+            <article class="metric-card reveal">
+              <strong class="metric-value" data-count="100" data-suffix="K+"
+                >100K+</strong
+              ><span>Messages processed daily on WhatsApp platform</span>
+            </article>
+            <article class="metric-card reveal">
+              <strong
+                class="metric-value"
+                data-count="99.9"
+                data-decimals="1"
+                data-suffix="%"
+                >99.9%</strong
+              ><span>Delivery reliability for high-volume messaging</span>
+            </article>
+            <article class="metric-card reveal">
+              <strong class="metric-value" data-count="45" data-suffix="%"
+                >45%</strong
+              ><span>API latency reduction from 400ms to 220ms</span>
+            </article>
+            <article class="metric-card reveal">
+              <strong class="metric-value" data-count="80" data-suffix="%"
+                >80%</strong
+              ><span>Reduction in manual campaign operations effort</span>
+            </article>
+            <article class="metric-card reveal">
+              <strong class="metric-value" data-count="10" data-suffix="K+"
+                >10K+</strong
+              ><span>Active volunteers and beneficiaries supported</span>
+            </article>
+            <article class="metric-card reveal">
+              <strong class="metric-value" data-count="150" data-suffix="+"
+                >150+</strong
+              ><span>Client websites automated in video pipeline</span>
+            </article>
+            <article class="metric-card reveal">
+              <strong class="metric-value" data-count="70" data-suffix="%"
+                >70%</strong
+              ><span>Reduction in manual content production effort</span>
+            </article>
+            <article class="metric-card reveal">
+              <strong class="metric-value" data-count="40" data-suffix="%"
+                >40%</strong
+              ><span>Faster semantic search response times</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quotes" aria-labelledby="quotesTitle">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Mindset</p>
+            <h2 id="quotesTitle">Words that guide my engineering</h2>
+            <p>
+              Principles I return to when building reliable backend systems
+              and shipping work that lasts.
+            </p>
+          </div>
+          <div class="quotes-grid">
+            <figure class="quote-card reveal">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote class="quote-text">
+                Any fool can write code that a computer can understand. Good
+                programmers write code that humans can understand.
+              </blockquote>
+              <figcaption class="quote-author">Martin Fowler</figcaption>
+            </figure>
+            <figure class="quote-card reveal">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote class="quote-text">
+                First, solve the problem. Then, write the code.
+              </blockquote>
+              <figcaption class="quote-author">John Johnson</figcaption>
+            </figure>
+            <figure class="quote-card reveal">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote class="quote-text">
+                Simplicity is prerequisite for reliability.
+              </blockquote>
+              <figcaption class="quote-author">Edsger W. Dijkstra</figcaption>
+            </figure>
+            <figure class="quote-card reveal">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote class="quote-text">
+                Talk is cheap. Show me the code.
+              </blockquote>
+              <figcaption class="quote-author">Linus Torvalds</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section-alt"
+        id="contact"
+        aria-labelledby="contactTitle"
+      >
+        <div class="container contact-grid">
+          <div class="contact-copy reveal">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contactTitle">Get in touch</h2>
+            <p>
+              Open to Python Developer, Senior Python Developer, Backend
+              Developer, and Python AI Engineer opportunities.
+            </p>
+            <div class="contact-badges">
+              <span class="contact-badge"
+                ><span class="hire-dot"></span>Open to opportunities</span
+              ><span class="contact-badge contact-badge-ghost"
+                >New Delhi · Remote friendly</span
+              >
+            </div>
+            <ul class="contact-list">
+              <li>
+                <svg class="icon"><use href="#icon-mail" /></svg
+                ><a href="mailto:ns998011@gmail.com">ns998011@gmail.com</a>
+              </li>
+              <li>
+                <svg class="icon"><use href="#icon-pin" /></svg
+                ><span>New Delhi, India</span>
+              </li>
+              <li>
+                <svg class="icon"><use href="#icon-globe" /></svg
+                ><a
+                  href="https://www.linkedin.com/in/nikhil-sharma-286b6221b"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >linkedin.com/in/nikhil-sharma-286b6221b</a
+                >
+              </li>
+              <li>
+                <svg class="icon"><use href="#icon-code" /></svg
+                ><a
+                  href="https://github.com/python-coder-nikhil"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github.com/python-coder-nikhil</a
+                >
+              </li>
+            </ul>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="resume.pdf" download
+                ><svg class="icon"><use href="#icon-download" /></svg> Download
+                Resume</a
+              >
+              <button class="btn btn-ghost" id="copyEmail" type="button">
+                <svg class="icon"><use href="#icon-mail" /></svg>
+                <span class="copy-email-label">Copy Email</span>
+              </button>
+            </div>
+          </div>
+          <form
+            class="contact-form reveal"
+            id="contactForm"
+            action="/api/contact"
+            method="post"
+            novalidate
+          >
+            <div class="form-grid">
+              <label
+                >Name
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
+                  autocomplete="name"
+                  required
+                />
+                <span class="error" data-error="name"></span>
+              </label>
+              <label
+                >Email
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  autocomplete="email"
+                  required
+                />
+                <span class="error" data-error="email"></span>
+              </label>
+            </div>
+            <label
+              >Subject
+              <input type="text" name="subject" id="subject" required />
+              <span class="error" data-error="subject"></span>
+            </label>
+            <label
+              >Message
+              <textarea
+                name="message"
+                id="message"
+                rows="6"
+                required
+              ></textarea>
+              <span class="error" data-error="message"></span>
+            </label>
+            <input
+              class="hp"
+              type="text"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+            <button class="btn btn-primary" type="submit">
+              Send Message <svg class="icon"><use href="#icon-arrow" /></svg>
+            </button>
+            <p
+              class="form-status"
+              id="formStatus"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <p class="form-note">
+              Messages are sent securely to ns998011@gmail.com.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <a class="brand" href="#top" aria-label="Back to top"
+          ><span class="brand-mark"
+            ><svg class="icon"><use href="#icon-snake" /></svg></span
+          ><span class="brand-text">Nikhil <span>Sharma</span></span></a
+        >
+        <p>Python Backend Developer · Django · FastAPI · PostgreSQL · AWS</p>
+        <p class="copyright">
+          © <span id="year">2026</span> Nikhil Sharma. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/project-data.js" defer></script>
+    <script src="js/project-deep-dive.js" defer></script>
+    <script src="js/portfolio-tools.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/futuristic.js" defer></script>
+  </body>
+</html>
