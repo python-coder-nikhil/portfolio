@@ -300,26 +300,45 @@
       website: form.querySelector('input[name="website"]')?.value || "",
     };
 
-    setStatus("Sending message…");
+    setStatus("Sending your message…", "");
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = "Sending…";
+      submitButton.style.opacity = "0.7";
     }
 
-    const openMailtoFallback = () => {
+    const openMailtoFallback = (errorType = "generic") => {
       const subject = encodeURIComponent(`Portfolio contact: ${payload.subject}`);
       const body = encodeURIComponent(
         `Name: ${payload.name}\nEmail: ${payload.email}\nSubject: ${payload.subject}\n\n${payload.message}`,
       );
+      
+      let errorMessage = "";
+      if (errorType === "network") {
+        errorMessage = "Network error occurred. ";
+      } else if (errorType === "server") {
+        errorMessage = "Server error occurred. ";
+      } else if (errorType === "timeout") {
+        errorMessage = "Request timed out. ";
+      }
+      
+      setStatus(`${errorMessage}Opening your email app instead...`, "error");
       window.location.href = `mailto:ns998011@gmail.com?subject=${subject}&body=${body}`;
     };
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
+      
+      clearTimeout(timeoutId);
+      
       let data = {};
       try {
         data = await response.json();
@@ -330,17 +349,34 @@
       if (response.ok && data.ok) {
         setStatus(data.message || "Thank you for reaching out! Your message has been sent successfully. Nikhil will get back to you soon.", "success");
         form.reset();
+        
+        // Clear success message after 5 seconds
+        setTimeout(() => {
+          setStatus("", "");
+        }, 5000);
+      } else if (response.status === 429) {
+        // Rate limit exceeded
+        setStatus(data.error || "Too many messages. Please try again later or email directly.", "error");
+      } else if (response.status >= 500) {
+        // Server error
+        openMailtoFallback("server");
       } else {
-        setStatus("Couldn't reach the contact service — opening your email app instead.", "error");
-        openMailtoFallback();
+        // Client error
+        setStatus(data.error || "Unable to send message. Please check your input and try again.", "error");
       }
-    } catch {
-      setStatus("Couldn't reach the contact service — opening your email app instead.", "error");
-      openMailtoFallback();
+    } catch (error) {
+      clearTimeout(timeoutId);
+      
+      if (error.name === "AbortError") {
+        openMailtoFallback("timeout");
+      } else {
+        openMailtoFallback("network");
+      }
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.innerHTML = originalLabel || "Send Message";
+        submitButton.textContent = originalLabel || "Send Message";
+        submitButton.style.opacity = "1";
       }
     }
   });

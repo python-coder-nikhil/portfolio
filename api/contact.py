@@ -3,13 +3,33 @@ import json
 import os
 import re
 import smtplib
+import time
 from email.message import EmailMessage
+from collections import defaultdict
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+# Rate limiting: max 5 requests per IP per 10 minutes
+RATE_LIMIT = 5
+RATE_WINDOW = 600  # 10 minutes
+request_counts = defaultdict(list)
 
 
 def get_env(key, default=""):
     return os.environ.get(key, default).strip()
+
+
+def is_rate_limited(ip):
+    """Check if IP has exceeded rate limit"""
+    now = time.time()
+    # Clean old requests
+    request_counts[ip] = [t for t in request_counts[ip] if now - t < RATE_WINDOW]
+    
+    if len(request_counts[ip]) >= RATE_LIMIT:
+        return True
+    
+    request_counts[ip].append(now)
+    return False
 
 
 def send_email(fields):
@@ -61,8 +81,27 @@ class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         """Handle POST requests"""
         try:
+            # Rate limiting
+            client_ip = self.client_address[0]
+            if is_rate_limited(client_ip):
+                self.send_response(429)
+                self.send_header('Content-Type', 'application/json')
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    "ok": False, 
+                    "error": "Too many requests. Please wait 10 minutes before trying again."
+                }).encode())
+                return
+
             # Get request body
             content_length = int(self.headers.get('Content-Length', 0))
+            if content_length > 10000:  # 10KB limit
+                self.send_response(413)
+                self.send_header('Content-Type', 'application/json')
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": False, "error": "Request too large."}).encode())
+                return
+                
             body = self.rfile.read(content_length).decode('utf-8')
             
             # Parse JSON
