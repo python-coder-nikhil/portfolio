@@ -420,19 +420,6 @@ body::before {
 .cp-footer { margin: 0; padding: 10px 14px; border-top: 1px solid var(--fx-border); color: var(--muted-2); font-family: var(--mono); font-size: 0.7rem; }
 :root[data-theme="light"] .cp-panel { background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.98)); }
 :root[data-theme="light"] .cp-backdrop { background: rgba(16, 24, 40, 0.25); }
-.project-filters { display: grid; gap: 12px; margin: 0 0 18px; }
-#projectSearch { width: 100%; border: 1px solid var(--fx-border); border-radius: 16px; background: var(--fx-surface); color: var(--text); padding: 14px 16px; font: inherit; outline: none; }
-#projectSearch:focus { border-color: rgba(125, 211, 252, 0.6); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12); }
-.project-filter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.project-filter-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--fx-border); border-radius: 14px; background: var(--fx-surface); backdrop-filter: blur(10px); color: var(--muted); padding: 9px 14px; font-family: var(--mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 22px rgba(8, 15, 35, 0.16); transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
-.project-filter-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-a, #7dd3fc); opacity: 0.5; transition: opacity 0.2s ease; }
-.project-filter-chip:hover { transform: translateY(-2px); color: var(--text); border-color: rgba(125, 211, 252, 0.45); box-shadow: 0 10px 26px rgba(56, 189, 248, 0.16); }
-.project-filter-chip.is-active, .project-filter-chip.is-active:hover { color: var(--text); border-color: rgba(125, 211, 252, 0.55); background: rgba(125, 211, 252, 0.14); box-shadow: 0 0 20px rgba(56, 189, 248, 0.18); }
-.project-filter-chip.is-active::before { opacity: 1; }
-:root[data-theme="light"] .project-filter-chip { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
-:root[data-theme="light"] .project-filter-chip.is-active { box-shadow: 0 0 18px rgba(14, 116, 144, 0.16); }
-.project-filters-empty { margin: 0; color: var(--muted); }
-.project-card.is-filtered-out { display: none; }
 .skill-card .chips { display: flex; flex-wrap: wrap; gap: 7px 16px; }
 .skill-card .chips span { display: inline-flex; align-items: center; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.01em; text-align: left; }
 .skill-card .chips span::before { content: ""; flex: none; width: 5px; height: 5px; margin-right: 8px; border-radius: 50%; background: var(--accent-a, #7dd3fc); opacity: 0.8; }

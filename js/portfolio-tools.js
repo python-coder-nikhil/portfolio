@@ -144,91 +144,6 @@
     }
   });
 
-  /* Project filters */
-  const CATEGORY = {
-    "whatsapp-saas": "Messaging",
-    "bulk-email-saas": "Email",
-    "calling-infrastructure": "Telephony",
-    "wallet-billing": "Billing",
-    "webhook-automation": "Integrations",
-    "kype-alerts": "AI",
-    "ecommerce-admin": "Full-stack",
-    "image-to-video": "AI",
-    "namo-sewa": "Civic",
-    "rag-chatbot": "AI",
-    "video-automation": "AI",
-    "marketplace-automation": "Automation",
-  };
-
-  const filterState = { query: "", category: "all", autoOpenedMore: false };
-  const projectText = (project, card) => norm(`${card?.textContent || ""} ${project?.title || ""} ${project?.role || ""} ${project?.cardDescription || ""} ${project?.cardImpact || ""} ${project?.hiring?.summary || ""} ${project?.team?.summary || ""} ${(project?.team?.stack || []).map((item) => `${item.name} ${item.why}`).join(" ")}`);
-
-  const applyProjectFilters = () => {
-    const cards = [...document.querySelectorAll(".project-card")];
-    const more = document.getElementById("projectsMore");
-    const toggle = document.getElementById("toggleProjects");
-    const query = norm(filterState.query);
-    const active = Boolean(query || filterState.category !== "all");
-    let matches = 0;
-    let matchesInMore = 0;
-
-    cards.forEach((card) => {
-      const index = cards.indexOf(card);
-      const project = projects[index];
-      const category = project ? CATEGORY[project.id] : "";
-      const text = projectText(project, card);
-      const show = (!query || text.includes(query)) && (filterState.category === "all" || category === filterState.category);
-      card.classList.toggle("is-filtered-out", !show);
-      if (show) {
-        matches += 1;
-        if (card.closest("#projectsMore")) matchesInMore += 1;
-      }
-    });
-
-    const empty = document.getElementById("projectFiltersEmpty");
-    if (empty) empty.hidden = !active || matches > 0;
-
-    if (active && matchesInMore > 0 && more?.classList.contains("is-hidden") && !filterState.autoOpenedMore) {
-      filterState.autoOpenedMore = true;
-      more.classList.remove("is-hidden");
-      void more.offsetWidth;
-      more.classList.add("is-open");
-      toggle?.setAttribute("aria-expanded", "true");
-      if (toggle) toggle.textContent = "Show Less Projects";
-    } else if ((!active || matchesInMore === 0) && filterState.autoOpenedMore && more) {
-      filterState.autoOpenedMore = false;
-      more.classList.remove("is-open");
-      more.classList.add("is-closing");
-      window.setTimeout(() => {
-        more.classList.add("is-hidden");
-        more.classList.remove("is-closing");
-        toggle?.setAttribute("aria-expanded", "false");
-        if (toggle) toggle.textContent = "Show More Projects";
-      }, reduced ? 0 : 300);
-    }
-  };
-
-  const initProjectFilters = () => {
-    const firstGrid = document.querySelector(".projects-grid:not(.projects-more)");
-    if (!firstGrid || document.getElementById("projectFilters")) return;
-    const categories = [...new Set(projects.map((project) => CATEGORY[project.id]).filter(Boolean))];
-    firstGrid.insertAdjacentHTML("beforebegin", `
-      <div class="project-filters" id="projectFilters">
-        <input id="projectSearch" type="search" placeholder="Search projects…" aria-label="Search projects" />
-        <div class="project-filter-chips" role="group" aria-label="Project categories">
-          <button type="button" class="project-filter-chip is-active" data-filter="all">All</button>
-          ${categories.map((category) => `<button type="button" class="project-filter-chip" data-filter="${category}">${category}</button>`).join("")}
-        </div>
-        <p class="project-filters-empty" id="projectFiltersEmpty" hidden>No projects match your filters.</p>
-      </div>`);
-    document.getElementById("projectSearch").addEventListener("input", (event) => { filterState.query = event.target.value; applyProjectFilters(); });
-    document.querySelectorAll(".project-filter-chip").forEach((chip) => chip.addEventListener("click", () => {
-      document.querySelectorAll(".project-filter-chip").forEach((item) => item.classList.toggle("is-active", item === chip));
-      filterState.category = chip.dataset.filter;
-      applyProjectFilters();
-    }));
-  };
-
   /* Skill evidence */
   const projectHaystack = projects.map((project) => norm([
     project.title,
@@ -299,7 +214,7 @@
     trail();
 
     document.addEventListener("mouseover", (event) => {
-      const target = event.target.closest("a, button, .project-card, .cp-item, .skill-evidence-link, .project-filter-chip, .dd-action, summary, [role='option']");
+      const target = event.target.closest("a, button, .project-card, .cp-item, .skill-evidence-link, .dd-action, summary, [role='option']");
       ring.classList.toggle("is-hover", Boolean(target));
     });
     document.addEventListener("mousedown", () => ring.classList.add("is-click"));
@@ -524,9 +439,7 @@
     initHeroParallax();
     initHireEgg();
     initSectionDots();
-    initProjectFilters();
     initSkillEvidence();
-    applyProjectFilters();
   };
   document.addEventListener("DOMContentLoaded", init);
   if (document.readyState !== "loading") init();

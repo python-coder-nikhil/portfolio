@@ -217,7 +217,11 @@
 
   const layoutProjects = () => {
     if (!projectsGrid || !projectsMore || !projectCards.length) return;
-    const visibleCount = Math.min(projectColumns() === 3 ? 9 : 8, projectCards.length);
+    const cols = projectColumns();
+    let visibleCount = Math.min(cols === 3 ? 9 : 8, projectCards.length);
+    let hiddenCount = projectCards.length - visibleCount;
+    if (hiddenCount > 0 && hiddenCount < cols) visibleCount = projectCards.length;
+    hiddenCount = projectCards.length - visibleCount;
     let mainPos = 0;
     let morePos = 0;
     projectCards.forEach((card, index) => {
@@ -227,7 +231,6 @@
       const reference = target.children[position] || null;
       if (card !== reference) target.insertBefore(card, reference);
     });
-    const hiddenCount = projectCards.length - visibleCount;
     if (projectsActions) projectsActions.style.display = hiddenCount ? "" : "none";
     if (!hiddenCount) {
       projectsMore.classList.add("is-hidden");

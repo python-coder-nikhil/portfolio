@@ -351,6 +351,8 @@ img, svg { max-width: 100%; }
 .cert-card h3 { margin: 0 0 8px; font-size: 1.02rem; letter-spacing: -0.02em; }
 .cert-issuer { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
 .cert-date { margin-top: auto; align-self: flex-start; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 0.75rem; font-weight: 700; }
+a.cert-card { text-decoration: none; color: inherit; }
+a.cert-card:hover { text-decoration: none; }
 
 .timeline { position: relative; display: grid; gap: 28px; }
 .timeline::before { content: ""; position: absolute; left: 11px; top: 12px; bottom: 12px; width: 2px; background: linear-gradient(180deg, var(--blue), rgba(255, 212, 59, 0.65)); opacity: 0.65; }

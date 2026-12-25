@@ -39,7 +39,7 @@ window.PROJECT_DEEP_DIVES = [
       achievements: [
         "100K+ messages processed daily on the WhatsApp platform.",
         "99.9% delivery reliability for high-volume messaging.",
-        "60% reduction in manual campaign operations effort.",
+        "60% reduction in manual campaign operations effort, measured by tracking manual hours per campaign before and after automation.",
       ],
     },
     team: {
@@ -399,13 +399,14 @@ window.PROJECT_DEEP_DIVES = [
       why:
         "Calling is operationally expensive and error-prone when routing, recordings, and tenant boundaries are not handled carefully.",
       role:
-        "Built backend services that connect business logic to telephony infrastructure, call flows, and operational controls.",
+        "Owned the full stack end-to-end — Asterisk configuration and dialplan, SIP trunk setup, IVR menu design, backend call-control APIs, and the complete call lifecycle from origination to hangup with CDR/status handling.",
       contributions: [
+        "Asterisk dialplan and SIP trunk configuration for inbound/outbound calling.",
+        "Custom IVR menus and flow-builder logic for inbound call routing.",
+        "Call lifecycle management — originate, ring, answer, bridge, hangup — with CDR and status webhooks.",
         "Multi-tenant routing for isolated calling environments.",
-        "Outbound campaign execution workflows.",
-        "Custom IVR and flow-builder logic for inbound calls.",
+        "Outbound campaign execution workflows with retry handling.",
         "Voice prompts, recording playback, and agent handoff.",
-        "Call status webhooks, retry handling, and operational controls.",
       ],
       howItWorks: [
         "A call starts from an outbound campaign or an inbound caller.",
@@ -572,8 +573,8 @@ window.PROJECT_DEEP_DIVES = [
     index: "04",
     title: "Django Wallet-Based Session Billing System",
     cardDescription:
-      "A prepaid wallet system that tracks session usage minute by minute and prevents duplicate charges.",
-    role: "Backend Billing Engineer",
+      "Independent technical assessment: a prepaid wallet system that tracks session usage minute by minute and prevents duplicate charges.",
+    role: "Backend Billing Engineer — solo assessment build",
     cardImpact:
       "Reliable usage-based billing for session-driven products.",
     hiring: {
@@ -753,8 +754,8 @@ window.PROJECT_DEEP_DIVES = [
     index: "05",
     title: "Webhook Automation & Integration System",
     cardDescription:
-      "A secure connection layer that receives updates from outside services, checks them, removes duplicates, and triggers the right backend actions.",
-    role: "Integration Backend Engineer",
+      "The reusable webhook ingestion and integration layer of the messaging platform — receives provider updates, validates signatures, removes duplicates, and triggers the right backend actions.",
+    role: "Integration Backend Engineer — messaging platform module",
     cardImpact:
       "Dependable third-party integrations with safe event processing.",
     hiring: {
@@ -938,29 +939,30 @@ window.PROJECT_DEEP_DIVES = [
     index: "06",
     title: "Kype — AI News & Crypto Alerting Platform",
     cardDescription:
-      "An alerting platform where users describe what they want to monitor in plain English and get notified when matching news or market updates appear.",
+      "An alerting platform where users describe what they want to monitor in their own language and get notified when matching news or market updates appear.",
     role: "AI Backend Engineer",
     cardImpact:
-      "Automates monitoring across general news, markets, and crypto categories with real-time client notifications.",
+      "Automates monitoring across news, markets, and crypto in multiple languages, with real-time notifications and a coin-metered mobile ad system.",
     hiring: {
-      headline: "Turn plain-English monitoring requests into timely, relevant alerts.",
+      headline: "Turn natural-language monitoring requests into timely, relevant alerts.",
       summary:
-        "Users create natural-language tasks such as tracking news about a person, company, market, or cryptocurrency, and the platform notifies them when relevant updates are found.",
+        "Users create natural-language tasks — in any supported language — such as tracking news about a person, company, market, or cryptocurrency, and the platform notifies them when relevant updates are found.",
       problem:
         "Important updates are scattered across news sites, market feeds, and crypto sources. People should not need to check every source manually.",
       why:
         "Monitoring needs to understand intent, choose the right sources, filter noise, and deliver alerts quickly enough to be useful.",
       role:
-        "Built the backend pipeline for task classification, source routing, collection, relevance filtering, deduplication, and notifications.",
+        "Built the entire product end-to-end — backend services, multi-language natural-language task parsing, source routing, collection, relevance filtering, deduplication, notification processing, frontend, and a Google Ads–style mobile ad system — integrating third-party AI models rather than training custom ones.",
       contributions: [
-        "Natural-language task parsing and intent classification.",
+        "Multi-language natural-language task parsing and intent classification.",
         "Category-based provider routing for news, markets, and crypto.",
         "Multi-source collection with fallback and parallel processing.",
         "Deduplication, relevance filtering, and alert delivery.",
+        "Google Ads–style in-app ad system — coin-metered pricing where an ad impression deducts one coin amount while opening the ad link deducts a different amount, driven by per-action campaign rules.",
         "Background workers and realtime notification delivery.",
       ],
       howItWorks: [
-        "A user creates a monitoring task in plain English.",
+        "A user creates a monitoring task in their preferred language.",
         "The system classifies the topic, category, and intent.",
         "Relevant sources are selected, such as news, market, or crypto providers.",
         "New results are collected, filtered, and deduplicated.",
@@ -972,6 +974,8 @@ window.PROJECT_DEEP_DIVES = [
         "Real-time alerts across news, markets, and crypto categories.",
         "Category-specific provider routing including CoinGecko for crypto/price data.",
         "Parallel collection with source fallback for reliability.",
+        "Multi-language task parsing — users monitor in their own language, not just English.",
+        "Google Ads–style mobile ad system with differentiated coin pricing for ad impressions versus ad-link clicks.",
       ],
     },
     team: {
@@ -1047,10 +1051,11 @@ window.PROJECT_DEEP_DIVES = [
         { name: "Relevance engine", responsibility: "Score candidates and remove duplicates or weak matches." },
         { name: "Alert dispatcher", responsibility: "Deliver notifications through realtime channels." },
         { name: "Monitoring workers", responsibility: "Run scheduled checks, retries, and fallback collection." },
+        { name: "Ad & coin metering", responsibility: "Serve in-app ads and deduct differentiated coin amounts for impressions versus ad-link clicks." },
       ],
       workflowTitle: "Alert lifecycle",
       workflow: [
-        { title: "Create task", detail: "User describes what should be monitored in plain English." },
+        { title: "Create task", detail: "User describes what should be monitored in their own language." },
         { title: "Classify intent", detail: "System determines category, entities, and source requirements." },
         { title: "Select providers", detail: "Router chooses web, AI, market, or crypto sources." },
         { title: "Collect updates", detail: "Workers gather results in parallel with fallback handling." },
@@ -1106,9 +1111,10 @@ window.PROJECT_DEEP_DIVES = [
         },
       ],
       contribution: [
-        "Task parsing, intent classification, and provider routing.",
+        "Multi-language task parsing, intent classification, and provider routing.",
         "Multi-source collection with Playwright, Perplexity, Gemini, and CoinGecko.",
         "Deduplication, relevance filtering, retries, and realtime notifications.",
+        "Google Ads–style ad serving with differentiated coin deductions for impressions and link clicks.",
       ],
       database: {
         title: "Core data domains",
@@ -1140,7 +1146,7 @@ window.PROJECT_DEEP_DIVES = [
       why:
         "A platform selling through multiple vendors needs strong role boundaries, vendor-scoped data isolation, real-time visibility into stock and orders, and fast communication channels between staff and customers — none of which work well when scattered across separate systems.",
       role:
-        "Built the full backend and APIs: authentication, role management, vendor management, inventory, order and payment workflows, Django Channels real-time notifications and chat, and announcement management.",
+        "Independently developed all eight modules — full backend, APIs, and frontend: authentication, role management, vendor management, inventory, order and payment workflows, Django Channels real-time notifications and chat, and announcement management.",
       contributions: [
         "Granular RBAC system with custom roles, per-resource permissions, and role assignment APIs.",
         "Vendor onboarding, profile management, and scoped data isolation so vendors only see their own products and orders.",
