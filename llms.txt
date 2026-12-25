@@ -1,0 +1,48 @@
+# Nikhil Sharma — Python Backend Developer
+
+> Nikhil Sharma is a Python Backend Developer with 3.5+ years of experience building scalable backend systems, APIs, SaaS platforms, messaging infrastructure, data pipelines, and automation products.
+
+Canonical site: https://nikhil-python-dev.vercel.app/
+Resume: https://nikhil-python-dev.vercel.app/resume.pdf
+LinkedIn: https://www.linkedin.com/in/nikhil-sharma-286b6221b
+GitHub: https://github.com/python-coder-nikhil
+
+## Profile
+
+- Name: Nikhil Sharma
+- Role: Python Backend Developer
+- Location: New Delhi, India
+- Availability: Open to Python Backend Developer, Senior Python Developer, Backend Developer, and Python AI Engineer opportunities
+- Focus: Python, Django, Django REST Framework, FastAPI, REST APIs, PostgreSQL, Redis, Celery, RabbitMQ, AWS, Docker, webhooks, SaaS, automation, and AI/RAG integrations
+- Experience highlights: 100K+ messages processed daily, 45% API latency reduction from 400ms to 220ms, 99.9% delivery success rate on a WhatsApp platform, 60% reduction in manual campaign operations effort, 10K+ active volunteers and beneficiaries on a civic platform, 150+ client websites automated in a video pipeline
+
+## Portfolio sections
+
+- About: https://nikhil-python-dev.vercel.app/#about
+- Skills and engineering stack: https://nikhil-python-dev.vercel.app/#skills
+- Experience: https://nikhil-python-dev.vercel.app/#experience
+- Certifications: https://nikhil-python-dev.vercel.app/#certifications
+- Featured projects: https://nikhil-python-dev.vercel.app/#projects
+- Engineering decisions: https://nikhil-python-dev.vercel.app/#engineering
+- Achievements and impact: https://nikhil-python-dev.vercel.app/#impact
+- Contact: https://nikhil-python-dev.vercel.app/#contact
+
+## Selected projects
+
+- WhatsApp, SMS & RCS Communication SaaS Platform — multi-channel messaging, webhook processing, asynchronous campaigns, provider abstraction, and real-time delivery tracking
+- Bulk Email Marketing SaaS Platform — queued bulk delivery, campaign scheduling, engagement tracking, credit management, and provider abstraction
+- Outbound & Inbound Calling Infrastructure — multi-tenant telephony, IVR flows, call lifecycle management, and containerized services
+- Kype — AI News & Crypto Alerting Platform — natural-language alerting, provider routing, deduplication, relevance filtering, and notifications
+- E-Commerce Admin Panel — RBAC, vendor isolation, inventory, order/payment lifecycle, notifications, live chat, and announcements
+- Agentic Image-to-Video Generation Platform — image analysis, segmentation, motion synthesis, model routing, and render pipeline
+- Haryana Namo Sewa Portal — civic engagement platform with OTP/JWT auth, RBAC, notifications, and AI-assisted assignment workflows
+- AI-Powered Chatbot & RAG Platform — knowledge-base ingestion, semantic search, pgvector, Ollama, and session-aware chat
+- AI-Powered Video Automation Platform — scraping, media processing, AI content generation, and YouTube publishing automation
+- Django Wallet-Based Session Billing System — wallet ledger, per-minute metering, and duplicate-deduction protection
+- Multi-Browser Marketplace Posting Automation — React dashboard, Node.js API, and Chrome, Firefox, and Edge extensions
+
+## Contact
+
+Email: ns998011@gmail.com
+Phone: +91-70009-88644
+Contact endpoint: POST https://nikhil-python-dev.vercel.app/api/contact
