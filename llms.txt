@@ -3,7 +3,8 @@
 > Nikhil Sharma is a Python Backend Developer with 3.5+ years of experience building scalable backend systems, APIs, SaaS platforms, messaging infrastructure, data pipelines, and automation products.
 
 Canonical site: https://nikhil-python-dev.vercel.app/
-Resume: https://nikhil-python-dev.vercel.app/resume.pdf
+Resume page: https://nikhil-python-dev.vercel.app/resume
+Resume PDF: https://nikhil-python-dev.vercel.app/resume.pdf
 LinkedIn: https://www.linkedin.com/in/nikhil-sharma-286b6221b
 GitHub: https://github.com/python-coder-nikhil
 

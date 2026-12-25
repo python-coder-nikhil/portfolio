@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nikhil Sharma — Resume | Python Backend Developer</title>
+    <meta
+      name="description"
+      content="Resume of Nikhil Sharma, Python Backend Developer with 3.5+ years of experience in Django, FastAPI, REST APIs, PostgreSQL, Redis, AWS, Docker, and automation. Based in New Delhi, India."
+    />
+    <meta name="author" content="Nikhil Sharma" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://nikhil-python-dev.vercel.app/resume" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Nikhil Sharma" />
+    <meta
+      property="og:title"
+      content="Nikhil Sharma — Resume | Python Backend Developer"
+    />
+    <meta
+      property="og:description"
+      content="Python Backend Developer resume: Django, FastAPI, REST APIs, PostgreSQL, Redis, AWS, Docker, SaaS platforms, and automation systems."
+    />
+    <meta
+      property="og:image"
+      content="https://nikhil-python-dev.vercel.app/assets/og-image.png"
+    />
+    <meta property="og:url" content="https://nikhil-python-dev.vercel.app/resume" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Nikhil Sharma — Resume | Python Backend Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Python Backend Developer resume: Django, FastAPI, REST APIs, PostgreSQL, Redis, AWS, Docker, SaaS, and automation."
+    />
+    <meta
+      name="twitter:image"
+      content="https://nikhil-python-dev.vercel.app/assets/og-image.png"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nikhil Sharma",
+        "jobTitle": "Python Backend Developer",
+        "description": "Python Backend Developer with 3.5+ years of experience building scalable Django, FastAPI, REST API, PostgreSQL, Redis, AWS, and automation systems.",
+        "url": "https://nikhil-python-dev.vercel.app/resume",
+        "email": "mailto:ns998011@gmail.com",
+        "telephone": "+91-70009-88644",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New Delhi",
+          "addressRegion": "Delhi",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/nikhil-sharma-286b6221b",
+          "https://github.com/python-coder-nikhil"
+        ],
+        "knowsAbout": [
+          "Python", "Django", "Django REST Framework", "FastAPI", "Flask",
+          "PostgreSQL", "MySQL", "Redis", "MongoDB", "Celery", "RabbitMQ",
+          "AWS", "Docker", "Linux", "Nginx", "REST APIs", "WebSockets",
+          "WhatsApp Business API", "Webhooks", "Playwright", "Selenium",
+          "RAG", "LangChain", "Git", "GitHub Actions"
+        ]
+      }
+    </script>
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/assets/favicon-64.png"
+      type="image/png"
+      sizes="64x64"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css?v=20251225c" />
+    <style>
+      .resume-hero {
+        padding: 72px 0 40px;
+        text-align: center;
+      }
+      .resume-hero .eyebrow { margin-bottom: 14px; }
+      .resume-hero h1 {
+        margin: 0 0 14px;
+        font-size: clamp(2.2rem, 5vw, 3.6rem);
+        letter-spacing: -0.05em;
+        line-height: 1.05;
+      }
+      .resume-hero .role {
+        color: var(--muted);
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+      }
+      .resume-hero .meta {
+        color: var(--muted-2);
+        font-size: 0.92rem;
+        margin-bottom: 28px;
+      }
+      .resume-hero .actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .resume-section { padding: 36px 0; }
+      .resume-section > .container {
+        background: linear-gradient(180deg, rgba(17, 26, 51, 0.7), rgba(13, 20, 40, 0.8));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 36px;
+        box-shadow: var(--shadow);
+      }
+      .resume-section h2 {
+        margin: 0 0 8px;
+        font-size: 1.6rem;
+        letter-spacing: -0.03em;
+      }
+      .resume-section .section-sub {
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      .resume-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .resume-block h3 {
+        margin: 0 0 12px;
+        font-size: 1.05rem;
+        color: var(--yellow);
+        letter-spacing: 0.02em;
+      }
+      .resume-block ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+      .resume-block li { margin-bottom: 8px; }
+      .job {
+        margin-bottom: 28px;
+      }
+      .job:last-child { margin-bottom: 0; }
+      .job h3 { color: var(--text); font-size: 1.15rem; margin-bottom: 4px; }
+      .job .job-meta {
+        color: var(--muted-2);
+        font-size: 0.88rem;
+        margin-bottom: 12px;
+      }
+      .job ul { padding-left: 20px; }
+      .job li { color: var(--muted); margin-bottom: 8px; }
+      .edu-item, .cert-item {
+        margin-bottom: 16px;
+      }
+      .edu-item strong, .cert-item strong { display: block; }
+      .edu-item span, .cert-item span { color: var(--muted); font-size: 0.92rem; }
+      .contact-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        color: var(--muted);
+      }
+      .contact-line a { color: var(--blue); }
+      .contact-line a:hover { text-decoration: underline; }
+      @media (max-width: 800px) {
+        .resume-grid { grid-template-columns: 1fr; }
+        .resume-section > .container { padding: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label="Nikhil Sharma — back to portfolio">
+          <span class="brand-mark">NS</span>
+          <span class="brand-text">Nikhil <span>Sharma</span></span>
+        </a>
+        <nav class="primary-nav" aria-label="Resume navigation">
+          <a href="/#about">About</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-primary" href="/resume.pdf" download>Download PDF</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="resume-hero">
+        <div class="container">
+          <p class="eyebrow">Resume</p>
+          <h1>Nikhil Sharma</h1>
+          <p class="role">Python Backend Developer</p>
+          <p class="meta">New Delhi, India · ns998011@gmail.com · +91-70009-88644 · Open to opportunities</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/resume.pdf" download>Download Resume (PDF)</a>
+            <a class="btn btn-secondary" href="/#projects">View Projects</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/nikhil-sharma-286b6221b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <div class="container">
+          <h2>Professional Summary</h2>
+          <p class="section-sub">Python Backend Developer with 3.5+ years of experience designing and maintaining production-level backend applications across API design, distributed systems, data pipelines, cloud infrastructure, and third-party integrations.</p>
+          <div class="resume-grid">
+            <div class="resume-block">
+              <h3>Core Skills</h3>
+              <ul>
+                <li><strong>Languages:</strong> Python, SQL, JavaScript</li>
+                <li><strong>Backend:</strong> Django, Django REST Framework, FastAPI, Flask, Celery, RabbitMQ, Cron Jobs</li>
+                <li><strong>Databases:</strong> PostgreSQL, MySQL, Redis, SQLite, MongoDB</li>
+                <li><strong>Cloud &amp; DevOps:</strong> AWS (EC2, S3, RDS, SES), Docker, Linux, Nginx, Gunicorn, GitHub Actions</li>
+                <li><strong>Frontend:</strong> React.js, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap</li>
+                <li><strong>Integrations:</strong> WhatsApp Business API, Amazon SES, Webhooks, Firebase FCM, WebSockets, Third-Party APIs</li>
+                <li><strong>AI &amp; Automation:</strong> Playwright, Selenium, BeautifulSoup, RAG Pipelines, pgvector, Ollama, Hugging Face, LangChain</li>
+                <li><strong>Tools:</strong> Git, GitHub, Postman, VS Code, pytest, Swagger/OpenAPI</li>
+              </ul>
+            </div>
+            <div class="resume-block">
+              <h3>Key Achievements</h3>
+              <ul>
+                <li>100K+ messages processed daily on WhatsApp platform with 99.9% delivery success rate</li>
+                <li>45% API latency reduction (400ms → 220ms) via query optimization, indexing, and refactoring</li>
+                <li>60% reduction in manual campaign operations effort through automation</li>
+                <li>10K+ active volunteers and beneficiaries on civic engagement platform</li>
+                <li>150+ client websites automated in AI video generation pipeline</li>
+                <li>70% reduction in manual effort per video in scrape-to-publish automation</li>
+                <li>40% faster semantic search on RAG knowledge-base queries</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <div class="container">
+          <h2>Experience</h2>
+          <p class="section-sub">Backend development across SaaS platforms, messaging infrastructure, automation systems, and customer-facing applications.</p>
+
+          <div class="job">
+            <h3>Python Developer — ITSolution4India</h3>
+            <p class="job-meta">New Delhi, India · Oct 2025 — Present</p>
+            <ul>
+              <li>Led end-to-end design and delivery of 100+ REST APIs across Django, DRF, FastAPI, and PostgreSQL with Swagger/OpenAPI documentation.</li>
+              <li>Built asynchronous messaging services processing 100K+ messages daily using Celery, Redis, and RabbitMQ.</li>
+              <li>Reduced API latency by 45% (400ms → 220ms) through PostgreSQL query optimization, indexing, and backend refactoring.</li>
+              <li>Debugged production incidents across WhatsApp/RCS webhook automation; improved validation and automated failure recovery.</li>
+              <li>Implemented JWT authentication, RBAC, and CI/CD pipelines with GitHub Actions for Nginx/Gunicorn deployments.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3>Junior Web Developer — Gaurish Technologies Pvt Ltd</h3>
+            <p class="job-meta">Gwalior, India · Jun 2023 — Sep 2025</p>
+            <ul>
+              <li>Developed Django web applications, REST APIs, and admin reporting modules using Python, JavaScript, HTML, and CSS.</li>
+              <li>Optimized MySQL schemas and indexes; integrated third-party APIs with validation middleware for reliable data sync.</li>
+              <li>Automated large-scale data collection with Playwright, Selenium, and BeautifulSoup for a real-time news retrieval engine.</li>
+              <li>Delivered custom admin dashboards, reporting modules, user management, and third-party API integrations.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <div class="container">
+          <h2>Selected Projects</h2>
+          <p class="section-sub">Production backend platforms and automation pipelines — full details on the <a href="/#projects" style="color: var(--blue)">portfolio projects page</a>.</p>
+          <div class="resume-grid">
+            <div class="resume-block">
+              <h3>Backend &amp; SaaS</h3>
+              <ul>
+                <li><strong>WhatsApp, SMS &amp; RCS Communication SaaS</strong> — multi-channel campaign platform with webhook idempotency, AI template moderation, 100K+ messages/day</li>
+                <li><strong>Bulk Email Marketing SaaS</strong> — queued delivery via AWS SES/Postfix, campaign scheduling, engagement tracking, credit metering</li>
+                <li><strong>Outbound &amp; Inbound Calling Infrastructure</strong> — multi-tenant telephony, custom IVR flows, Asterisk/SIP, Docker</li>
+                <li><strong>E-Commerce Admin Panel</strong> — RBAC, vendor isolation, order/payment lifecycle, real-time chat via Django Channels</li>
+                <li><strong>Django Wallet Billing System</strong> — ledger transactions, per-minute metering, duplicate-deduction protection</li>
+              </ul>
+            </div>
+            <div class="resume-block">
+              <h3>AI &amp; Automation</h3>
+              <ul>
+                <li><strong>Kype — AI News &amp; Crypto Alerting</strong> — natural-language monitoring, provider routing, real-time notifications</li>
+                <li><strong>AI-Powered Chatbot &amp; RAG Platform</strong> — pgvector semantic search, Ollama, session-aware conversations</li>
+                <li><strong>Agentic Image-to-Video Platform</strong> — detection, segmentation, motion synthesis, render pipeline</li>
+                <li><strong>AI Video Automation Platform</strong> — scraping, media processing, AI content generation, YouTube publishing</li>
+                <li><strong>Haryana Namo Sewa Portal</strong> — civic platform, 10K+ users, OTP/JWT auth, AI-assisted matching</li>
+                <li><strong>Marketplace Posting Automation</strong> — React dashboard + Node.js API + Chrome/Firefox/Edge extensions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <div class="container">
+          <h2>Education &amp; Certifications</h2>
+          <div class="resume-grid">
+            <div class="resume-block">
+              <h3>Education</h3>
+              <div class="edu-item">
+                <strong>B.Tech — Computer Science &amp; Engineering</strong>
+                <span>Maharana Pratap College of Technology, Gwalior, Madhya Pradesh, India · 2019–2022</span>
+              </div>
+              <div class="edu-item">
+                <strong>Diploma — Computer Science &amp; Engineering</strong>
+                <span>Govt Polytechnic College, Bhind, Madhya Pradesh, India · 2016–2019</span>
+              </div>
+            </div>
+            <div class="resume-block">
+              <h3>Certifications</h3>
+              <div class="cert-item">
+                <strong>Claude Certified Developer — Foundations</strong>
+                <span>Anthropic · Dec 2026</span>
+              </div>
+              <div class="cert-item">
+                <strong>AWS Cloud Quest: Cloud Practitioner</strong>
+                <span>AWS Training Badge · Oct 2026</span>
+              </div>
+              <div class="cert-item">
+                <strong>Python Full-Stack Development Certification</strong>
+                <span>Pentagon Space, Bangalore · May 2022</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <div class="container">
+          <h2>Contact</h2>
+          <div class="contact-line">
+            <span>📧 <a href="mailto:ns998011@gmail.com">ns998011@gmail.com</a></span>
+            <span>📱 +91-70009-88644</span>
+            <span>📍 New Delhi, India</span>
+            <span>💼 <a href="https://www.linkedin.com/in/nikhil-sharma-286b6221b" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+            <span>🐙 <a href="https://github.com/python-coder-nikhil" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+            <span>🌐 <a href="/">Portfolio</a></span>
+          </div>
+          <p style="margin-top: 24px">
+            <a class="btn btn-primary" href="/resume.pdf" download>Download Resume (PDF)</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <a class="brand" href="/" aria-label="Back to portfolio">
+          <span class="brand-mark">NS</span>
+          <span class="brand-text">Nikhil <span>Sharma</span></span>
+        </a>
+        <p>Python Backend Developer · Django · FastAPI · PostgreSQL · AWS</p>
+        <p class="copyright">© <span id="year">2026</span> Nikhil Sharma. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+    </script>
+  </body>
+</html>
