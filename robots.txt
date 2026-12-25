@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nikhil-sharma.vercel.app/sitemap.xml
+Sitemap: https://nikhil-python-dev.vercel.app/sitemap.xml

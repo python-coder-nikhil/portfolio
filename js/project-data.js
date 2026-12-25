@@ -7,7 +7,7 @@ window.PROJECT_DEEP_DIVES = [
       "A business messaging platform that helps teams send and track WhatsApp, SMS, RCS, and email campaigns automatically.",
     role: "Backend Platform Engineer",
     cardImpact:
-      "Automated communication workflows and reduced manual campaign effort by 80%.",
+      "Automated communication workflows and reduced manual campaign effort by 60%.",
     hiring: {
       headline: "Turn scattered customer messaging into one reliable campaign engine.",
       summary:
@@ -39,7 +39,7 @@ window.PROJECT_DEEP_DIVES = [
       achievements: [
         "100K+ messages processed daily on the WhatsApp platform.",
         "99.9% delivery reliability for high-volume messaging.",
-        "80% reduction in manual campaign operations effort.",
+        "60% reduction in manual campaign operations effort.",
       ],
     },
     team: {
