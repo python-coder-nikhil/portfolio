@@ -201,8 +201,51 @@
 
   document.querySelectorAll(".metric-value[data-count]").forEach((el) => metricObserver?.observe(el));
 
-  const toggleProjects = document.getElementById("toggleProjects");
+  const projectsGrid = document.getElementById("projectsGrid");
   const projectsMore = document.getElementById("projectsMore");
+  const toggleProjects = document.getElementById("toggleProjects");
+  const projectsActions = document.querySelector(".projects-more-actions");
+  const projectCards = projectsGrid && projectsMore
+    ? [...projectsGrid.querySelectorAll(".project-card"), ...projectsMore.querySelectorAll(".project-card")]
+    : [];
+
+  const projectColumns = () => {
+    if (!projectsGrid) return 1;
+    const tracks = getComputedStyle(projectsGrid).gridTemplateColumns.split(" ").filter(Boolean);
+    return Math.max(tracks.length, 1);
+  };
+
+  const layoutProjects = () => {
+    if (!projectsGrid || !projectsMore || !projectCards.length) return;
+    const visibleCount = Math.min(projectColumns() === 3 ? 9 : 8, projectCards.length);
+    let mainPos = 0;
+    let morePos = 0;
+    projectCards.forEach((card, index) => {
+      const inMain = index < visibleCount;
+      const target = inMain ? projectsGrid : projectsMore;
+      const position = inMain ? mainPos++ : morePos++;
+      const reference = target.children[position] || null;
+      if (card !== reference) target.insertBefore(card, reference);
+    });
+    const hiddenCount = projectCards.length - visibleCount;
+    if (projectsActions) projectsActions.style.display = hiddenCount ? "" : "none";
+    if (!hiddenCount) {
+      projectsMore.classList.add("is-hidden");
+      projectsMore.classList.remove("is-open", "is-closing");
+      if (toggleProjects) {
+        toggleProjects.textContent = "Show More Projects";
+        toggleProjects.setAttribute("aria-expanded", "false");
+      }
+    }
+  };
+
+  let projectsResizeTimer;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(projectsResizeTimer);
+    projectsResizeTimer = window.setTimeout(layoutProjects, 150);
+  });
+  layoutProjects();
+
   toggleProjects?.addEventListener("click", () => {
     if (!projectsMore || projectsMore.classList.contains("is-closing")) return;
 
