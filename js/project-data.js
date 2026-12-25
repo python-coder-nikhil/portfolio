@@ -569,374 +569,8 @@ window.PROJECT_DEEP_DIVES = [
     },
   },
   {
-    id: "wallet-billing",
-    index: "04",
-    title: "Django Wallet-Based Session Billing System",
-    cardDescription:
-      "Independent technical assessment: a prepaid wallet system that tracks session usage minute by minute and prevents duplicate charges.",
-    role: "Backend Billing Engineer — solo assessment build",
-    cardImpact:
-      "Reliable usage-based billing for session-driven products.",
-    hiring: {
-      headline: "Usage-based billing that customers can trust and operators can audit.",
-      summary:
-        "A wallet and session-billing system for products that charge based on time or usage, with clear transaction history and duplicate-charge protection.",
-      problem:
-        "Usage-based products need accurate charging, but retries, overlapping sessions, and concurrent requests can easily create duplicate deductions or lost updates.",
-      why:
-        "Billing errors damage trust quickly. Customers need transparent balances, while businesses need an auditable record of every charge.",
-      role:
-        "Designed backend billing flows, wallet transactions, session metering, and concurrency safeguards.",
-      contributions: [
-        "Wallet ledger and transaction history.",
-        "Per-minute session metering.",
-        "Idempotent deductions for safe retries.",
-        "Balance guards and auditable ledger entries.",
-        "JWT-authenticated billing APIs.",
-      ],
-      howItWorks: [
-        "A user adds funds to a prepaid wallet.",
-        "A billable session starts after balance validation.",
-        "Usage is measured continuously during the session.",
-        "Charges are written once to the ledger, even if requests retry.",
-        "Balance and transaction history remain available for audit.",
-      ],
-      value:
-        "Session-based products can bill accurately under concurrency while giving customers clear balance and transaction visibility.",
-      achievements: [
-        "Duplicate-deduction protection for concurrent usage.",
-        "Auditable ledger entries for every billing event.",
-        "Reliable balance handling for session-driven products.",
-      ],
-    },
-    team: {
-      summary:
-        "Django REST Framework billing backend with PostgreSQL ledger records, per-minute session metering, idempotent deductions, and JWT-secured APIs.",
-      stack: [
-        { name: "Python", why: "Backend language." },
-        { name: "Django REST Framework", why: "Billing APIs and serializers." },
-        { name: "PostgreSQL", why: "Transactional ledger and session state." },
-        { name: "JWT", why: "Authenticated billing access." },
-        { name: "Wallet Ledger", why: "Append-only financial record model." },
-      ],
-      architecture: {
-        title: "Billing write path",
-        columns: [
-          {
-            title: "Clients",
-            nodes: [
-              { id: "user", label: "End user", kind: "user" },
-              { id: "session", label: "Session service", kind: "api" },
-            ],
-          },
-          {
-            title: "API Layer",
-            nodes: [
-              { id: "drf", label: "DRF billing APIs", kind: "api" },
-              { id: "auth", label: "JWT auth", kind: "api" },
-              { id: "guard", label: "Balance guards", kind: "api" },
-            ],
-          },
-          {
-            title: "Billing Engine",
-            nodes: [
-              { id: "meter", label: "Session metering", kind: "worker" },
-              { id: "ledger", label: "Ledger writer", kind: "worker" },
-              { id: "idem", label: "Idempotency keys", kind: "worker" },
-            ],
-          },
-          {
-            title: "Data",
-            nodes: [
-              { id: "wallet", label: "Wallet balances", kind: "data" },
-              { id: "tx", label: "Transaction ledger", kind: "data" },
-              { id: "usage", label: "Usage records", kind: "data" },
-            ],
-          },
-        ],
-        edges: [
-          { from: "user", to: "drf", label: "top-up / balance" },
-          { from: "session", to: "drf", label: "session events" },
-          { from: "auth", to: "guard", label: "authorize request" },
-          { from: "drf", to: "guard", label: "check funds" },
-          { from: "guard", to: "meter", label: "start metering" },
-          { from: "meter", to: "ledger", label: "calculate charge" },
-          { from: "ledger", to: "idem", label: "dedupe writes" },
-          { from: "idem", to: "wallet", label: "update balance" },
-          { from: "idem", to: "tx", label: "append entry" },
-          { from: "usage", to: "meter", label: "usage ticks" },
-        ],
-      },
-      modules: [
-        { name: "Wallet management", responsibility: "Top-ups, balance reads, and wallet ownership." },
-        { name: "Session metering", responsibility: "Measure billable time and convert usage into charges." },
-        { name: "Ledger writer", responsibility: "Append transactions with idempotency and audit fields." },
-        { name: "Balance guards", responsibility: "Prevent sessions or deductions that exceed available funds." },
-        { name: "Transaction history", responsibility: "Expose auditable records for customers and operations." },
-      ],
-      workflowTitle: "Charge lifecycle",
-      workflow: [
-        { title: "Top up wallet", detail: "Credits are added through a verified transaction." },
-        { title: "Start session", detail: "System validates balance and opens a billable usage record." },
-        { title: "Meter usage", detail: "Per-minute usage is calculated from session events." },
-        { title: "Write deduction", detail: "Ledger entry is created once using an idempotency key." },
-        { title: "Update balance", detail: "Wallet balance and transaction history reflect the charge." },
-        { title: "Settle session", detail: "Final usage is reconciled and remaining state is closed." },
-      ],
-      sequenceTitle: "Deduction request under retry",
-      sequence: {
-        actors: ["Client", "DRF API", "Billing Engine", "Ledger", "Wallet"],
-        messages: [
-          { from: 0, to: 1, label: "Start/continue session", kind: "request" },
-          { from: 1, to: 2, label: "Calculate usage", kind: "request" },
-          { from: 2, to: 3, label: "Write ledger entry", kind: "request" },
-          { from: 3, to: 4, label: "Apply balance delta", kind: "event" },
-          { from: 3, to: 1, label: "Return transaction id", kind: "response" },
-          { from: 1, to: 0, label: "Confirm charge once", kind: "response" },
-        ],
-      },
-      apis: [
-        "Wallet balance and top-up endpoints.",
-        "Session start, heartbeat, and end events for metering.",
-        "Transaction history and ledger query endpoints.",
-        "Idempotent deduction endpoints for retry-safe writes.",
-      ],
-      auth: [
-        "JWT authentication for wallet and billing operations.",
-        "Ownership checks so users can only access their own wallet and sessions.",
-      ],
-      data: [
-        "Wallet balances must be derived from ledger transactions rather than mutable counters alone.",
-        "Session usage records and idempotency keys prevent duplicate deductions.",
-        "PostgreSQL transactions provide the consistency boundary for concurrent writes.",
-      ],
-      async: [
-        "Session metering can be driven by events or scheduled checks depending on product flow.",
-        "Retries must reuse the same idempotency key to remain safe.",
-      ],
-      challenges: [
-        {
-          title: "Concurrent deductions",
-          problem: "Overlapping sessions and retried requests can race when updating balances.",
-          solution: "Ledger-style records, database constraints, and idempotent deduction keys instead of balance-only updates.",
-        },
-        {
-          title: "Duplicate charges",
-          problem: "Network retries or worker restarts can repeat the same billing event.",
-          solution: "Idempotency keys and append-only transaction history make repeated writes safe.",
-        },
-        {
-          title: "Auditability",
-          problem: "Customers and finance teams need to understand every charge.",
-          solution: "Transaction history stores actor, amount, reason, session, and timestamp context.",
-        },
-      ],
-      contribution: [
-        "Wallet ledger design and transaction model.",
-        "Per-minute session billing and usage metering.",
-        "Idempotent deduction and duplicate-charge protection.",
-        "Balance guards, transaction history, and JWT-secured APIs.",
-      ],
-      database: {
-        title: "Core data domains",
-        note: "Financial correctness depends on immutable ledger entries and unique idempotency boundaries.",
-        entities: [
-          { name: "Wallet", fields: ["owner", "currency", "cached balance"], relations: ["has many LedgerEntries"] },
-          { name: "LedgerEntry", fields: ["amount", "type", "session", "idempotency key"], relations: ["belongs to Wallet", "belongs to Session"] },
-          { name: "BillingSession", fields: ["start", "end", "status", "rate"], relations: ["has many UsageRecords", "has many LedgerEntries"] },
-          { name: "UsageRecord", fields: ["minutes", "timestamp", "metering source"], relations: ["belongs to BillingSession"] },
-        ],
-      },
-    },
-  },
-  {
-    id: "webhook-automation",
-    index: "05",
-    title: "Webhook Automation & Integration System",
-    cardDescription:
-      "The reusable webhook ingestion and integration layer of the messaging platform — receives provider updates, validates signatures, removes duplicates, and triggers the right backend actions.",
-    role: "Integration Backend Engineer — messaging platform module",
-    cardImpact:
-      "Dependable third-party integrations with safe event processing.",
-    hiring: {
-      headline: "Connect outside services safely, even when their updates are messy.",
-      summary:
-        "An integration layer for receiving webhook events from third-party providers, validating them, removing duplicates, and triggering reliable backend actions.",
-      problem:
-        "External services send events that may be delayed, repeated, out of order, or formatted differently. Bad handling creates duplicate actions and missed updates.",
-      why:
-        "Businesses depend on integrations for payments, messaging, support, and operations. Event handling must be secure, repeatable, and recoverable.",
-      role:
-        "Built the ingestion, normalization, idempotency, retry, and observability layer for webhook-driven workflows.",
-      contributions: [
-        "Secure webhook ingestion with signature validation.",
-        "Provider adapters and event normalization.",
-        "Entity matching and idempotent event processing.",
-        "Retry, dead-letter handling, and failure observability.",
-        "Replay controls for operational recovery.",
-      ],
-      howItWorks: [
-        "A provider sends an event to the webhook endpoint.",
-        "The system verifies the signature and identifies the source.",
-        "The payload is normalized into a standard event format.",
-        "Duplicate events are detected and safe events are queued.",
-        "Workers process the event and record success or failure for replay.",
-      ],
-      value:
-        "Third-party integrations become safer to operate because events can be retried, inspected, and recovered without duplicate side effects.",
-      achievements: [
-        "Signature-validated webhook ingestion.",
-        "Idempotent processing for duplicate provider events.",
-        "Explicit retry and dead-letter recovery workflows.",
-      ],
-    },
-    team: {
-      summary:
-        "Event-driven integration layer using Python/FastAPI or Django endpoints, Redis-backed queues, normalized provider envelopes, idempotent consumers, and replay controls.",
-      stack: [
-        { name: "Python", why: "Core service language." },
-        { name: "FastAPI", why: "High-throughput webhook endpoints." },
-        { name: "Django", why: "Core platform integration where applicable." },
-        { name: "Webhooks", why: "Provider event ingestion." },
-        { name: "Redis", why: "Queue/state support for event processing." },
-      ],
-      architecture: {
-        title: "Webhook ingestion pipeline",
-        columns: [
-          {
-            title: "Providers",
-            nodes: [
-              { id: "providerA", label: "Provider A", kind: "external" },
-              { id: "providerB", label: "Provider B", kind: "external" },
-              { id: "providerC", label: "Provider C", kind: "external" },
-            ],
-          },
-          {
-            title: "Ingress",
-            nodes: [
-              { id: "endpoint", label: "Webhook endpoints", kind: "api" },
-              { id: "verify", label: "Signature validation", kind: "api" },
-              { id: "normalize", label: "Event normalizer", kind: "api" },
-            ],
-          },
-          {
-            title: "Processing",
-            nodes: [
-              { id: "queue", label: "Redis queue", kind: "worker" },
-              { id: "consumer", label: "Idempotent consumer", kind: "worker" },
-              { id: "matcher", label: "Entity matcher", kind: "worker" },
-            ],
-          },
-          {
-            title: "Business & Recovery",
-            nodes: [
-              { id: "services", label: "Domain services", kind: "api" },
-              { id: "dlq", label: "Dead-letter/replay", kind: "data" },
-              { id: "logs", label: "Delivery logs", kind: "data" },
-            ],
-          },
-        ],
-        edges: [
-          { from: "providerA", to: "endpoint", label: "POST event" },
-          { from: "providerB", to: "endpoint", label: "POST event" },
-          { from: "providerC", to: "endpoint", label: "POST event" },
-          { from: "endpoint", to: "verify", label: "raw payload" },
-          { from: "verify", to: "normalize", label: "verified event" },
-          { from: "normalize", to: "queue", label: "enqueue" },
-          { from: "queue", to: "consumer", label: "process" },
-          { from: "consumer", to: "matcher", label: "resolve entity" },
-          { from: "matcher", to: "services", label: "apply action" },
-          { from: "consumer", to: "dlq", label: "failed event" },
-          { from: "consumer", to: "logs", label: "delivery status" },
-        ],
-      },
-      modules: [
-        { name: "Webhook ingress", responsibility: "Receive provider callbacks quickly and acknowledge safely." },
-        { name: "Signature validation", responsibility: "Verify provider authenticity before processing." },
-        { name: "Event normalization", responsibility: "Convert provider-specific payloads into a stable internal format." },
-        { name: "Entity matching", responsibility: "Map events to the correct tenant, record, or workflow." },
-        { name: "Idempotent consumers", responsibility: "Prevent duplicate side effects from repeated events." },
-        { name: "Replay and dead-letter", responsibility: "Recover failed events without losing audit context." },
-      ],
-      workflowTitle: "Event processing flow",
-      workflow: [
-        { title: "Receive event", detail: "Provider posts a webhook to the ingress endpoint." },
-        { title: "Verify source", detail: "Signature and provider checks reject invalid traffic." },
-        { title: "Normalize payload", detail: "Provider-specific fields are converted into a standard event envelope." },
-        { title: "Deduplicate", detail: "Event keys prevent the same provider event from being processed twice." },
-        { title: "Process action", detail: "Workers apply the business action against the matched entity." },
-        { title: "Record outcome", detail: "Success, retry, or dead-letter status is stored for observability." },
-      ],
-      sequenceTitle: "Provider event to business update",
-      sequence: {
-        actors: ["Provider", "Ingress", "Queue", "Consumer", "Domain Service"],
-        messages: [
-          { from: 0, to: 1, label: "POST webhook", kind: "request" },
-          { from: 1, to: 2, label: "Enqueue normalized event", kind: "event" },
-          { from: 2, to: 3, label: "Deliver job", kind: "event" },
-          { from: 3, to: 4, label: "Apply domain action", kind: "request" },
-          { from: 4, to: 3, label: "Return result", kind: "response" },
-          { from: 3, to: 1, label: "Record delivery status", kind: "event" },
-        ],
-      },
-      apis: [
-        "Provider-specific webhook endpoints with signature checks.",
-        "Internal event inspection and replay endpoints.",
-        "Delivery-status and dead-letter reporting endpoints.",
-      ],
-      auth: [
-        "Provider signature validation for inbound webhooks.",
-        "Authenticated internal controls for replay and inspection.",
-      ],
-      data: [
-        "Raw provider payloads, normalized events, delivery attempts, and dead-letter records.",
-        "Entity mapping keys connect provider identifiers to internal records.",
-        "Redis queues coordinate asynchronous processing and retries.",
-      ],
-      async: [
-        "Ingress acknowledges quickly and delegates heavy processing to workers.",
-        "Retries use bounded attempts before moving events to dead-letter handling.",
-        "Replay controls allow safe reprocessing after fixes.",
-      ],
-      challenges: [
-        {
-          title: "Untrusted inbound events",
-          problem: "Webhook payloads can be forged, malformed, or provider-specific.",
-          solution: "Signature validation, schema checks, and normalization before business logic.",
-        },
-        {
-          title: "Duplicate side effects",
-          problem: "Providers do not guarantee exactly-once delivery or ordering.",
-          solution: "Idempotency keys, entity matching, and deduplicated consumers.",
-        },
-        {
-          title: "Failure recovery",
-          problem: "A failed event must not disappear or block later events.",
-          solution: "Retry queues, dead-letter storage, delivery logs, and replay controls.",
-        },
-      ],
-      contribution: [
-        "Webhook ingress and provider signature validation.",
-        "Event normalization and entity matching.",
-        "Idempotent consumers, retry logic, and dead-letter handling.",
-        "Delivery logs and replay controls for production recovery.",
-      ],
-      database: {
-        title: "Core data domains",
-        note: "Integration reliability depends on preserving raw events while processing normalized state.",
-        entities: [
-          { name: "WebhookEndpoint", fields: ["provider", "secret reference", "tenant"], relations: ["receives RawEvents"] },
-          { name: "RawEvent", fields: ["payload", "signature", "received at"], relations: ["produces NormalizedEvent"] },
-          { name: "NormalizedEvent", fields: ["event type", "entity key", "idempotency key"], relations: ["consumed by Workers"] },
-          { name: "DeliveryAttempt", fields: ["attempt", "result", "error"], relations: ["belongs to NormalizedEvent"] },
-          { name: "DeadLetterEvent", fields: ["payload", "failure reason", "replay status"], relations: ["can be replayed"] },
-        ],
-      },
-    },
-  },
-  {
     id: "kype-alerts",
-    index: "06",
+    index: "04",
     title: "Kype — AI News & Crypto Alerting Platform",
     cardDescription:
       "An alerting platform where users describe what they want to monitor in their own language and get notified when matching news or market updates appear.",
@@ -1130,7 +764,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "ecommerce-admin",
-    index: "07",
+    index: "05",
     title: "E-Commerce Admin Panel",
     cardDescription:
       "A full-stack e-commerce admin panel covering role management, vendor management, inventory, order and payment tracking, live notifications, in-app chat, and announcement management.",
@@ -1362,7 +996,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "image-to-video",
-    index: "08",
+    index: "06",
     title: "Agentic Image-to-Video Generation Platform",
     cardDescription:
       "An AI tool that turns a still image into a short video by detecting elements like water, smoke, or clouds and animating them realistically.",
@@ -1547,7 +1181,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "namo-sewa",
-    index: "09",
+    index: "07",
     title: "Haryana Namo Sewa Portal",
     cardDescription:
       "A civic platform that helps volunteers and beneficiaries discover events, receive notifications, and get AI-assisted matching for sewa activities.",
@@ -1744,7 +1378,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "rag-chatbot",
-    index: "10",
+    index: "08",
     title: "AI-Powered Chatbot & RAG Platform",
     cardDescription:
       "A private AI assistant where users can chat, upload knowledge, search past conversations, and get answers grounded in their own documents.",
@@ -1942,7 +1576,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "video-automation",
-    index: "11",
+    index: "09",
     title: "AI-Powered Video Automation Platform",
     cardDescription:
       "An automation pipeline that finds vehicle listings, creates marketing content and voiceovers, and publishes videos without manual editing.",
@@ -2125,8 +1759,189 @@ window.PROJECT_DEEP_DIVES = [
     },
   },
   {
+    id: "wallet-billing",
+    index: "10",
+    title: "Django Wallet-Based Session Billing System",
+    cardDescription:
+      "Independent technical assessment: a prepaid wallet system that tracks session usage minute by minute and prevents duplicate charges.",
+    role: "Backend Billing Engineer — solo assessment build",
+    cardImpact:
+      "Reliable usage-based billing for session-driven products.",
+    hiring: {
+      headline: "Usage-based billing that customers can trust and operators can audit.",
+      summary:
+        "A wallet and session-billing system for products that charge based on time or usage, with clear transaction history and duplicate-charge protection.",
+      problem:
+        "Usage-based products need accurate charging, but retries, overlapping sessions, and concurrent requests can easily create duplicate deductions or lost updates.",
+      why:
+        "Billing errors damage trust quickly. Customers need transparent balances, while businesses need an auditable record of every charge.",
+      role:
+        "Designed backend billing flows, wallet transactions, session metering, and concurrency safeguards.",
+      contributions: [
+        "Wallet ledger and transaction history.",
+        "Per-minute session metering.",
+        "Idempotent deductions for safe retries.",
+        "Balance guards and auditable ledger entries.",
+        "JWT-authenticated billing APIs.",
+      ],
+      howItWorks: [
+        "A user adds funds to a prepaid wallet.",
+        "A billable session starts after balance validation.",
+        "Usage is measured continuously during the session.",
+        "Charges are written once to the ledger, even if requests retry.",
+        "Balance and transaction history remain available for audit.",
+      ],
+      value:
+        "Session-based products can bill accurately under concurrency while giving customers clear balance and transaction visibility.",
+      achievements: [
+        "Duplicate-deduction protection for concurrent usage.",
+        "Auditable ledger entries for every billing event.",
+        "Reliable balance handling for session-driven products.",
+      ],
+    },
+    team: {
+      summary:
+        "Django REST Framework billing backend with PostgreSQL ledger records, per-minute session metering, idempotent deductions, and JWT-secured APIs.",
+      stack: [
+        { name: "Python", why: "Backend language." },
+        { name: "Django REST Framework", why: "Billing APIs and serializers." },
+        { name: "PostgreSQL", why: "Transactional ledger and session state." },
+        { name: "JWT", why: "Authenticated billing access." },
+        { name: "Wallet Ledger", why: "Append-only financial record model." },
+      ],
+      architecture: {
+        title: "Billing write path",
+        columns: [
+          {
+            title: "Clients",
+            nodes: [
+              { id: "user", label: "End user", kind: "user" },
+              { id: "session", label: "Session service", kind: "api" },
+            ],
+          },
+          {
+            title: "API Layer",
+            nodes: [
+              { id: "drf", label: "DRF billing APIs", kind: "api" },
+              { id: "auth", label: "JWT auth", kind: "api" },
+              { id: "guard", label: "Balance guards", kind: "api" },
+            ],
+          },
+          {
+            title: "Billing Engine",
+            nodes: [
+              { id: "meter", label: "Session metering", kind: "worker" },
+              { id: "ledger", label: "Ledger writer", kind: "worker" },
+              { id: "idem", label: "Idempotency keys", kind: "worker" },
+            ],
+          },
+          {
+            title: "Data",
+            nodes: [
+              { id: "wallet", label: "Wallet balances", kind: "data" },
+              { id: "tx", label: "Transaction ledger", kind: "data" },
+              { id: "usage", label: "Usage records", kind: "data" },
+            ],
+          },
+        ],
+        edges: [
+          { from: "user", to: "drf", label: "top-up / balance" },
+          { from: "session", to: "drf", label: "session events" },
+          { from: "auth", to: "guard", label: "authorize request" },
+          { from: "drf", to: "guard", label: "check funds" },
+          { from: "guard", to: "meter", label: "start metering" },
+          { from: "meter", to: "ledger", label: "calculate charge" },
+          { from: "ledger", to: "idem", label: "dedupe writes" },
+          { from: "idem", to: "wallet", label: "update balance" },
+          { from: "idem", to: "tx", label: "append entry" },
+          { from: "usage", to: "meter", label: "usage ticks" },
+        ],
+      },
+      modules: [
+        { name: "Wallet management", responsibility: "Top-ups, balance reads, and wallet ownership." },
+        { name: "Session metering", responsibility: "Measure billable time and convert usage into charges." },
+        { name: "Ledger writer", responsibility: "Append transactions with idempotency and audit fields." },
+        { name: "Balance guards", responsibility: "Prevent sessions or deductions that exceed available funds." },
+        { name: "Transaction history", responsibility: "Expose auditable records for customers and operations." },
+      ],
+      workflowTitle: "Charge lifecycle",
+      workflow: [
+        { title: "Top up wallet", detail: "Credits are added through a verified transaction." },
+        { title: "Start session", detail: "System validates balance and opens a billable usage record." },
+        { title: "Meter usage", detail: "Per-minute usage is calculated from session events." },
+        { title: "Write deduction", detail: "Ledger entry is created once using an idempotency key." },
+        { title: "Update balance", detail: "Wallet balance and transaction history reflect the charge." },
+        { title: "Settle session", detail: "Final usage is reconciled and remaining state is closed." },
+      ],
+      sequenceTitle: "Deduction request under retry",
+      sequence: {
+        actors: ["Client", "DRF API", "Billing Engine", "Ledger", "Wallet"],
+        messages: [
+          { from: 0, to: 1, label: "Start/continue session", kind: "request" },
+          { from: 1, to: 2, label: "Calculate usage", kind: "request" },
+          { from: 2, to: 3, label: "Write ledger entry", kind: "request" },
+          { from: 3, to: 4, label: "Apply balance delta", kind: "event" },
+          { from: 3, to: 1, label: "Return transaction id", kind: "response" },
+          { from: 1, to: 0, label: "Confirm charge once", kind: "response" },
+        ],
+      },
+      apis: [
+        "Wallet balance and top-up endpoints.",
+        "Session start, heartbeat, and end events for metering.",
+        "Transaction history and ledger query endpoints.",
+        "Idempotent deduction endpoints for retry-safe writes.",
+      ],
+      auth: [
+        "JWT authentication for wallet and billing operations.",
+        "Ownership checks so users can only access their own wallet and sessions.",
+      ],
+      data: [
+        "Wallet balances must be derived from ledger transactions rather than mutable counters alone.",
+        "Session usage records and idempotency keys prevent duplicate deductions.",
+        "PostgreSQL transactions provide the consistency boundary for concurrent writes.",
+      ],
+      async: [
+        "Session metering can be driven by events or scheduled checks depending on product flow.",
+        "Retries must reuse the same idempotency key to remain safe.",
+      ],
+      challenges: [
+        {
+          title: "Concurrent deductions",
+          problem: "Overlapping sessions and retried requests can race when updating balances.",
+          solution: "Ledger-style records, database constraints, and idempotent deduction keys instead of balance-only updates.",
+        },
+        {
+          title: "Duplicate charges",
+          problem: "Network retries or worker restarts can repeat the same billing event.",
+          solution: "Idempotency keys and append-only transaction history make repeated writes safe.",
+        },
+        {
+          title: "Auditability",
+          problem: "Customers and finance teams need to understand every charge.",
+          solution: "Transaction history stores actor, amount, reason, session, and timestamp context.",
+        },
+      ],
+      contribution: [
+        "Wallet ledger design and transaction model.",
+        "Per-minute session billing and usage metering.",
+        "Idempotent deduction and duplicate-charge protection.",
+        "Balance guards, transaction history, and JWT-secured APIs.",
+      ],
+      database: {
+        title: "Core data domains",
+        note: "Financial correctness depends on immutable ledger entries and unique idempotency boundaries.",
+        entities: [
+          { name: "Wallet", fields: ["owner", "currency", "cached balance"], relations: ["has many LedgerEntries"] },
+          { name: "LedgerEntry", fields: ["amount", "type", "session", "idempotency key"], relations: ["belongs to Wallet", "belongs to Session"] },
+          { name: "BillingSession", fields: ["start", "end", "status", "rate"], relations: ["has many UsageRecords", "has many LedgerEntries"] },
+          { name: "UsageRecord", fields: ["minutes", "timestamp", "metering source"], relations: ["belongs to BillingSession"] },
+        ],
+      },
+    },
+  },
+  {
     id: "marketplace-automation",
-    index: "12",
+    index: "11",
     title: "Multi-Browser Marketplace Posting Automation",
     cardDescription:
       "Browser extensions I built for Chrome, Firefox, and Edge — sellers manage inventory in a React dashboard, and the extensions authenticate against a Node.js API and handle all marketplace posting automatically.",

@@ -218,10 +218,9 @@
   const layoutProjects = () => {
     if (!projectsGrid || !projectsMore || !projectCards.length) return;
     const cols = projectColumns();
-    let visibleCount = Math.min(cols === 3 ? 9 : 8, projectCards.length);
-    let hiddenCount = projectCards.length - visibleCount;
-    if (hiddenCount > 0 && hiddenCount < cols) visibleCount = projectCards.length;
-    hiddenCount = projectCards.length - visibleCount;
+    const visibleCount = Math.min(cols === 3 ? 9 : 8, projectCards.length);
+    const hiddenCount = projectCards.length - visibleCount;
+    projectsMore.style.gridTemplateColumns = `repeat(${cols}, minmax(315px, 1fr))`;
     let mainPos = 0;
     let morePos = 0;
     projectCards.forEach((card, index) => {
