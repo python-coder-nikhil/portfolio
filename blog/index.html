@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog — Python Backend Engineering | Nikhil Sharma</title>
+    <meta
+      name="description"
+      content="Articles on Python backend engineering by Nikhil Sharma: Django REST Framework webhooks, FastAPI vs Django, multi-tenant SaaS architecture, PostgreSQL, Redis, and AWS."
+    />
+    <meta name="author" content="Nikhil Sharma" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#060a14" />
+    <link rel="canonical" href="https://nikhil-python-dev.vercel.app/blog" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nikhil Sharma" />
+    <meta
+      property="og:title"
+      content="Blog — Python Backend Engineering | Nikhil Sharma"
+    />
+    <meta
+      property="og:description"
+      content="Articles on Django, FastAPI, webhooks, SaaS architecture, PostgreSQL, Redis, and AWS."
+    />
+    <meta
+      property="og:image"
+      content="https://nikhil-python-dev.vercel.app/assets/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://nikhil-python-dev.vercel.app/blog" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Blog — Python Backend Engineering | Nikhil Sharma"
+    />
+    <meta
+      name="twitter:description"
+      content="Articles on Django, FastAPI, webhooks, SaaS architecture, PostgreSQL, Redis, and AWS."
+    />
+    <meta
+      name="twitter:image"
+      content="https://nikhil-python-dev.vercel.app/assets/og-image.png"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "Nikhil Sharma — Python Backend Engineering Blog",
+        "url": "https://nikhil-python-dev.vercel.app/blog",
+        "author": {
+          "@type": "Person",
+          "name": "Nikhil Sharma",
+          "url": "https://nikhil-python-dev.vercel.app"
+        },
+        "description": "Articles on Python backend engineering: Django, FastAPI, webhooks, SaaS architecture, PostgreSQL, Redis, and AWS."
+      }
+    </script>
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/assets/favicon-64.png"
+      type="image/png"
+      sizes="64x64"
+    />
+    <link rel="apple-touch-icon" href="/assets/favicon-64.png" />
+    <link rel="stylesheet" href="/css/fonts.css?v=20251226" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio-theme");
+          if (!theme)
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta)
+            meta.setAttribute(
+              "content",
+              theme === "light" ? "#f7f9ff" : "#060a14",
+            );
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css?v=20251226p" />
+    <link rel="stylesheet" href="/css/blog.css?v=20251226" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="icon-snake" viewBox="0 0 64 64">
+          <path
+            d="M15 45c7-2 9-10 16-10s9 8 15 4c4-3 4-9 0-12"
+            fill="none"
+            stroke="#ffd43b"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <circle cx="45" cy="24" r="7" fill="#ffd43b" />
+          <circle cx="47" cy="23" r="2" fill="#0b1020" />
+        </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="12"
+            r="4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+          <path
+            d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label="Nikhil Sharma home">
+          <span class="brand-mark"
+            ><svg class="icon"><use href="#icon-snake" /></svg
+          ></span>
+          <span class="brand-text">Nikhil <span>Sharma</span></span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/#about">About</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#experience">Experience</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <svg class="icon icon-sun"><use href="#icon-sun" /></svg>
+            <svg class="icon icon-moon"><use href="#icon-moon" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="blog-hero">
+        <div class="container">
+          <p class="eyebrow">Writing</p>
+          <h1>Python backend engineering, in practice</h1>
+          <p>
+            Notes from building production systems — webhooks, SaaS
+            architecture, APIs, and the trade-offs that actually matter.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="blog-grid">
+            <a class="post-card" href="/blog/django-webhook-idempotency/">
+              <span class="post-tag">Django · Webhooks</span>
+              <h2>
+                Django REST Framework webhook idempotency: stop processing the
+                same event twice
+              </h2>
+              <p>
+                Provider retries, at-least-once delivery, and duplicate side
+                effects — how to make webhook handlers safe in production with
+                deduplication keys and database constraints.
+              </p>
+              <span class="post-meta">Dec 2026 · 8 min read</span>
+            </a>
+
+            <a class="post-card" href="/blog/fastapi-vs-django-saas/">
+              <span class="post-tag">FastAPI · Django</span>
+              <h2>FastAPI vs Django for SaaS backends: an honest comparison</h2>
+              <p>
+                Async performance, ORM maturity, admin panel, ecosystem, and
+                team velocity — which framework fits a multi-tenant SaaS
+                product, and when to use both.
+              </p>
+              <span class="post-meta">Dec 2026 · 7 min read</span>
+            </a>
+
+            <a class="post-card" href="/blog/multi-tenant-saas-django/">
+              <span class="post-tag">SaaS · PostgreSQL</span>
+              <h2>
+                Building a multi-tenant SaaS backend with Django and PostgreSQL
+              </h2>
+              <p>
+                Schema-per-tenant vs shared schema with tenant_id — isolation
+                strategies, row-level security, connection pooling with
+                PgBouncer, and migration patterns that scale.
+              </p>
+              <span class="post-meta">Dec 2026 · 9 min read</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <a class="brand" href="/" aria-label="Back to top"
+          ><span class="brand-mark"
+            ><svg class="icon"><use href="#icon-snake" /></svg></span
+          ><span class="brand-text">Nikhil <span>Sharma</span></span></a
+        >
+        <p>Python Backend Developer · Django · FastAPI · PostgreSQL · AWS</p>
+        <p class="copyright">
+          © <span id="year">2026</span> Nikhil Sharma. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document
+        .getElementById("themeToggle")
+        .addEventListener("click", function () {
+          var el = document.documentElement;
+          var next = el.dataset.theme === "light" ? "dark" : "light";
+          el.dataset.theme = next;
+          try {
+            localStorage.setItem("portfolio-theme", next);
+          } catch (e) {}
+        });
+    </script>
+  </body>
+</html>

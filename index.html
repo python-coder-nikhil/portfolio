@@ -189,6 +189,7 @@
     <link rel="stylesheet" href="css/styles.css?v=20251226o" />
     <link rel="stylesheet" href="css/futuristic.css?v=20251226n" />
     <link rel="stylesheet" href="css/deep-dive.css?v=20251226o" />
+    <link rel="stylesheet" href="css/blog.css?v=20251226" />
     <link rel="alternate" type="text/plain" title="LLM-readable portfolio summary" href="/llms.txt" />
     <noscript
       ><style>
@@ -476,6 +477,7 @@
           <a href="#projects">Projects</a>
           <a href="#engineering">Engineering</a>
           <a href="#impact">Impact</a>
+          <a href="/blog/">Blog</a>
           <a href="#contact">Contact</a>
           <a
             class="nav-resume"
@@ -2093,6 +2095,59 @@
               <figcaption class="quote-author">Linus Torvalds</figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="writing" aria-labelledby="writingTitle">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Writing</p>
+            <h2 id="writingTitle">Notes on backend engineering</h2>
+            <p>
+              Deep-dives on the problems I solve in production — webhooks,
+              SaaS architecture, APIs, and scaling Django and FastAPI systems.
+            </p>
+          </div>
+          <div class="blog-grid">
+            <a class="post-card reveal" href="/blog/django-webhook-idempotency/">
+              <span class="post-tag">Django · Webhooks</span>
+              <h2>
+                Django REST Framework webhook idempotency: stop processing the
+                same event twice
+              </h2>
+              <p>
+                Deduplication keys, unique constraints, and fast 200 responses —
+                how to make webhook handlers retry-safe in production.
+              </p>
+              <span class="post-meta">8 min read</span>
+            </a>
+            <a class="post-card reveal" href="/blog/fastapi-vs-django-saas/">
+              <span class="post-tag">FastAPI · Django</span>
+              <h2>FastAPI vs Django for SaaS backends: an honest comparison</h2>
+              <p>
+                Async performance, ORM maturity, admin panel, and team velocity —
+                which framework fits a multi-tenant SaaS product.
+              </p>
+              <span class="post-meta">7 min read</span>
+            </a>
+            <a class="post-card reveal" href="/blog/multi-tenant-saas-django/">
+              <span class="post-tag">SaaS · PostgreSQL</span>
+              <h2>
+                Building a multi-tenant SaaS backend with Django and PostgreSQL
+              </h2>
+              <p>
+                Tenant isolation, row-level security, connection pooling, and
+                migration patterns that scale.
+              </p>
+              <span class="post-meta">9 min read</span>
+            </a>
+          </div>
+          <p style="margin-top: 28px">
+            <a class="btn btn-secondary" href="/blog/"
+              >View all articles
+              <svg class="icon"><use href="#icon-arrow" /></svg
+            ></a>
+          </p>
         </div>
       </section>
 

@@ -26,7 +26,14 @@ GitHub: https://github.com/python-coder-nikhil
 - Featured projects: https://nikhil-python-dev.vercel.app/#projects
 - Engineering decisions: https://nikhil-python-dev.vercel.app/#engineering
 - Achievements and impact: https://nikhil-python-dev.vercel.app/#impact
+- Writing (blog): https://nikhil-python-dev.vercel.app/blog
 - Contact: https://nikhil-python-dev.vercel.app/#contact
+
+## Articles
+
+- Django REST Framework webhook idempotency: https://nikhil-python-dev.vercel.app/blog/django-webhook-idempotency
+- FastAPI vs Django for SaaS backends: https://nikhil-python-dev.vercel.app/blog/fastapi-vs-django-saas
+- Multi-tenant SaaS with Django and PostgreSQL: https://nikhil-python-dev.vercel.app/blog/multi-tenant-saas-django
 
 ## Selected projects
 

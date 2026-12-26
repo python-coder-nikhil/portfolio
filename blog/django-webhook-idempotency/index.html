@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Django REST Framework Webhook Idempotency: Stop Duplicate Processing |
+      Nikhil Sharma
+    </title>
+    <meta
+      name="description"
+      content="How to make Django REST Framework webhook handlers idempotent: deduplication keys, database unique constraints, fast 200 responses, and retry-safe side effects in production."
+    />
+    <meta name="author" content="Nikhil Sharma" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#060a14" />
+    <link
+      rel="canonical"
+      href="https://nikhil-python-dev.vercel.app/blog/django-webhook-idempotency"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nikhil Sharma" />
+    <meta
+      property="og:title"
+      content="Django REST Framework Webhook Idempotency: Stop Duplicate Processing"
+    />
+    <meta
+      property="og:description"
+      content="Deduplication keys, unique constraints, and fast 200 responses — how to make webhook handlers retry-safe in Django."
+    />
+    <meta
+      property="og:image"
+      content="https://nikhil-python-dev.vercel.app/assets/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:url"
+      content="https://nikhil-python-dev.vercel.app/blog/django-webhook-idempotency"
+    />
+    <meta property="article:published_time" content="2026-12-26" />
+    <meta property="article:author" content="Nikhil Sharma" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Django REST Framework Webhook Idempotency: Stop Duplicate Processing"
+    />
+    <meta
+      name="twitter:description"
+      content="Deduplication keys, unique constraints, and fast 200 responses — how to make webhook handlers retry-safe in Django."
+    />
+    <meta
+      name="twitter:image"
+      content="https://nikhil-python-dev.vercel.app/assets/og-image.png"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Django REST Framework webhook idempotency: stop processing the same event twice",
+        "description": "How to make Django REST Framework webhook handlers idempotent: deduplication keys, database unique constraints, fast 200 responses, and retry-safe side effects in production.",
+        "url": "https://nikhil-python-dev.vercel.app/blog/django-webhook-idempotency",
+        "image": "https://nikhil-python-dev.vercel.app/assets/og-image.png",
+        "datePublished": "2026-12-26",
+        "author": {
+          "@type": "Person",
+          "name": "Nikhil Sharma",
+          "url": "https://nikhil-python-dev.vercel.app"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Nikhil Sharma",
+          "url": "https://nikhil-python-dev.vercel.app"
+        }
+      }
+    </script>
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/assets/favicon-64.png"
+      type="image/png"
+      sizes="64x64"
+    />
+    <link rel="apple-touch-icon" href="/assets/favicon-64.png" />
+    <link rel="stylesheet" href="/css/fonts.css?v=20251226" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio-theme");
+          if (!theme)
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta)
+            meta.setAttribute(
+              "content",
+              theme === "light" ? "#f7f9ff" : "#060a14",
+            );
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css?v=20251226p" />
+    <link rel="stylesheet" href="/css/blog.css?v=20251226" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="icon-snake" viewBox="0 0 64 64">
+          <path
+            d="M15 45c7-2 9-10 16-10s9 8 15 4c4-3 4-9 0-12"
+            fill="none"
+            stroke="#ffd43b"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <circle cx="45" cy="24" r="7" fill="#ffd43b" />
+          <circle cx="47" cy="23" r="2" fill="#0b1020" />
+        </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="12"
+            r="4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+          <path
+            d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label="Nikhil Sharma home">
+          <span class="brand-mark"
+            ><svg class="icon"><use href="#icon-snake" /></svg
+          ></span>
+          <span class="brand-text">Nikhil <span>Sharma</span></span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/#about">About</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#experience">Experience</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <svg class="icon icon-sun"><use href="#icon-sun" /></svg>
+            <svg class="icon icon-moon"><use href="#icon-moon" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="article-wrap">
+        <div class="article-meta">
+          <span class="post-tag">Django · Webhooks</span>
+          <span>Dec 26, 2026</span>
+          <span>·</span>
+          <span>8 min read</span>
+        </div>
+        <h1>
+          Django REST Framework webhook idempotency: stop processing the same
+          event twice
+        </h1>
+        <p class="article-lead">
+          Webhook providers deliver at-least-once, not exactly-once. Your
+          endpoint <em>will</em> receive the same event twice — on retries,
+          timeouts, and network blips. If your handler sends a message, charges
+          a wallet, or updates an order, duplicates are not an edge case; they
+          are a guarantee. Here is how I make Django REST Framework webhook
+          handlers idempotent in production.
+        </p>
+
+        <div class="article-body">
+          <h2>Why webhook handlers are never idempotent by default</h2>
+          <p>
+            A typical DRF webhook view parses the payload, updates a model, and
+            returns 200. That works in development because you test each event
+            once. In production, providers like WhatsApp Business API, Stripe,
+            and Twilio retry aggressively: any non-2xx response, slow response,
+            or connection reset triggers a redelivery — sometimes minutes
+            later, sometimes with the same event ID.
+          </p>
+          <p>
+            The result is the classic production bug: a customer gets charged
+            twice, a campaign message sends twice, or an order ships twice. The
+            fix is not "handle retries better" — it is designing the handler so
+            that processing the same event N times produces the same result as
+            processing it once.
+          </p>
+
+          <h2>Step 1: acknowledge fast, process async</h2>
+          <p>
+            The first rule: your webhook endpoint should do almost nothing
+            before returning 200. Signature verification and payload parsing are
+            fine inline; database writes, external API calls, and message sends
+            belong in a background task.
+          </p>
+          <pre><code># views.py
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def whatsapp_webhook(request):
+    payload = request.data
+
+    # 1. Verify signature synchronously (cheap, security-critical)
+    if not verify_signature(request):
+        return Response({"ok": False}, status=403)
+
+    # 2. Deduplicate + enqueue, then return 200 immediately
+    for event in extract_events(payload):
+        enqueue_event(event)   # Celery / RQ task
+
+    return Response({"ok": True})</code></pre>
+          <p>
+            A fast 200 tells the provider "received" and stops the retry loop.
+            Slow handlers are the #1 cause of duplicate deliveries, because
+            providers time out and resend while your first request is still
+            running.
+          </p>
+
+          <h2>Step 2: deduplicate on a stable event ID</h2>
+          <p>
+            Every serious provider sends a unique event/message ID in the
+            payload or headers. Store it and reject repeats at the database
+            level — not in Python, because concurrent retries can race past an
+            application-level check.
+          </p>
+          <pre><code># models.py
+class WebhookEvent(models.Model):
+    provider = models.CharField(max_length=32)
+    event_id = models.CharField(max_length=128)
+    payload = models.JSONField()
+    processed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["provider", "event_id"],
+                name="uniq_provider_event",
+            )
+        ]</code></pre>
+          <pre><code># tasks.py — inside the Celery/RQ task
+from django.db import IntegrityError
+
+def process_event(provider, event_id, payload):
+    try:
+        with transaction.atomic():
+            event = WebhookEvent.objects.create(
+                provider=provider, event_id=event_id, payload=payload
+            )
+    except IntegrityError:
+        return  # duplicate — already seen, do nothing
+
+    # ... do the actual work ...
+    event.processed_at = timezone.now()
+    event.save(update_fields=["processed_at"])</code></pre>
+          <p>
+            The <code>UniqueConstraint</code> is the real guarantee: two
+            concurrent deliveries of the same event race to insert, exactly one
+            wins, and the loser gets an <code>IntegrityError</code> and exits.
+            This pattern — <strong>claim-then-process</strong> — is the same
+            mechanism behind Stripe-style idempotency keys.
+          </p>
+
+          <h2>Step 3: make side effects idempotent too</h2>
+          <p>
+            Deduplication handles redelivery. But your handler can also fail
+            halfway — after sending the SMS but before marking the event
+            processed — and the retry will replay the whole thing. Two defenses:
+          </p>
+          <ul>
+            <li>
+              <strong>Order operations so the dedup record commits first.</strong>
+              If the task crashes after the side effect but before
+              <code>processed_at</code> is saved, decide deliberately: either
+              accept a rare duplicate, or mark processed inside the same
+              transaction as your state change.
+            </li>
+            <li>
+              <strong>Use provider idempotency keys.</strong> WhatsApp, Stripe,
+              and most modern APIs accept an idempotency key header so their
+              side accepts your retry as the same operation.
+            </li>
+          </ul>
+
+          <h2>Step 4: log and monitor duplicates</h2>
+          <p>
+            Don't silently swallow <code>IntegrityError</code>s forever. Emit a
+            metric or log line when a duplicate is detected — a sudden spike
+            means your provider is retrying aggressively or your endpoint is
+            timing out, both of which need attention.
+          </p>
+
+          <h2>The checklist</h2>
+          <ol>
+            <li>Verify signatures synchronously; return 200 fast.</li>
+            <li>Move all heavy work to a background task (Celery/RQ/Django-Q).</li>
+            <li>Store provider event IDs with a database-level unique constraint.</li>
+            <li>Claim-then-process inside <code>transaction.atomic()</code>.</li>
+            <li>Pass idempotency keys to downstream providers where supported.</li>
+            <li>Alert on duplicate-detection rate, not just errors.</li>
+          </ol>
+          <p>
+            On a WhatsApp platform I built processing 100K+ messages daily,
+            this pattern is what kept delivery counts exact under provider
+            retries. Webhook idempotency is unglamorous infrastructure — but it
+            is the difference between a demo and a production system.
+          </p>
+        </div>
+
+        <div class="article-author">
+          <div>
+            <div class="author-name">Nikhil Sharma</div>
+            <div class="author-role">
+              Python Backend Developer · Django, FastAPI, PostgreSQL, AWS ·
+              <a href="https://www.linkedin.com/in/nikhil-sharma-286b6221b"
+                >LinkedIn</a
+              >
+              ·
+              <a href="https://github.com/python-coder-nikhil">GitHub</a> ·
+              <a href="/">Portfolio</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <a class="brand" href="/" aria-label="Back to top"
+          ><span class="brand-mark"
+            ><svg class="icon"><use href="#icon-snake" /></svg></span
+          ><span class="brand-text">Nikhil <span>Sharma</span></span></a
+        >
+        <p>Python Backend Developer · Django · FastAPI · PostgreSQL · AWS</p>
+        <p class="copyright">
+          © <span id="year">2026</span> Nikhil Sharma. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document
+        .getElementById("themeToggle")
+        .addEventListener("click", function () {
+          var el = document.documentElement;
+          var next = el.dataset.theme === "light" ? "dark" : "light";
+          el.dataset.theme = next;
+          try {
+            localStorage.setItem("portfolio-theme", next);
+          } catch (e) {}
+        });
+    </script>
+  </body>
+</html>

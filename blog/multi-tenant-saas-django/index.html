@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Multi-Tenant SaaS with Django and PostgreSQL: Architecture Guide |
+      Nikhil Sharma
+    </title>
+    <meta
+      name="description"
+      content="How to build a multi-tenant SaaS backend with Django and PostgreSQL: tenant isolation strategies, row-level security, PgBouncer pooling, and safe migrations."
+    />
+    <meta name="author" content="Nikhil Sharma" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#060a14" />
+    <link
+      rel="canonical"
+      href="https://nikhil-python-dev.vercel.app/blog/multi-tenant-saas-django"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nikhil Sharma" />
+    <meta
+      property="og:title"
+      content="Multi-Tenant SaaS with Django and PostgreSQL: Architecture Guide"
+    />
+    <meta
+      property="og:description"
+      content="Tenant isolation strategies, row-level security, connection pooling, and migration patterns for Django SaaS backends."
+    />
+    <meta
+      property="og:image"
+      content="https://nikhil-python-dev.vercel.app/assets/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:url"
+      content="https://nikhil-python-dev.vercel.app/blog/multi-tenant-saas-django"
+    />
+    <meta property="article:published_time" content="2026-12-26" />
+    <meta property="article:author" content="Nikhil Sharma" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Multi-Tenant SaaS with Django and PostgreSQL: Architecture Guide"
+    />
+    <meta
+      name="twitter:description"
+      content="Tenant isolation strategies, row-level security, connection pooling, and migration patterns for Django SaaS backends."
+    />
+    <meta
+      name="twitter:image"
+      content="https://nikhil-python-dev.vercel.app/assets/og-image.png"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Building a multi-tenant SaaS backend with Django and PostgreSQL",
+        "description": "How to build a multi-tenant SaaS backend with Django and PostgreSQL: tenant isolation strategies, row-level security, PgBouncer pooling, and safe migrations.",
+        "url": "https://nikhil-python-dev.vercel.app/blog/multi-tenant-saas-django",
+        "image": "https://nikhil-python-dev.vercel.app/assets/og-image.png",
+        "datePublished": "2026-12-26",
+        "author": {
+          "@type": "Person",
+          "name": "Nikhil Sharma",
+          "url": "https://nikhil-python-dev.vercel.app"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Nikhil Sharma",
+          "url": "https://nikhil-python-dev.vercel.app"
+        }
+      }
+    </script>
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/assets/favicon-64.png"
+      type="image/png"
+      sizes="64x64"
+    />
+    <link rel="apple-touch-icon" href="/assets/favicon-64.png" />
+    <link rel="stylesheet" href="/css/fonts.css?v=20251226" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio-theme");
+          if (!theme)
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta)
+            meta.setAttribute(
+              "content",
+              theme === "light" ? "#f7f9ff" : "#060a14",
+            );
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/styles.css?v=20251226p" />
+    <link rel="stylesheet" href="/css/blog.css?v=20251226" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="icon-snake" viewBox="0 0 64 64">
+          <path
+            d="M15 45c7-2 9-10 16-10s9 8 15 4c4-3 4-9 0-12"
+            fill="none"
+            stroke="#ffd43b"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <circle cx="45" cy="24" r="7" fill="#ffd43b" />
+          <circle cx="47" cy="23" r="2" fill="#0b1020" />
+        </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="12"
+            r="4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+          <path
+            d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label="Nikhil Sharma home">
+          <span class="brand-mark"
+            ><svg class="icon"><use href="#icon-snake" /></svg
+          ></span>
+          <span class="brand-text">Nikhil <span>Sharma</span></span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/#about">About</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#experience">Experience</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <svg class="icon icon-sun"><use href="#icon-sun" /></svg>
+            <svg class="icon icon-moon"><use href="#icon-moon" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="article-wrap">
+        <div class="article-meta">
+          <span class="post-tag">SaaS · PostgreSQL</span>
+          <span>Dec 26, 2026</span>
+          <span>·</span>
+          <span>9 min read</span>
+        </div>
+        <h1>
+          Building a multi-tenant SaaS backend with Django and PostgreSQL
+        </h1>
+        <p class="article-lead">
+          Multi-tenancy is the defining architectural decision of a B2B SaaS:
+          one codebase, many customers, and zero tolerance for data leaking
+          between tenants. After building tenant-scoped messaging and billing
+          systems, here's the architecture I'd recommend — and the mistakes I'd
+          avoid.
+        </p>
+
+        <div class="article-body">
+          <h2>The two isolation strategies</h2>
+          <p>
+            <strong>Separate database per tenant</strong> gives the strongest
+            isolation — a compromised query literally cannot reach another
+            tenant's data. The cost is operational: migrations run N times,
+            connection pooling fragments, and per-tenant backups get complex.
+            It's the right choice for enterprise contracts that demand physical
+            separation, or tenants with wildly different scale.
+          </p>
+          <p>
+            <strong>Shared schema with tenant_id</strong> is the pragmatic
+            default for most SaaS products. Every tenant-scoped table carries a
+            <code>tenant_id</code> column, and every query filters on it. It's
+            cheaper, simpler to migrate, and scales to thousands of tenants —
+            but only if you enforce isolation at every layer, because one missed
+            <code>.filter(tenant=...)</code> is a data breach.
+          </p>
+
+          <h2>Enforcing tenant isolation in Django</h2>
+          <p>
+            Don't rely on developers remembering to filter. Centralize it:
+          </p>
+          <pre><code># managers.py
+class TenantManager(models.Manager):
+    def for_tenant(self, tenant):
+        return self.get_queryset().filter(tenant=tenant)
+
+# models.py
+class Message(models.Model):
+    tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE)
+    body = models.TextField()
+
+    objects = TenantManager()
+
+# views.py — resolve tenant once, pass explicitly
+@api_view(["GET"])
+def list_messages(request):
+    tenant = get_tenant_for_request(request)  # from subdomain/JWT
+    messages = Message.objects.for_tenant(tenant)[:100]
+    ...</code></pre>
+          <p>
+            For stronger guarantees, add PostgreSQL
+            <strong>Row-Level Security (RLS)</strong>: policies that reject any
+            row whose <code>tenant_id</code> doesn't match the session
+            variable. Then even a buggy query can't leak data:
+          </p>
+          <pre><code>ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_isolation ON messages
+  USING (tenant_id = current_setting('app.tenant_id')::int);</code></pre>
+          <p>
+            Set <code>app.tenant_id</code> per request via middleware or
+            connection hook. RLS is cheap insurance — I've seen it catch bugs
+            that code review missed.
+          </p>
+
+          <h2>Indexes and query patterns that matter</h2>
+          <ul>
+            <li>
+              Composite index on <code>(tenant_id, created_at)</code> for
+              tenant-scoped feeds — tenant filter first, then sort.
+            </li>
+            <li>
+              Never do <code>SELECT *</code>-style broad scans across tenants;
+              always lead with the tenant predicate so Postgres can use the
+              index.
+            </li>
+            <li>
+              For high-volume per-tenant data (messages, events, logs),
+              consider table partitioning by tenant hash or time.
+            </li>
+          </ul>
+
+          <h2>Connection pooling at scale</h2>
+          <p>
+            Django's default persistent connections exhaust Postgres quickly
+            under Celery workers + web dynos. Put <strong>PgBouncer</strong> in
+            transaction-pooling mode in front of Postgres, and keep Django's
+            <code>CONN_MAX_AGE</code> low. One non-obvious gotcha: session-level
+            features (like <code>SET app.tenant_id</code> for RLS) don't survive
+            transaction pooling — set the tenant variable inside each
+            transaction, or use PgBouncer's
+            <code>connect_query</code> carefully.
+          </p>
+
+          <h2>Migrations and tenant onboarding</h2>
+          <ul>
+            <li>
+              Run Django migrations once against the shared schema — all
+              tenants get new columns together. Design additive migrations
+              (nullable columns, defaults) so old code keeps working during
+              rolling deploys.
+            </li>
+            <li>
+              Tenant creation should be a single transaction: create the
+              Tenant row, seed default data (roles, settings, billing plan),
+              and emit an onboarding event — never leave a half-provisioned
+              tenant.
+            </li>
+            <li>
+              For per-tenant config, prefer a JSONField on Tenant or a
+              key-value table over schema changes.
+            </li>
+          </ul>
+
+          <h2>Billing and quotas per tenant</h2>
+          <p>
+            Track usage metering per tenant (messages sent, API calls, storage)
+            in a dedicated table with tenant-scoped aggregates. Enforce quotas
+            in middleware before the request hits your views — not after the
+            fact — and emit webhook events to the tenant's billing system when
+            they approach limits. On the WhatsApp platform I built, per-tenant
+            credit ledgers with atomic deductions were what made usage-based
+            billing trustworthy.
+          </p>
+
+          <h2>The checklist</h2>
+          <ol>
+            <li>Pick shared-schema + tenant_id unless a contract demands isolation.</li>
+            <li>Centralize tenant filtering — never rely on per-view discipline.</li>
+            <li>Add Postgres RLS as a safety net.</li>
+            <li>Composite (tenant_id, ...) indexes on every hot query path.</li>
+            <li>PgBouncer in transaction mode; mind session-state features.</li>
+            <li>Design additive, rolling-deploy-safe migrations.</li>
+            <li>Enforce quotas before work happens, meter usage per tenant.</li>
+          </ol>
+          <p>
+            Multi-tenancy done right is invisible — tenants never notice it,
+            and you sleep well knowing one bad query can't expose another
+            customer's data.
+          </p>
+        </div>
+
+        <div class="article-author">
+          <div>
+            <div class="author-name">Nikhil Sharma</div>
+            <div class="author-role">
+              Python Backend Developer · Django, FastAPI, PostgreSQL, AWS ·
+              <a href="https://www.linkedin.com/in/nikhil-sharma-286b6221b"
+                >LinkedIn</a
+              >
+              ·
+              <a href="https://github.com/python-coder-nikhil">GitHub</a> ·
+              <a href="/">Portfolio</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <a class="brand" href="/" aria-label="Back to top"
+          ><span class="brand-mark"
+            ><svg class="icon"><use href="#icon-snake" /></svg></span
+          ><span class="brand-text">Nikhil <span>Sharma</span></span></a
+        >
+        <p>Python Backend Developer · Django · FastAPI · PostgreSQL · AWS</p>
+        <p class="copyright">
+          © <span id="year">2026</span> Nikhil Sharma. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document
+        .getElementById("themeToggle")
+        .addEventListener("click", function () {
+          var el = document.documentElement;
+          var next = el.dataset.theme === "light" ? "dark" : "light";
+          el.dataset.theme = next;
+          try {
+            localStorage.setItem("portfolio-theme", next);
+          } catch (e) {}
+        });
+    </script>
+  </body>
+</html>
