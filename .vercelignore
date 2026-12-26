@@ -43,3 +43,7 @@ server.py
 
 # Vercel
 .vercel
+
+# Dev notes (not for public site)
+AGENTS.md
+CONTACT_FORM_IMPROVEMENTS.md

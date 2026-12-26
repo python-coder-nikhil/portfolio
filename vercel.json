@@ -15,6 +15,26 @@
       "source": "/resume/index.html",
       "destination": "/resume",
       "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/index.html",
+      "destination": "/blog/:slug",
+      "permanent": true
     }
   ],
   "headers": [
