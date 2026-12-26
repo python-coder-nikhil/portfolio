@@ -5,27 +5,7 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const norm = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-  const copyText = async (text) => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch {}
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      return ok;
-    } catch {
-      return false;
-    }
-  };
+  const copyText = window.PortfolioUtils.copyText;
 
   const openProject = (id) => {
     document.querySelector(`.project-card[data-project="${id}"] .project-deep-dive-btn`)?.click();
@@ -45,7 +25,7 @@
     { label: "Go to Engineering", hint: "#engineering", run: () => scrollTo("engineering") },
     { label: "Go to Impact", hint: "#impact", run: () => scrollTo("impact") },
     { label: "Go to Contact", hint: "#contact", run: () => scrollTo("contact") },
-    { label: "Toggle theme", hint: "Ctrl+K", run: () => document.getElementById("themeToggle")?.click() },
+    { label: "Toggle theme", hint: "T", run: () => document.getElementById("themeToggle")?.click() },
     { label: "Copy email", hint: "ns998011@gmail.com", run: async () => { await copyText("ns998011@gmail.com"); } },
     { label: "Download resume", hint: "resume.pdf", run: () => document.querySelector('a[href="resume.pdf"][download]')?.click() },
     { label: "Back to top", hint: "scroll", run: () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }) },
@@ -433,13 +413,31 @@
   });
 
   const init = () => {
-    initCustomCursor();
-    initTechFloaters();
-    initPointerEffects();
-    initHeroParallax();
-    initHireEgg();
-    initSectionDots();
     initSkillEvidence();
+    initSectionDots();
+
+    // Decorative layer (cursor, floaters, spotlight, parallax, easter egg)
+    // is deferred to idle time and skipped entirely for reduced-motion users,
+    // data-saver connections, and low-core-count devices.
+    const connection = navigator.connection;
+    const liteMode =
+      reduced ||
+      connection?.saveData ||
+      (navigator.hardwareConcurrency || 8) <= 4;
+    if (liteMode) return;
+
+    const heavy = () => {
+      initCustomCursor();
+      initTechFloaters();
+      initPointerEffects();
+      initHeroParallax();
+      initHireEgg();
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(heavy, { timeout: 2000 });
+    } else {
+      window.setTimeout(heavy, 300);
+    }
   };
   document.addEventListener("DOMContentLoaded", init);
   if (document.readyState !== "loading") init();

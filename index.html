@@ -166,14 +166,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      window.tailwind = window.tailwind || {};
-      window.tailwind.config = { corePlugins: { preflight: false } };
-    </script>
+    <noscript
+      ><link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    /></noscript>
     <script>
       (function () {
         try {
@@ -194,9 +196,9 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/styles.css?v=20251225c" />
-    <link rel="stylesheet" href="css/futuristic.css?v=20251225c" />
-    <link rel="stylesheet" href="css/deep-dive.css?v=20251225c" />
+    <link rel="stylesheet" href="css/styles.css?v=20251226o" />
+    <link rel="stylesheet" href="css/futuristic.css?v=20251226n" />
+    <link rel="stylesheet" href="css/deep-dive.css?v=20251226o" />
     <link rel="alternate" type="text/plain" title="LLM-readable portfolio summary" href="/llms.txt" />
     <noscript
       ><style>
@@ -244,16 +246,6 @@
           />
           <path
             d="m3 7 9 6 9-6"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </symbol>
-        <symbol id="icon-phone" viewBox="0 0 24 24">
-          <path
-            d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
@@ -499,7 +491,6 @@
             class="nav-resume"
             href="resume.pdf"
             download
-            style="text-decoration: none; color: #000"
             >Resume</a
           >
         </nav>
@@ -532,7 +523,7 @@
     <main id="main">
       <section class="hero fx-hero" aria-labelledby="heroTitle">
         <div class="container hero-grid">
-          <div class="hero-copy reveal">
+          <div class="hero-copy">
             <p class="hero-kicker">
               <span class="pulse-dot" aria-hidden="true"></span> Python Backend
               Developer · 3.5+ Years
@@ -571,7 +562,7 @@
             </div>
           </div>
 
-          <div class="hero-visual reveal">
+          <div class="hero-visual">
             <div class="terminal-card fx-terminal">
               <div class="terminal-bar">
                 <span></span><span></span><span></span>
@@ -603,8 +594,7 @@
             <div class="fx-arch" aria-hidden="true">
               <svg
                 viewBox="0 0 360 132"
-                role="img"
-                aria-label="Backend architecture flow"
+                aria-hidden="true"
               >
                 <rect
                   class="node"
@@ -655,6 +645,18 @@
                 <path class="link link-alt" d="M94 66 C112 66 112 97 122 97" />
                 <path class="link" d="M218 35 H246" />
                 <path class="link link-alt" d="M218 97 H246" />
+                <circle class="fx-packet fx-packet-a" r="2.6" cx="0" cy="0">
+                  <animateMotion dur="3.4s" begin="0s" repeatCount="indefinite" path="M94 66 C112 66 112 35 122 35" />
+                </circle>
+                <circle class="fx-packet fx-packet-b" r="2.4" cx="0" cy="0">
+                  <animateMotion dur="3.8s" begin="1.1s" repeatCount="indefinite" path="M94 66 C112 66 112 97 122 97" />
+                </circle>
+                <circle class="fx-packet fx-packet-a" r="2.2" cx="0" cy="0">
+                  <animateMotion dur="2.9s" begin="0.5s" repeatCount="indefinite" path="M218 35 H246" />
+                </circle>
+                <circle class="fx-packet fx-packet-b" r="2.2" cx="0" cy="0">
+                  <animateMotion dur="3.1s" begin="1.6s" repeatCount="indefinite" path="M218 97 H246" />
+                </circle>
               </svg>
             </div>
             <div class="float-chip chip-top">
@@ -706,7 +708,7 @@
                 </div>
               </div>
               <div class="mini-card">
-                <strong>12+</strong
+                <strong>11</strong
                 ><span>Projects documented in this portfolio</span>
               </div>
               <div class="mini-card">
@@ -1073,10 +1075,22 @@
             </p>
           </div>
 
+          <div class="project-filters reveal" id="projectFilters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="project-filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="project-filter" data-filter="verified" aria-pressed="false">Case studies</button>
+            <button type="button" class="project-filter" data-filter="saas" aria-pressed="false">SaaS Platforms</button>
+            <button type="button" class="project-filter" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+            <button type="button" class="project-filter" data-filter="automation" aria-pressed="false">Automation</button>
+            <button type="button" class="project-filter" data-filter="web" aria-pressed="false">Web Apps</button>
+            <span class="project-filter-count" id="projectFilterCount" aria-live="polite"></span>
+          </div>
+
           <div class="projects-grid" id="projectsGrid">
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="saas">
               <div class="project-top">
-                <span class="project-index">01</span>
+                <div class="project-meta">
+                  <span class="project-index">01</span>
+                </div>
                 <h3>WhatsApp, SMS & RCS Communication SaaS Platform</h3>
               </div>
               <p class="project-desc">
@@ -1125,9 +1139,11 @@
               </div>
             </article>
 
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="saas">
               <div class="project-top">
-                <span class="project-index">02</span>
+                <div class="project-meta">
+                  <span class="project-index">02</span>
+                </div>
                 <h3>Bulk Email Marketing SaaS Platform</h3>
               </div>
               <p class="project-desc">
@@ -1168,9 +1184,11 @@
               </div>
             </article>
 
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="automation">
               <div class="project-top">
-                <span class="project-index">03</span>
+                <div class="project-meta">
+                  <span class="project-index">03</span>
+                </div>
                 <h3>Outbound & Inbound Calling Infrastructure</h3>
               </div>
               <p class="project-desc">
@@ -1211,9 +1229,11 @@
               </div>
             </article>
 
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="ai">
               <div class="project-top">
-                <span class="project-index">04</span>
+                <div class="project-meta">
+                  <span class="project-index">04</span>
+                </div>
                 <h3>Kype — AI News & Crypto Alerting Platform</h3>
               </div>
               <p class="project-desc">
@@ -1257,9 +1277,11 @@
               </div>
             </article>
 
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="web">
               <div class="project-top">
-                <span class="project-index">05</span>
+                <div class="project-meta">
+                  <span class="project-index">05</span>
+                </div>
                 <h3>E-Commerce Admin Panel</h3>
               </div>
               <p class="project-desc">
@@ -1299,9 +1321,11 @@
                 ><span>REST APIs</span>
               </div>
             </article>
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="ai">
               <div class="project-top">
-                <span class="project-index">06</span>
+                <div class="project-meta">
+                  <span class="project-index">06</span>
+                </div>
                 <h3>Agentic Image-to-Video Generation Platform</h3>
               </div>
               <p class="project-desc">
@@ -1356,9 +1380,11 @@
           </div>
 
           <div class="projects-grid projects-more is-hidden" id="projectsMore">
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="web" data-verified="true">
               <div class="project-top">
-                <span class="project-index">07</span>
+                <div class="project-meta">
+                  <span class="project-index">07</span>
+                </div>
                 <h3>Haryana Namo Sewa Portal</h3>
               </div>
               <p class="project-desc">
@@ -1410,9 +1436,11 @@
               </div>
             </article>
 
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="ai" data-verified="true">
               <div class="project-top">
-                <span class="project-index">08</span>
+                <div class="project-meta">
+                  <span class="project-index">08</span>
+                </div>
                 <h3>AI-Powered Chatbot & RAG Platform</h3>
               </div>
               <p class="project-desc">
@@ -1463,9 +1491,11 @@
               </div>
             </article>
 
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="ai">
               <div class="project-top">
-                <span class="project-index">09</span>
+                <div class="project-meta">
+                  <span class="project-index">09</span>
+                </div>
                 <h3>AI-Powered Video Automation Platform</h3>
               </div>
               <p class="project-desc">
@@ -1508,9 +1538,11 @@
               </div>
             </article>
 
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="saas">
               <div class="project-top">
-                <span class="project-index">10</span>
+                <div class="project-meta">
+                  <span class="project-index">10</span>
+                </div>
                 <h3>Django Wallet-Based Session Billing System</h3>
               </div>
               <p class="project-desc">
@@ -1545,9 +1577,11 @@
               </div>
             </article>
 
-            <article class="project-card reveal fx-card-glow">
+            <article class="project-card reveal fx-card-glow" data-category="automation" data-verified="true">
               <div class="project-top">
-                <span class="project-index">11</span>
+                <div class="project-meta">
+                  <span class="project-index">11</span>
+                </div>
                 <h3>Multi-Browser Marketplace Posting Automation</h3>
               </div>
               <p class="project-desc">
@@ -1792,54 +1826,57 @@
               <summary>
                 <span class="case-index">04</span
                 ><span class="case-title"
-                  >Event-driven webhook integrations with replay safety</span
-                ><span class="case-tag">Integrations / Security</span>
+                  >Vector storage: pgvector vs a dedicated vector database</span
+                ><span class="case-tag">Architecture / AI</span>
               </summary>
               <div class="case-body">
                 <div class="case-item">
                   <strong>Problem</strong>
                   <p>
-                    Third-party webhooks are inconsistent: payloads vary,
-                    deliveries duplicate, signatures must be verified, and
-                    failed events must be recoverable.
+                    The RAG chatbot needed semantic search over user documents
+                    and messages. A dedicated vector store adds operational
+                    cost and a second system of record to keep in sync.
                   </p>
                 </div>
                 <div class="case-item">
                   <strong>Why it was difficult</strong>
                   <p>
-                    Bad event handling creates duplicate side effects, missed
-                    updates, and security risk; providers do not guarantee
-                    ordering or exactly-once delivery.
+                    Embeddings must stay consistent with message and
+                    conversation rows, and similarity search must stay fast as
+                    history grows — without fragmenting the data model across
+                    two databases.
                   </p>
                 </div>
                 <div class="case-item">
                   <strong>Investigation</strong>
                   <p>
-                    Mapped provider payload differences, signature validation
-                    requirements, entity matching keys, and failure modes across
-                    integrations.
+                    Compared pgvector cosine-similarity queries against a
+                    separate vector database for the expected corpus size,
+                    filtering needs, and operational overhead.
                   </p>
                 </div>
                 <div class="case-item">
                   <strong>Decision</strong>
                   <p>
-                    Normalized events before business logic, enforced idempotent
-                    consumers, and kept replay/dead-letter controls explicit.
+                    Chose PostgreSQL + pgvector over a dedicated vector store:
+                    one transactional store, one backup/ops path, and SQL joins
+                    between embeddings and user-scoped conversation data.
                   </p>
                 </div>
                 <div class="case-item">
                   <strong>Solution</strong>
                   <p>
-                    Built an integration layer with signature checks, entity
-                    matching, deduplication, retries, and observability for
-                    failed events.
+                    Stored 384-dimensional embeddings on the Message model,
+                    combined keyword matching with cosine similarity, and kept
+                    retrieval scoped by request.user for tenant isolation.
                   </p>
                 </div>
                 <div class="case-item">
                   <strong>Outcome</strong>
                   <p>
-                    Dependable third-party integrations that are safer to retry
-                    and easier to debug in production.
+                    Semantic search runs inside the same database as the rest
+                    of the application, keeping the deployment simple while
+                    still supporting context-aware retrieval.
                   </p>
                 </div>
               </div>
@@ -2014,8 +2051,9 @@
           </div>
           <p class="metrics-note">
             Figures are measured from production systems — provider delivery
-            receipts for messaging, and before/after workflow timings for
-            effort-reduction metrics.
+            receipts for messaging, platform user counts for the civic
+            portal, and before/after workflow timings for effort-reduction
+            metrics.
           </p>
         </div>
       </section>
@@ -2210,10 +2248,11 @@
       </div>
     </footer>
 
-    <script src="js/project-data.js?v=20251225c" defer></script>
-    <script src="js/project-deep-dive.js?v=20251225c" defer></script>
-    <script src="js/portfolio-tools.js?v=20251225c" defer></script>
-    <script src="js/main.js?v=20251225c" defer></script>
-    <script src="js/futuristic.js?v=20251225c" defer></script>
+    <script src="js/utils.js?v=20251226k" defer></script>
+    <script src="js/project-data.js?v=20251226n" defer></script>
+    <script src="js/project-deep-dive.js?v=20251226o" defer></script>
+    <script src="js/portfolio-tools.js?v=20251226h" defer></script>
+    <script src="js/main.js?v=20251226n" defer></script>
+    <script src="js/futuristic.js?v=20251226h" defer></script>
   </body>
 </html>

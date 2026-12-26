@@ -78,41 +78,41 @@ def send_email(fields):
 
 
 class handler(BaseHTTPRequestHandler):
+    def _send_json(self, status, payload):
+        body = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_POST(self):
         """Handle POST requests"""
         try:
             # Rate limiting
             client_ip = self.client_address[0]
             if is_rate_limited(client_ip):
-                self.send_response(429)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({
-                    "ok": False, 
-                    "error": "Too many requests. Please wait 10 minutes before trying again."
-                }).encode())
+                self._send_json(429, {"ok": False, "error": "Too many requests. Please wait 10 minutes before trying again."})
                 return
 
             # Get request body
             content_length = int(self.headers.get('Content-Length', 0))
             if content_length > 10000:  # 10KB limit
-                self.send_response(413)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"ok": False, "error": "Request too large."}).encode())
+                self._send_json(413, {"ok": False, "error": "Request too large."})
                 return
-                
+
             body = self.rfile.read(content_length).decode('utf-8')
-            
+
             # Parse JSON
             try:
                 data = json.loads(body) if body else {}
             except json.JSONDecodeError:
-                self.send_error(400, "Invalid JSON")
+                self._send_json(400, {"ok": False, "error": "Invalid request."})
                 return
 
             if not isinstance(data, dict):
-                self.send_error(400, "Invalid request")
+                self._send_json(400, {"ok": False, "error": "Invalid request."})
                 return
 
             # Extract and clean fields
@@ -126,45 +126,36 @@ class handler(BaseHTTPRequestHandler):
 
             # Honeypot check (spam protection)
             if fields["website"]:
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"ok": True, "message": "Message sent."}).encode())
+                self._send_json(200, {"ok": True, "message": "Message sent."})
                 return
 
             # Validation
             if len(fields["name"]) < 2:
-                self.send_error(400, json.dumps({"ok": False, "error": "Please enter your name."}))
+                self._send_json(400, {"ok": False, "error": "Please enter your name."})
                 return
 
             if not EMAIL_RE.match(fields["email"]):
-                self.send_error(400, json.dumps({"ok": False, "error": "Please enter a valid email address."}))
+                self._send_json(400, {"ok": False, "error": "Please enter a valid email address."})
                 return
 
             if len(fields["subject"]) < 3:
-                self.send_error(400, json.dumps({"ok": False, "error": "Please enter a subject."}))
+                self._send_json(400, {"ok": False, "error": "Please enter a subject."})
                 return
 
             if len(fields["message"]) < 10:
-                self.send_error(400, json.dumps({"ok": False, "error": "Please enter at least 10 characters."}))
+                self._send_json(400, {"ok": False, "error": "Please enter at least 10 characters."})
                 return
 
             # Send email
             ok, error_msg = send_email(fields)
             if ok:
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"ok": True, "message": "Thank you for reaching out! Your message has been sent successfully. Nikhil will get back to you soon."}).encode())
+                self._send_json(200, {"ok": True, "message": "Thank you for reaching out! Your message has been sent successfully. Nikhil will get back to you soon."})
             else:
-                self.send_response(503)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"ok": False, "error": error_msg}).encode())
+                self._send_json(503, {"ok": False, "error": error_msg})
 
         except Exception as e:
             print(f"Error: {type(e).__name__}: {e}")
-            self.send_error(500, json.dumps({"ok": False, "error": "Internal server error."}))
+            self._send_json(500, {"ok": False, "error": "Internal server error."})
 
     def do_OPTIONS(self):
         """Handle CORS preflight"""

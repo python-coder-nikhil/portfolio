@@ -1,3 +1,4 @@
+import gzip
 import json
 import os
 import re
@@ -151,7 +152,35 @@ def send_contact_email(fields):
         return False, "Unable to send email right now. Please email ns998011@gmail.com directly."
 
 
+GZIP_EXTENSIONS = {".html", ".css", ".js", ".svg", ".txt", ".xml", ".json"}
+
+
 class ContactHandler(SimpleHTTPRequestHandler):
+    def send_head(self):
+        path = self.translate_path(self.path)
+        if os.path.isdir(path):
+            path = os.path.join(path, "index.html")
+        accepts_gzip = "gzip" in self.headers.get("Accept-Encoding", "")
+        if (
+            accepts_gzip
+            and os.path.isfile(path)
+            and os.path.splitext(path)[1].lower() in GZIP_EXTENSIONS
+        ):
+            try:
+                data = Path(path).read_bytes()
+            except OSError:
+                return super().send_head()
+            body = gzip.compress(data, compresslevel=6)
+            self.send_response(200)
+            self.send_header("Content-Type", self.guess_type(path))
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(body)
+            return None
+        return super().send_head()
+
     def send_json(self, status, payload):
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)

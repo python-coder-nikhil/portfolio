@@ -103,27 +103,7 @@
 
   const copyEmail = document.getElementById("copyEmail");
   const copyEmailLabel = copyEmail?.querySelector(".copy-email-label");
-  const copyText = async (text) => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch {}
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      return ok;
-    } catch {
-      return false;
-    }
-  };
+  const copyText = window.PortfolioUtils.copyText;
   copyEmail?.addEventListener("click", async () => {
     const ok = await copyText("ns998011@gmail.com");
     if (copyEmailLabel) {
@@ -133,25 +113,53 @@
   });
 
   const supportsIntersectionObserver = "IntersectionObserver" in window;
-  if (!supportsIntersectionObserver) {
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+  const revealElements = [...document.querySelectorAll(".reveal")];
+  const canAnimateReveal = supportsIntersectionObserver && !prefersReducedMotion;
+
+  const revealObserver = canAnimateReveal ? new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) markRevealed(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }) : null;
+
+  function markRevealed(el, instant = false) {
+    if (instant) el.classList.remove("js-pending");
+    el.classList.add("visible");
+    revealObserver?.unobserve(el);
+  }
+
+  if (!canAnimateReveal) {
+    revealElements.forEach((el) => markRevealed(el, true));
     document.querySelectorAll(".metric-value[data-count]").forEach((el) => {
       const target = Number.parseFloat(el.dataset.count || "0");
       const decimals = Number.parseInt(el.dataset.decimals || "0", 10);
       el.textContent = `${target.toFixed(decimals)}${el.dataset.suffix || ""}`;
     });
-  }
-
-  const revealObserver = supportsIntersectionObserver ? new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+  } else {
+    const revealMargin = 96;
+    revealElements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + revealMargin) {
+        markRevealed(el, true);
+      } else {
+        el.classList.add("js-pending");
+        revealObserver.observe(el);
       }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }) : null;
+  }
 
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver?.observe(el));
+  /* Direct hash navigation / back-forward: reveal the target section instantly */
+  const revealHashTarget = () => {
+    const id = window.location.hash.replace(/^#/, "");
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (target.classList.contains("reveal")) markRevealed(target, true);
+    target.querySelectorAll(".reveal").forEach((el) => markRevealed(el, true));
+  };
+  window.addEventListener("hashchange", revealHashTarget);
+  window.addEventListener("load", revealHashTarget);
+  revealHashTarget();
 
   const navLinks = [...document.querySelectorAll(".primary-nav a")].filter((a) => a.getAttribute("href")?.startsWith("#"));
   const sections = [...document.querySelectorAll("main section[id]")];
@@ -164,6 +172,30 @@
   }, { rootMargin: "-38% 0px -55% 0px", threshold: 0 }) : null;
 
   sections.forEach((section) => sectionObserver?.observe(section));
+
+  /* Sliding active-section indicator in the topbar */
+  const navIndicator = document.createElement("span");
+  navIndicator.className = "nav-indicator";
+  navIndicator.setAttribute("aria-hidden", "true");
+  primaryNav?.append(navIndicator);
+
+  const updateNavIndicator = () => {
+    if (!primaryNav || !navIndicator) return;
+    const active = primaryNav.querySelector("a.active");
+    if (!active || window.innerWidth < 1280) {
+      navIndicator.style.opacity = "0";
+      return;
+    }
+    navIndicator.style.width = `${active.offsetWidth}px`;
+    navIndicator.style.left = `${active.offsetLeft}px`;
+    navIndicator.style.opacity = "1";
+  };
+
+  const navIndicatorObserver = supportsIntersectionObserver ? new MutationObserver(updateNavIndicator) : null;
+  primaryNav?.querySelectorAll("a").forEach((link) => navIndicatorObserver?.observe(link, { attributes: true, attributeFilter: ["class"] }));
+  window.addEventListener("resize", updateNavIndicator);
+  window.addEventListener("load", updateNavIndicator);
+  updateNavIndicator();
 
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -211,16 +243,20 @@
 
   const projectColumns = () => {
     if (!projectsGrid) return 1;
-    const tracks = getComputedStyle(projectsGrid).gridTemplateColumns.split(" ").filter(Boolean);
-    return Math.max(tracks.length, 1);
+    const gap = parseFloat(getComputedStyle(projectsGrid).columnGap) || 0;
+    const width = projectsGrid.clientWidth;
+    if (!width) return 1;
+    return Math.max(1, Math.floor((width + gap) / (315 + gap)));
   };
 
   const layoutProjects = () => {
     if (!projectsGrid || !projectsMore || !projectCards.length) return;
     const cols = projectColumns();
-    const visibleCount = Math.min(cols === 3 ? 9 : 8, projectCards.length);
+    const visibleCount = Math.min(cols === 1 ? 4 : 6, projectCards.length);
     const hiddenCount = projectCards.length - visibleCount;
-    projectsMore.style.gridTemplateColumns = `repeat(${cols}, minmax(315px, 1fr))`;
+    const gridTemplate = `repeat(${cols}, minmax(315px, 1fr))`;
+    projectsGrid.style.gridTemplateColumns = gridTemplate;
+    projectsMore.style.gridTemplateColumns = gridTemplate;
     let mainPos = 0;
     let morePos = 0;
     projectCards.forEach((card, index) => {
@@ -248,28 +284,151 @@
   });
   layoutProjects();
 
-  toggleProjects?.addEventListener("click", () => {
-    if (!projectsMore || projectsMore.classList.contains("is-closing")) return;
-
-    const isOpen = !projectsMore.classList.contains("is-hidden");
-    if (isOpen) {
-      projectsMore.classList.remove("is-open");
-      projectsMore.classList.add("is-closing");
-      toggleProjects.textContent = "Show More Projects";
-      window.setTimeout(() => {
-        projectsMore.classList.add("is-hidden");
-        projectsMore.classList.remove("is-closing");
-        toggleProjects.setAttribute("aria-expanded", "false");
-      }, 300);
-      return;
-    }
-
+  const openProjectsMore = () => {
+    if (!projectsMore || !projectsMore.classList.contains("is-hidden")) return;
     projectsMore.classList.remove("is-hidden", "is-closing");
     void projectsMore.offsetWidth;
     projectsMore.classList.add("is-open");
-    toggleProjects.setAttribute("aria-expanded", "true");
-    toggleProjects.textContent = "Show Less Projects";
+    toggleProjects?.setAttribute("aria-expanded", "true");
+    if (toggleProjects) toggleProjects.textContent = "Show Less Projects";
+  };
+
+  const closeProjectsMore = () => {
+    if (!projectsMore || projectsMore.classList.contains("is-closing")) return;
+    if (projectsMore.classList.contains("is-hidden")) return;
+    projectsMore.classList.remove("is-open");
+    projectsMore.classList.add("is-closing");
+    if (toggleProjects) toggleProjects.textContent = "Show More Projects";
+    window.setTimeout(() => {
+      projectsMore.classList.add("is-hidden");
+      projectsMore.classList.remove("is-closing");
+      toggleProjects?.setAttribute("aria-expanded", "false");
+    }, 300);
+  };
+
+  toggleProjects?.addEventListener("click", () => {
+    if (!projectsMore || projectsMore.classList.contains("is-closing")) return;
+    if (projectsMore.classList.contains("is-hidden")) {
+      openProjectsMore();
+    } else {
+      closeProjectsMore();
+    }
   });
+
+  // Category tags + filters
+  const projectFilters = document.getElementById("projectFilters");
+  const projectFilterCount = document.getElementById("projectFilterCount");
+  const projectFilterButtons = projectFilters
+    ? [...projectFilters.querySelectorAll(".project-filter")]
+    : [];
+  const projectTagLabels = {
+    saas: "SaaS Platform",
+    ai: "AI / ML",
+    automation: "Automation",
+    web: "Web App",
+  };
+  let projectsWasOpenBeforeFilter = false;
+
+  projectCards.forEach((card) => {
+    const meta = card.querySelector(".project-meta");
+    const label = projectTagLabels[card.dataset.category];
+    if (!meta || !label || meta.querySelector(".project-tag")) return;
+    const tag = document.createElement("span");
+    tag.className = "project-tag";
+    tag.textContent = label;
+    meta.appendChild(tag);
+  });
+
+  const replayFilterAnimation = () => {
+    [projectsGrid, projectsMore].forEach((grid) => {
+      if (!grid) return;
+      grid.classList.remove("is-filtering");
+      void grid.offsetWidth;
+      grid.classList.add("is-filtering");
+    });
+  };
+
+  const applyProjectFilter = (filter) => {
+    projectFilterButtons.forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    let visibleCount = 0;
+    projectCards.forEach((card) => {
+      const match = filter === "all"
+        || (filter === "verified" ? card.hasAttribute("data-verified") : card.dataset.category === filter);
+      card.hidden = !match;
+      if (match) visibleCount += 1;
+    });
+
+    if (projectFilterCount) {
+      projectFilterCount.textContent = filter === "all"
+        ? `${projectCards.length} projects`
+        : filter === "verified"
+          ? `${visibleCount} verified case ${visibleCount === 1 ? "study" : "studies"}`
+          : `${visibleCount} of ${projectCards.length} projects`;
+    }
+
+    if (filter !== "all") {
+      // Consolidate every card into the main grid so filtered results
+      // flow side-by-side in a single grid instead of splitting across two.
+      if (toggleProjects) toggleProjects.style.display = "none";
+      projectsWasOpenBeforeFilter = Boolean(
+        projectsMore && !projectsMore.classList.contains("is-hidden"),
+      );
+      projectCards.forEach((card) => projectsGrid.appendChild(card));
+      projectsMore?.classList.add("is-hidden");
+      projectsMore?.classList.remove("is-open", "is-closing");
+      toggleProjects?.setAttribute("aria-expanded", "false");
+    } else {
+      if (toggleProjects) toggleProjects.style.display = "";
+      layoutProjects();
+      if (projectsWasOpenBeforeFilter) {
+        projectsWasOpenBeforeFilter = false;
+        openProjectsMore();
+      }
+    }
+
+    replayFilterAnimation();
+  };
+
+  projectFilterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyProjectFilter(btn.dataset.filter));
+  });
+  if (projectFilterCount) {
+    projectFilterCount.textContent = `${projectCards.length} projects`;
+  }
+
+  // Cursor spotlight on project cards (fine pointers only)
+  if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    const projectsSection = document.getElementById("projects");
+    let spotlightRaf = 0;
+    let pendingEvent = null;
+    const applySpotlight = () => {
+      spotlightRaf = 0;
+      const event = pendingEvent;
+      pendingEvent = null;
+      if (!event) return;
+      const card = event.target instanceof Element ? event.target.closest(".project-card") : null;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    };
+    projectsSection?.addEventListener("mousemove", (event) => {
+      pendingEvent = event;
+      if (!spotlightRaf) spotlightRaf = requestAnimationFrame(applySpotlight);
+    }, { passive: true });
+    projectsSection?.addEventListener("mouseout", (event) => {
+      const card = event.target instanceof Element ? event.target.closest(".project-card") : null;
+      if (card && !(event.relatedTarget instanceof Node && card.contains(event.relatedTarget))) {
+        card.style.setProperty("--mx", "50%");
+        card.style.setProperty("--my", "-30%");
+      }
+    }, { passive: true });
+  }
 
   const form = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");

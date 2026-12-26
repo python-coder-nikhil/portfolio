@@ -3,7 +3,6 @@
 
   const projects = window.PROJECT_DEEP_DIVES || [];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SVG_NS = "http://www.w3.org/2000/svg";
   let currentProject = null;
   let activeView = "hiring";
   let lastFocused = null;
@@ -20,27 +19,7 @@
       "'": "&#39;",
     }[char]));
 
-  const copyText = async (text) => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch {}
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      return ok;
-    } catch {
-      return false;
-    }
-  };
+  const copyText = window.PortfolioUtils.copyText;
 
   const listHtml = (items = [], className = "dd-list") =>
     `<ul class="${className}">${items
@@ -64,9 +43,12 @@
 
       const role = document.createElement("p");
       role.className = "project-role";
-      role.innerHTML = "<span>Role</span>";
-      role.append(document.createTextNode(project.role));
-      card.querySelector(".project-top")?.insertAdjacentElement("afterend", role);
+      role.innerHTML = '<span class="project-role-tag">Role</span>';
+      const roleName = document.createElement("span");
+      roleName.className = "project-role-name";
+      roleName.textContent = project.role;
+      role.append(roleName);
+      card.querySelector(".project-top h3")?.insertAdjacentElement("afterend", role);
 
       const impact = card.querySelector(".project-impact");
       if (impact) {
@@ -95,8 +77,17 @@
     });
   };
 
+  const ensureDeepDiveCss = () => {
+    if (document.querySelector('link[href^="css/deep-dive.css"]')) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "css/deep-dive.css?v=20251226m";
+    document.head.append(link);
+  };
+
   const ensureModal = () => {
     if (modal) return modal;
+    ensureDeepDiveCss();
 
     modal = document.createElement("div");
     modal.id = "projectDeepDive";
@@ -115,8 +106,8 @@
           </div>
           <button class="dd-close" type="button" data-dd-close aria-label="Close project deep dive">×</button>
           <div class="dd-tabs" role="tablist" aria-label="Deep dive audience">
-            <button type="button" role="tab" data-dd-view="hiring" aria-selected="true">Hiring Manager</button>
-            <button type="button" role="tab" data-dd-view="team" aria-selected="false">Team Lead</button>
+            <button type="button" role="tab" data-dd-view="hiring" aria-selected="true"><span class="dd-tab-num">1</span>I am a Hiring Manager</button>
+            <button type="button" role="tab" data-dd-view="team" aria-selected="false"><span class="dd-tab-num">2</span>I am a Team Lead</button>
           </div>
         </header>
         <div class="dd-body" id="ddBody"></div>
@@ -249,6 +240,7 @@
         ${panel("What I contributed", listHtml(hiring.contributions))}
         ${panel("Achievements", `<div class="dd-chips">${(hiring.achievements || []).map((item) => `<span>${escapeHtml(item)}</span>`).join("")}</div>`)}
       </div>
+      ${project.evidenceNote ? `<section class="dd-panel mt-5"><p class="dd-kicker">Evidence &amp; verification</p><p class="dd-copy">${escapeHtml(project.evidenceNote)}</p></section>` : ""}
     `;
   };
 
@@ -303,7 +295,7 @@
           <div><p class="dd-kicker">Request flow</p><h3>${escapeHtml(team.sequenceTitle || "Sequence")}</h3></div>
           <button class="dd-play" type="button" data-dd-play-sequence><span class="dd-play-ico" aria-hidden="true"><i></i><i></i><i></i></span>Play sequence</button>
         </div>
-        ${renderSequence(team.sequence)}
+        ${renderSequence(team.sequence, team.sequenceTitle)}
       </section>
 
       <div class="dd-grid-2 mt-5">
@@ -375,7 +367,7 @@
     const vertBow = 56;
     const maxNodes = Math.max(...columns.map((column) => column.nodes.length));
     const columnStride = nodeWidth + colGap;
-    const width = Math.max(780, padX * 2 + columns.length * columnStride - colGap + vertBow * 2);
+    const width = Math.max(780, padX * 2 + columns.length * columnStride - colGap + vertBow * 2 + 150);
     const columnHeight = maxNodes * nodeHeight + (maxNodes - 1) * rowGap;
     const height = padTop + columnHeight + padBottom;
     const positions = {};
@@ -492,7 +484,7 @@
     </svg></div>`;
   };
 
-  const renderSequence = (sequence) => {
+  const renderSequence = (sequence, sequenceTitle = "") => {
     const actors = sequence?.actors || [];
     const messages = sequence?.messages || [];
     if (!actors.length || !messages.length) return `<p class="dd-copy">Sequence diagram unavailable.</p>`;
@@ -544,14 +536,13 @@
       </g>`;
     }).join("");
 
-    return `<div class="dd-sequence-wrap"><svg class="dd-svg dd-sequence" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(sequenceTitleFallback(sequence))}">
+    return `<div class="dd-sequence-wrap"><svg class="dd-svg dd-sequence" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(sequenceTitle || "Sequence diagram")}">
       <defs><marker id="dd-arrow-seq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="dd-arrow-head"></path></marker></defs>
       ${actorMarkup}
       ${messageMarkup}
     </svg></div>`;
   };
 
-  const sequenceTitleFallback = (sequence) => sequence?.title || "Sequence diagram";
 
   const clearTimers = (body) => {
     (body._ddTimers || []).forEach((timer) => window.clearTimeout(timer));
@@ -571,8 +562,11 @@
         const panelElement = button.closest(".dd-panel");
         const steps = [...panelElement.querySelectorAll(".dd-workflow-step")];
         steps.forEach((step) => step.classList.remove("is-active", "is-done"));
+        button.classList.add("is-playing");
+        const stopPlaying = () => button.classList.remove("is-playing");
         if (reducedMotion) {
           steps.forEach((step) => step.classList.add("is-done"));
+          stopPlaying();
           return;
         }
         steps.forEach((step, index) => {
@@ -588,6 +582,7 @@
             step.classList.add("is-done");
           });
         }, steps.length * 700 + 120);
+        later(body, stopPlaying, steps.length * 700 + 200);
       });
     });
 
@@ -596,8 +591,11 @@
         const panelElement = button.closest(".dd-panel");
         const messages = [...panelElement.querySelectorAll(".dd-seq-msg")];
         messages.forEach((message) => message.classList.remove("is-active"));
+        button.classList.add("is-playing");
+        const stopPlaying = () => button.classList.remove("is-playing");
         if (reducedMotion) {
           messages.forEach((message) => message.classList.add("is-active"));
+          stopPlaying();
           return;
         }
         messages.forEach((message, index) => {
@@ -606,6 +604,7 @@
             message.classList.add("is-active");
           }, index * 650);
         });
+        later(body, stopPlaying, messages.length * 650 + 150);
       });
     });
 

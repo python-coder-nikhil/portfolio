@@ -9,11 +9,11 @@
   const commands = {
     help: "Commands: whoami, skills, projects, experience, contact, theme, top, email, resume, clear",
     whoami:
-      "Nikhil Sharma — Python Backend Developer, almost 4 years building production backend systems",
+      "Nikhil Sharma — Python Backend Developer, 3.5+ years building production backend systems",
     skills:
       "Python • Django • DRF • FastAPI • PostgreSQL • MySQL • Redis • AWS • Docker • Linux • Nginx • Gunicorn • Webhooks • WhatsApp Business API • AWS SES",
     projects:
-      "WhatsApp/SMS SaaS • Bulk Email SaaS • Outbound Calling • Wallet Billing • Webhook Automation • Kype AI Alerts • Agentic Image-to-Video • Namo Sewa • RAG Chatbot",
+      "WhatsApp/SMS/RCS SaaS • Bulk Email SaaS • Calling Infrastructure • Kype AI Alerts • E-Commerce Admin • Image-to-Video • Namo Sewa • RAG Chatbot • Video Automation • Wallet Billing • Marketplace Automation",
     experience:
       "Python Developer @ ITSolution4India (Oct 2025–Present) • Junior Web Developer @ Gaurish Technologies (Jun 2023–Sep 2025)",
     contact:
@@ -29,27 +29,7 @@
     output.scrollTop = output.scrollHeight;
   };
 
-  const copyText = async (text) => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch {}
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      return ok;
-    } catch {
-      return false;
-    }
-  };
+  const copyText = window.PortfolioUtils.copyText;
 
   const actions = {
     theme: () => {

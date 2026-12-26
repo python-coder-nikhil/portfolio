@@ -2,20 +2,37 @@
 .project-role {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: -6px 0 0;
+  gap: 9px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.project-role-tag {
+  flex: none;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 212, 59, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 212, 59, 0.12);
   color: var(--yellow);
   font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.project-role span {
-  padding: 4px 7px;
-  border: 1px solid rgba(255, 212, 59, 0.24);
-  border-radius: 999px;
-  background: rgba(255, 212, 59, 0.09);
+.project-role-name {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+[data-theme="light"] .project-role-tag {
+  border-color: rgba(161, 98, 7, 0.4);
+  background: rgba(161, 98, 7, 0.10);
+  color: #854d0e;
 }
 .project-card.has-deep-dive .project-block,
 .project-card.has-deep-dive .project-details,
@@ -72,7 +89,7 @@ body.dd-open { overflow: hidden; }
   border-bottom: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.025);
 }
-.dd-header-main { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
+.dd-header-main { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; width: 100%; }
 .dd-index {
   flex: none;
   padding: 8px 10px;
@@ -84,7 +101,7 @@ body.dd-open { overflow: hidden; }
   font-size: 0.78rem;
   font-weight: 800;
 }
-.dd-heading { min-width: 0; padding-right: 56px; }
+.dd-heading { min-width: 0; width: 100%; padding-right: 0; }
 .dd-heading h2 {
   margin: 0;
   font-size: clamp(1.35rem, 3vw, 2rem);
@@ -112,12 +129,14 @@ body.dd-open { overflow: hidden; }
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
-.dd-close:hover { transform: translateY(-1px); border-color: rgba(255, 123, 123, 0.45); background: rgba(255, 123, 123, 0.08); }
+.dd-close:hover { transform: translateY(-1px); border-color: rgba(255, 123, 123, 0.55); background: rgba(255, 123, 123, 0.10); box-shadow: 0 0 20px rgba(255, 123, 123, 0.18); }
 .dd-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 6px;
+  max-width: 100%;
   margin-top: 16px;
   padding: 5px;
   border: 1px solid var(--border);
@@ -125,6 +144,10 @@ body.dd-open { overflow: hidden; }
   background: rgba(255, 255, 255, 0.035);
 }
 .dd-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -133,8 +156,34 @@ body.dd-open { overflow: hidden; }
   font: inherit;
   font-size: 0.84rem;
   font-weight: 750;
+  line-height: 1.3;
+  text-align: center;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.dd-tab-num {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(255, 212, 59, 0.14);
+  border: 1px solid rgba(255, 212, 59, 0.30);
+  color: var(--yellow);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.dd-tabs button.is-active .dd-tab-num {
+  background: linear-gradient(135deg, var(--blue), var(--blue-2));
+  border-color: transparent;
+  color: #fff;
+}
+.dd-overlay[data-view="team"] .dd-tabs button[data-dd-view="team"].is-active .dd-tab-num {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  border-color: transparent;
+  color: #fff;
 }
 .dd-tabs button.is-active {
   background: linear-gradient(90deg, rgba(255, 212, 59, 0.22), rgba(255, 212, 59, 0.10));
@@ -213,7 +262,6 @@ body.dd-open { overflow: hidden; }
   font-size: 0.84rem;
   font-weight: 750;
 }
-.dd-link:hover { border-color: rgba(75, 139, 190, 0.55); }
 .dd-stack-grid {
   display: grid;
   gap: 10px;
@@ -336,9 +384,19 @@ body.dd-open { overflow: hidden; }
 .dd-play:hover { box-shadow: 0 0 28px rgba(255, 212, 59, 0.30); }
 .dd-view-team .dd-play { box-shadow: 0 0 18px rgba(56, 189, 248, 0.16); }
 .dd-view-team .dd-play:hover { box-shadow: 0 0 28px rgba(56, 189, 248, 0.32); }
+.dd-play.is-playing { animation: ddPlayPulse 0.9s ease-in-out infinite; }
+.dd-view-team .dd-play.is-playing { animation-name: ddPlayPulseTeam; }
+@keyframes ddPlayPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 212, 59, 0.18), 0 0 0 0 rgba(255, 212, 59, 0.35); }
+  50% { box-shadow: 0 0 34px rgba(255, 212, 59, 0.45), 0 0 0 7px rgba(255, 212, 59, 0); }
+}
+@keyframes ddPlayPulseTeam {
+  0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.18), 0 0 0 0 rgba(56, 189, 248, 0.35); }
+  50% { box-shadow: 0 0 34px rgba(56, 189, 248, 0.45), 0 0 0 7px rgba(56, 189, 248, 0); }
+}
 [data-theme="light"] .dd-play { box-shadow: 0 0 16px rgba(29, 78, 216, 0.12); }
 [data-theme="light"] .dd-view-team .dd-play { box-shadow: 0 0 16px rgba(3, 105, 161, 0.12); }
-@media (prefers-reduced-motion: reduce) { .dd-play-ico i { animation: none; } .dd-play::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dd-play-ico i { animation: none; } .dd-play::after { display: none; } .dd-play.is-playing { animation: none; } }
 .dd-legend {
   display: inline-flex;
   flex-wrap: wrap;
@@ -365,8 +423,8 @@ body.dd-open { overflow: hidden; }
 .dd-legend-worker { background: #a855f7 !important; }
 .dd-legend-data { background: #46d19a !important; }
 .dd-legend-ai { background: #38bdf8 !important; }
-.dd-diagram-wrap { overflow-x: auto; padding: 4px 2px 2px; }
-.dd-svg { width: 100%; min-width: 680px; height: auto; display: block; }
+.dd-diagram-wrap { overflow-x: auto; max-width: 100%; padding: 4px 2px 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.dd-svg { width: 100%; min-width: 680px; max-width: none; height: auto; display: block; }
 .dd-svg text { font-family: var(--font); }
 .dd-column-title {
   fill: var(--muted);
@@ -423,7 +481,7 @@ body.dd-open { overflow: hidden; }
 .dd-seq-label-bg { fill: rgba(13, 20, 40, 0.94); stroke: var(--border-strong); stroke-width: 1; }
 .dd-seq-label { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
 .dd-seq-msg.is-active .dd-seq-label { fill: var(--text); }
-.dd-sequence-wrap { overflow-x: auto; padding: 4px 2px 2px; }
+.dd-sequence-wrap { overflow-x: auto; max-width: 100%; padding: 4px 2px 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
 .dd-workflow { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .dd-workflow-step {
   display: grid;
@@ -506,9 +564,8 @@ body.dd-open { overflow: hidden; }
   .dd-modal { max-height: 94vh; border-radius: 22px; }
   .dd-header { padding: 18px 16px 14px; }
   .dd-close { top: 14px; right: 14px; width: 38px; height: 38px; }
-  .dd-heading h2 { padding-right: 44px; }
-  .dd-tabs { width: 100%; overflow-x: auto; }
-  .dd-tabs button { white-space: nowrap; }
+  .dd-tabs { width: 100%; border-radius: 22px; }
+  .dd-tabs button { flex: 1 1 46%; padding: 10px 12px; font-size: 0.8rem; }
   .dd-body { padding: 16px 14px 24px; }
   .dd-panel { padding: 16px; border-radius: 16px; }
   .dd-stack-lead { grid-template-columns: 1fr; }
@@ -530,7 +587,7 @@ body.dd-open { overflow: hidden; }
 .dd-body.dd-view-team > * {
   animation-duration: 0.58s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation-fill-mode: both;
+  animation-fill-mode: backwards;
   will-change: transform, opacity;
 }
 .dd-body.dd-view-hiring > * { animation-name: ddViewInLeft; }
@@ -566,3 +623,385 @@ body.dd-open { overflow: hidden; }
 .dd-action-ghost:hover { border-color: rgba(168, 85, 247, 0.45); color: var(--text); background: rgba(168, 85, 247, 0.12); }
 [data-theme="light"] .dd-action { color: #0369a1; border-color: rgba(14, 116, 144, 0.28); background: rgba(14, 116, 144, 0.08); }
 [data-theme="light"] .dd-action-ghost { color: #475467; border-color: rgba(16, 24, 40, 0.16); background: rgba(255, 255, 255, 0.65); }
+
+/* ---------- Modal open choreography: header cascade + top sheen ---------- */
+.dd-overlay.is-open .dd-index {
+  animation:
+    ddHeadIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    ddIndexPulse 2.8s ease-in-out 0.55s infinite;
+}
+.dd-overlay.is-open .dd-heading { animation: ddHeadIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both; }
+.dd-overlay.is-open .dd-tabs { animation: ddHeadIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both; }
+@keyframes ddHeadIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dd-modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  right: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.85), rgba(250, 204, 21, 0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.45s ease 0.08s;
+  pointer-events: none;
+}
+.dd-overlay.is-open .dd-modal::before { opacity: 1; }
+
+/* ---------- In-modal hover layer ---------- */
+.dd-panel,
+.dd-stack-item,
+.dd-flow li,
+.dd-module-grid article,
+.dd-challenge-grid article,
+.dd-db-grid article {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.dd-panel:hover,
+.dd-stack-item:hover,
+.dd-flow li:hover,
+.dd-module-grid article:hover,
+.dd-challenge-grid article:hover,
+.dd-db-grid article:hover {
+  transform: translateY(-2px);
+  border-color: rgba(125, 211, 252, 0.38);
+  box-shadow: 0 12px 32px rgba(2, 8, 23, 0.28), 0 0 0 1px rgba(125, 211, 252, 0.10);
+}
+.dd-view-team .dd-panel:hover,
+.dd-view-team .dd-stack-item:hover,
+.dd-view-team .dd-flow li:hover,
+.dd-view-team .dd-module-grid article:hover,
+.dd-view-team .dd-challenge-grid article:hover,
+.dd-view-team .dd-db-grid article:hover {
+  border-color: rgba(56, 189, 248, 0.40);
+  box-shadow: 0 12px 32px rgba(2, 8, 23, 0.28), 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+.dd-list li { transition: transform 0.2s ease, color 0.2s ease; }
+.dd-list li::before { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.dd-panel:hover .dd-list li:hover,
+.dd-stack-item:hover .dd-list li:hover { transform: translateX(4px); color: var(--text); }
+.dd-panel:hover .dd-list li:hover::before,
+.dd-stack-item:hover .dd-list li:hover::before {
+  transform: scale(1.35) rotate(45deg);
+  box-shadow: 0 0 10px rgba(125, 211, 252, 0.5);
+}
+.dd-chips span {
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dd-chips span:hover {
+  color: var(--text);
+  border-color: rgba(125, 211, 252, 0.45);
+  background: rgba(125, 211, 252, 0.10);
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.14);
+}
+.dd-link {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.dd-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(125, 211, 252, 0.55);
+  background: rgba(125, 211, 252, 0.16);
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.14);
+}
+.dd-close:active { transform: scale(0.9); }
+
+/* ---------- Workflow / sequence playback accents ---------- */
+.dd-workflow-step.is-active {
+  animation: ddStepGlow 0.55s ease-out both;
+}
+@keyframes ddStepGlow {
+  from { box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.30), 0 0 26px rgba(255, 212, 59, 0.16); }
+  to { box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.08); }
+}
+.dd-view-team .dd-workflow-step.is-active { animation-name: ddStepGlowTeam; }
+@keyframes ddStepGlowTeam {
+  from { box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.32), 0 0 26px rgba(56, 189, 248, 0.18); }
+  to { box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.10); }
+}
+.dd-workflow-step.is-done { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.dd-workflow-step.is-done span { animation: ddDonePop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+@keyframes ddDonePop {
+  0% { transform: scale(0.6); }
+  100% { transform: scale(1); }
+}
+.dd-seq-msg.is-active .dd-seq-label-bg { animation: ddLabelPop 0.3s ease-out both; }
+@keyframes ddLabelPop {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* ---------- Light theme + reduced motion ---------- */
+[data-theme="light"] .dd-panel:hover,
+[data-theme="light"] .dd-stack-item:hover,
+[data-theme="light"] .dd-flow li:hover,
+[data-theme="light"] .dd-module-grid article:hover,
+[data-theme="light"] .dd-challenge-grid article:hover,
+[data-theme="light"] .dd-db-grid article:hover {
+  border-color: rgba(47, 111, 179, 0.38);
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.10), 0 0 0 1px rgba(47, 111, 179, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-overlay.is-open .dd-index,
+  .dd-overlay.is-open .dd-heading,
+  .dd-overlay.is-open .dd-tabs,
+  .dd-workflow-step.is-active,
+  .dd-workflow-step.is-done span,
+  .dd-seq-msg.is-active .dd-seq-label-bg { animation: none !important; }
+}
+
+/* ============================================================
+   Signature modal effects: rotating border, 3D entrance,
+   aurora backdrop, shimmer title, blueprint grid
+   ============================================================ */
+@property --dd-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* 3D perspective for the entrance tilt */
+.dd-overlay { perspective: 1400px; }
+.dd-overlay.is-open .dd-modal {
+  animation: ddModalIn 0.6s cubic-bezier(0.16, 0.9, 0.24, 1.08) both;
+}
+@keyframes ddModalIn {
+  0% { opacity: 0; transform: translateY(34px) scale(0.94) rotateX(7deg); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.005) rotateX(-1.2deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+}
+
+/* Rotating conic-gradient border ring */
+.dd-modal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--dd-angle),
+    transparent 0deg,
+    rgba(56, 189, 248, 0.15) 40deg,
+    rgba(56, 189, 248, 0.9) 90deg,
+    rgba(168, 85, 247, 0.75) 160deg,
+    rgba(250, 204, 21, 0.6) 220deg,
+    transparent 280deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  animation: ddBorderSpin 7s linear infinite;
+  transition: opacity 0.5s ease 0.15s;
+  pointer-events: none;
+}
+.dd-overlay.is-open .dd-modal::after { opacity: 0.85; }
+@keyframes ddBorderSpin { to { --dd-angle: 360deg; } }
+
+/* Drifting aurora behind the backdrop */
+.dd-backdrop { overflow: hidden; }
+.dd-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(38% 42% at 22% 28%, rgba(56, 189, 248, 0.16), transparent 65%),
+    radial-gradient(42% 46% at 78% 72%, rgba(168, 85, 247, 0.14), transparent 65%),
+    radial-gradient(30% 34% at 62% 18%, rgba(250, 204, 21, 0.09), transparent 65%);
+  animation: ddAuroraDrift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes ddAuroraDrift {
+  from { transform: translate3d(-2.5%, -1.5%, 0) scale(1); }
+  to { transform: translate3d(2.5%, 2%, 0) scale(1.07); }
+}
+
+/* Shimmer sweep across the project title */
+.dd-heading h2 {
+  background: linear-gradient(100deg,
+    var(--text) 20%,
+    #7dd3fc 42%,
+    #a78bfa 58%,
+    var(--text) 80%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ddTitleSheen 8s ease-in-out infinite alternate;
+}
+@keyframes ddTitleSheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .dd-heading h2 { background: none; color: var(--text); animation: none; }
+}
+[data-theme="light"] .dd-heading h2 {
+  background-image: linear-gradient(100deg,
+    #0f172a 20%,
+    #0369a1 42%,
+    #6d28d9 58%,
+    #0f172a 80%);
+}
+
+/* Pulsing index badge + blinking kicker dot */
+@keyframes ddIndexPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 212, 59, 0.16); }
+  50% { box-shadow: 0 0 30px rgba(255, 212, 59, 0.4); }
+}
+.dd-kicker { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+.dd-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 10px rgba(255, 212, 59, 0.8);
+  animation: ddDotPulse 1.7s ease-in-out infinite;
+}
+.dd-view-team .dd-kicker::before {
+  background: #57ccdb;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+@keyframes ddDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.72); }
+}
+
+/* Blueprint grid backdrop inside the scrollable body */
+.dd-body {
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.045) 1px, transparent 1px);
+  background-size: 38px 38px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(125, 211, 252, 0.35) transparent;
+}
+.dd-body::-webkit-scrollbar { width: 10px; }
+.dd-body::-webkit-scrollbar-track { background: transparent; }
+.dd-body::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.22);
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+.dd-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 211, 252, 0.45);
+  background-clip: padding-box;
+}
+[data-theme="light"] .dd-body {
+  background-image:
+    linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+  scrollbar-color: rgba(2, 132, 199, 0.4) transparent;
+}
+
+/* Panel accent bar that draws in on hover */
+.dd-panel { position: relative; }
+.dd-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #38bdf8, #a78bfa 55%, #fde047);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.dd-panel:hover::before { transform: scaleY(1); }
+.dd-view-team .dd-panel::before { background: linear-gradient(180deg, #38bdf8, #818cf8); }
+
+/* Shine sweep on action buttons */
+.dd-action { position: relative; overflow: hidden; }
+.dd-action::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.dd-action:hover::after { left: 130%; }
+.dd-action-ghost::after { background: linear-gradient(100deg, transparent, rgba(148, 170, 220, 0.30), transparent); }
+
+/* Number badges pop when their row is hovered */
+.dd-flow li span,
+.dd-workflow-step > span {
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4), box-shadow 0.25s ease;
+}
+.dd-flow li:hover > span,
+.dd-workflow-step:hover > span {
+  transform: scale(1.14) rotate(-7deg);
+  box-shadow: 0 0 16px rgba(255, 212, 59, 0.4);
+}
+.dd-view-team .dd-flow li:hover > span,
+.dd-view-team .dd-workflow-step:hover > span { box-shadow: 0 0 16px rgba(56, 189, 248, 0.4); }
+
+/* SVG architecture: nodes glow on hover, edges fade in on open */
+.dd-node { transition: opacity 0.3s ease; }
+.dd-node rect { transition: stroke 0.25s ease, filter 0.25s ease; }
+.dd-node:hover rect {
+  stroke: rgba(125, 211, 252, 0.95);
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.5));
+}
+.dd-node:hover text { fill: #e0f2fe; }
+.dd-view-team .dd-node:hover rect { stroke: rgba(56, 189, 248, 0.95); }
+.dd-overlay.is-open .dd-edge { animation: ddEdgeFade 0.9s ease both, ddDash 1.5s linear 0.9s infinite; }
+@keyframes ddEdgeFade { from { opacity: 0; } to { opacity: 1; } }
+.dd-overlay.is-open .dd-seq-msg { animation: ddSeqFade 0.5s ease both; }
+.dd-overlay.is-open .dd-seq-msg:nth-child(2) { animation-delay: 0.08s; }
+.dd-overlay.is-open .dd-seq-msg:nth-child(3) { animation-delay: 0.16s; }
+.dd-overlay.is-open .dd-seq-msg:nth-child(4) { animation-delay: 0.24s; }
+.dd-overlay.is-open .dd-seq-msg:nth-child(5) { animation-delay: 0.32s; }
+.dd-overlay.is-open .dd-seq-msg:nth-child(n + 6) { animation-delay: 0.4s; }
+@keyframes ddSeqFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Light theme adjustments */
+[data-theme="light"] .dd-modal::after {
+  background: conic-gradient(from var(--dd-angle),
+    transparent 0deg,
+    rgba(2, 132, 199, 0.15) 40deg,
+    rgba(2, 132, 199, 0.85) 90deg,
+    rgba(124, 58, 237, 0.7) 160deg,
+    rgba(217, 119, 6, 0.55) 220deg,
+    transparent 280deg,
+    transparent 360deg);
+}
+[data-theme="light"] .dd-backdrop::after {
+  background:
+    radial-gradient(38% 42% at 22% 28%, rgba(2, 132, 199, 0.12), transparent 65%),
+    radial-gradient(42% 46% at 78% 72%, rgba(124, 58, 237, 0.10), transparent 65%),
+    radial-gradient(30% 34% at 62% 18%, rgba(217, 119, 6, 0.08), transparent 65%);
+}
+[data-theme="light"] .dd-kicker::before { background: #1d4ed8; box-shadow: 0 0 10px rgba(29, 78, 216, 0.6); }
+[data-theme="light"] .dd-view-team .dd-kicker::before { background: #0369a1; box-shadow: 0 0 10px rgba(3, 105, 161, 0.6); }
+[data-theme="light"] .dd-panel::before { background: linear-gradient(180deg, #0284c7, #6d28d9 55%, #d97706); }
+[data-theme="light"] .dd-body::-webkit-scrollbar-thumb { background: rgba(2, 132, 199, 0.28); }
+[data-theme="light"] .dd-body::-webkit-scrollbar-thumb:hover { background: rgba(2, 132, 199, 0.5); }
+
+/* Reduced motion: disable every ambient/entrance effect added above */
+@media (prefers-reduced-motion: reduce) {
+  .dd-overlay.is-open .dd-modal,
+  .dd-modal::after,
+  .dd-backdrop::after,
+  .dd-heading h2,
+  .dd-kicker::before,
+  .dd-overlay.is-open .dd-index,
+  .dd-overlay.is-open .dd-edge,
+  .dd-overlay.is-open .dd-seq-msg,
+  .dd-play.is-playing { animation: none !important; }
+  .dd-modal::after { opacity: 0; }
+}

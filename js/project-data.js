@@ -7,9 +7,10 @@ window.PROJECT_DEEP_DIVES = [
       "A business messaging platform that helps teams send and track WhatsApp, SMS, RCS, and email campaigns automatically.",
     role: "Backend Platform Engineer",
     cardImpact:
-      "Automated communication workflows and reduced manual campaign effort by 60%.",
+      "Automated communication workflows and reduced manual campaign effort by an estimated 60%.",
+    evidenceNote:
+      "Private client project — source code is not public. Verification: sanitized architecture, workflow, and sequence diagrams in the Team Lead view; production figures (message volume, latency) are reported from internal dashboards and provider delivery receipts, not independently measured.",
     hiring: {
-      headline: "Turn scattered customer messaging into one reliable campaign engine.",
       summary:
         "Helps businesses communicate with customers across WhatsApp, SMS, RCS, and email from one system, while tracking delivery and follow-ups automatically.",
       problem:
@@ -39,7 +40,7 @@ window.PROJECT_DEEP_DIVES = [
       achievements: [
         "100K+ messages processed daily on the WhatsApp platform.",
         "99.9% delivery reliability for high-volume messaging.",
-        "60% reduction in manual campaign operations effort, measured by tracking manual hours per campaign before and after automation.",
+        "Estimated ~60% reduction in manual campaign-operations effort (self-reported estimate, not independently measured).",
       ],
     },
     team: {
@@ -203,8 +204,9 @@ window.PROJECT_DEEP_DIVES = [
     role: "Backend Email Systems Engineer",
     cardImpact:
       "Automates large-scale email operations while protecting sender reputation and controlling costs.",
+    evidenceNote:
+      "Private client project — source code is not public. Verification: sanitized architecture, workflow, and sequence diagrams in the Team Lead view. Throughput figures describe design capacity, not measured benchmarks.",
     hiring: {
-      headline: "Send large email campaigns without losing control of cost, reputation, or results.",
       summary:
         "Helps marketing teams run bulk email campaigns with scheduling, audience controls, delivery tracking, and usage-based cost management.",
       problem:
@@ -293,6 +295,7 @@ window.PROJECT_DEEP_DIVES = [
           { from: "providers", to: "events", label: "opens/clicks/bounces" },
           { from: "events", to: "db", label: "update status" },
           { from: "db", to: "reports", label: "aggregate results" },
+          { from: "api", to: "metering", label: "track usage" },
           { from: "metering", to: "db", label: "record usage" },
         ],
       },
@@ -390,8 +393,9 @@ window.PROJECT_DEEP_DIVES = [
     role: "Telephony Backend Engineer",
     cardImpact:
       "Supports automated outbound campaigns and inbound customer support/IVR workflows for multiple clients.",
+    evidenceNote:
+      "Private client project — source code is not public and no public deployment exists. Verification: sanitized architecture and call-flow diagrams in the Team Lead view.",
     hiring: {
-      headline: "Automate customer calls while keeping inbound support personal and organized.",
       summary:
         "A phone platform for businesses that need outbound campaign calling and inbound support routing through custom menus and agent handoff.",
       problem:
@@ -480,6 +484,9 @@ window.PROJECT_DEEP_DIVES = [
           { from: "flow", to: "asterisk", label: "execute menu" },
           { from: "asterisk", to: "media", label: "play / collect input" },
           { from: "media", to: "agent", label: "route to agent" },
+          { from: "asterisk", to: "pstn", label: "outbound SIP" },
+          { from: "asterisk", to: "record", label: "capture audio" },
+          { from: "record", to: "store", label: "save recording" },
           { from: "asterisk", to: "webhooks", label: "call events" },
           { from: "webhooks", to: "store", label: "persist status" },
         ],
@@ -577,8 +584,9 @@ window.PROJECT_DEEP_DIVES = [
     role: "AI Backend Engineer",
     cardImpact:
       "Automates monitoring across news, markets, and crypto in multiple languages, with real-time notifications and a coin-metered mobile ad system.",
+    evidenceNote:
+      "Private client project — source code is not public. Verification: sanitized architecture and workflow diagrams in the Team Lead view; usage and performance figures are estimates.",
     hiring: {
-      headline: "Turn natural-language monitoring requests into timely, relevant alerts.",
       summary:
         "Users create natural-language tasks — in any supported language — such as tracking news about a person, company, market, or cryptocurrency, and the platform notifies them when relevant updates are found.",
       problem:
@@ -771,8 +779,9 @@ window.PROJECT_DEEP_DIVES = [
     role: "Full Stack Developer",
     cardImpact:
       "One admin system covering all eight operational domains — roles, vendors, inventory, orders, payments, real-time notifications, staff-to-customer chat, and announcements.",
+    evidenceNote:
+      "Personal full-stack project — source code is private. Verification: module breakdown, request flow, and data model documented in the Team Lead view.",
     hiring: {
-      headline: "Built a full e-commerce admin system covering every operational domain — roles, vendors, inventory, orders, payments, notifications, chat, and announcements.",
       summary:
         "A full-stack admin panel I built for e-commerce operations. It covers granular role and permission management, vendor onboarding and scoped data isolation, product catalog and inventory tracking with low-stock alerts, order and payment lifecycle with refund workflows, real-time notifications and in-app chat via WebSockets, and admin announcement management targeted by role.",
       problem:
@@ -1003,8 +1012,9 @@ window.PROJECT_DEEP_DIVES = [
     role: "AI Pipeline Engineer",
     cardImpact:
       "Turns static images into realistic animated videos using multiple AI models in one platform.",
+    evidenceNote:
+      "Private R&D project — source code and model weights are not public. Verification: pipeline architecture and workflow diagrams in the Team Lead view only.",
     hiring: {
-      headline: "Create motion from still images without manual video editing.",
       summary:
         "Users upload an image, the system detects animatable elements such as water, smoke, or clouds, and generates a finished video through an automated pipeline.",
       problem:
@@ -1191,8 +1201,9 @@ window.PROJECT_DEEP_DIVES = [
     links: [
       { label: "Live Site", href: "https://bjpharyananamosewa.com" },
     ],
+    evidenceNote:
+      "Live deployment verified at bjpharyananamosewa.com. Source code is private — sanitized architecture and workflow diagrams are provided in the Team Lead view instead.",
     hiring: {
-      headline: "Coordinate civic service at scale with events, notifications, and AI assistance.",
       summary:
         "A civic engagement platform that connects volunteers and beneficiaries, manages events, sends real-time notifications, and uses AI to assist matching and support.",
       problem:
@@ -1282,6 +1293,7 @@ window.PROJECT_DEEP_DIVES = [
           { from: "events", to: "channels", label: "live updates" },
           { from: "events", to: "fcm", label: "push alerts" },
           { from: "channels", to: "web", label: "socket updates" },
+          { from: "channels", to: "redis", label: "channel layer" },
           { from: "fcm", to: "mobile", label: "mobile push" },
           { from: "rag", to: "kb", label: "retrieve context" },
           { from: "drf", to: "rag", label: "assistant queries" },
@@ -1388,8 +1400,9 @@ window.PROJECT_DEEP_DIVES = [
     links: [
       { label: "GitHub", href: "https://github.com/python-coder-nikhil/Production-ready-AI-chatbot" },
     ],
+    evidenceNote:
+      "Public repository verified at github.com/python-coder-nikhil/Production-ready-AI-chatbot. The database schema in the Team Lead view reflects the actual codebase; the 40% figure is an estimate.",
     hiring: {
-      headline: "A private AI assistant that answers from the user's own knowledge.",
       summary:
         "A full-stack chatbot platform where users can chat, manage conversation history, upload knowledge, search past messages, and receive context-aware answers.",
       problem:
@@ -1583,8 +1596,9 @@ window.PROJECT_DEEP_DIVES = [
     role: "Automation Pipeline Engineer",
     cardImpact:
       "Reduced manual content production effort by approximately 70%.",
+    evidenceNote:
+      "Private client project — source code is not public. Verification: sanitized pipeline architecture and workflow diagrams in the Team Lead view; the ~70% effort figure is an estimate.",
     hiring: {
-      headline: "Turn vehicle listings into marketing videos automatically.",
       summary:
         "A pipeline that collects vehicle listings from many websites, processes images and details, generates AI content and voiceovers, and publishes videos automatically.",
       problem:
@@ -1767,8 +1781,9 @@ window.PROJECT_DEEP_DIVES = [
     role: "Backend Billing Engineer — solo assessment build",
     cardImpact:
       "Reliable usage-based billing for session-driven products.",
+    evidenceNote:
+      "Independent technical assessment — implementation is private. Verification: architecture and data-model walkthrough in the Team Lead view.",
     hiring: {
-      headline: "Usage-based billing that customers can trust and operators can audit.",
       summary:
         "A wallet and session-billing system for products that charge based on time or usage, with clear transaction history and duplicate-charge protection.",
       problem:
@@ -1951,8 +1966,9 @@ window.PROJECT_DEEP_DIVES = [
     links: [
       { label: "Live Site", href: "https://zenlitepro.com" },
     ],
+    evidenceNote:
+      "Live deployment verified at zenlitepro.com. Source code is private — system architecture documented in the Team Lead view.",
     hiring: {
-      headline: "Built the full system: React inventory dashboard, Node.js API, and browser extensions for Chrome, Firefox, and Edge that automate marketplace posting.",
       summary:
         "I built a React web app where sellers manage their inventory, a Node.js API that serves listing data and handles authentication, and browser extensions for Chrome, Firefox, and Edge that authenticate against that API, fetch listings, and post them to marketplace platforms automatically.",
       problem:
