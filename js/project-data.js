@@ -11,7 +11,7 @@ window.PROJECT_DEEP_DIVES = [
     evidenceNote:
       "Private client project — source code is not public. Verification: sanitized architecture, workflow, and sequence diagrams in the Team Lead view; production figures (message volume, latency) are reported from internal dashboards and provider delivery receipts, not independently measured.",
     showcase: {
-      src: "assets/project_images/main.png",
+      src: "assets/project_images/main.webp",
       alt: "WhatsApp and RCS communication SaaS platform dashboard",
       caption: "Messaging Platform Dashboard",
       width: 3200,
@@ -214,7 +214,7 @@ window.PROJECT_DEEP_DIVES = [
     evidenceNote:
       "Private client project — source code is not public. Verification: sanitized architecture, workflow, and sequence diagrams in the Team Lead view. Throughput figures describe design capacity, not measured benchmarks.",
     showcase: {
-      src: "assets/project_images/email.png",
+      src: "assets/project_images/email.webp",
       alt: "Bulk email marketing SaaS campaign dashboard",
       caption: "Bulk Email Campaign Dashboard",
       width: 3200,
@@ -1223,7 +1223,7 @@ window.PROJECT_DEEP_DIVES = [
       "Advanced analytics and reporting dashboards.",
     ],
     showcase: {
-      src: "assets/project_images/NamoSewa.png",
+      src: "assets/project_images/NamoSewa.webp",
       alt: "Namo Sewa Portal volunteer management dashboard",
       caption: "Namo Sewa Portal Dashboard",
       width: 3200,
@@ -1440,7 +1440,7 @@ window.PROJECT_DEEP_DIVES = [
       "Document-level retrieval distinct from conversation-message semantic search.",
     ],
     showcase: {
-      src: "assets/project_images/Assistly.png",
+      src: "assets/project_images/Assistly.webp",
       alt: "Assistly AI chatbot and RAG dashboard",
       caption: "Assistly - AI Chatbot Dashboard",
       width: 3200,
@@ -2050,7 +2050,7 @@ window.PROJECT_DEEP_DIVES = [
     evidenceNote:
       "Live deployment verified at zenlitepro.com. Source code is private — system architecture documented in the Team Lead view.",
     showcase: {
-      src: "assets/project_images/Zenlite.png",
+      src: "assets/project_images/Zenlite.webp",
       alt: "Zenlite multi-browser marketplace posting automation dashboard",
       caption: "Zenlite - Multi-Browser Extension Dashboard",
       width: 3200,
