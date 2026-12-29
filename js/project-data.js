@@ -2066,7 +2066,7 @@ window.PROJECT_DEEP_DIVES = [
       role:
         "Built the React inventory dashboard, the Node.js REST API, and the Chrome, Firefox, and Edge extension clients end to end.",
       contributions: [
-        "React.js web app for inventory management — sellers create, edit, and organise listings before posting.",
+        "React.js web app for inventory management — sellers create, edit, and organize listings before posting.",
         "Node.js REST API for authentication, listing data, posting status, and category workflow configuration.",
         "Chrome (MV3), Firefox (WebExtensions), and Edge extension clients — all authenticating against and fetching from the same Node.js API.",
         "IndexedDB usage inside the extension for local listing state, offline resilience, and job queue management.",
@@ -2095,7 +2095,7 @@ window.PROJECT_DEEP_DIVES = [
         "Full-stack browser automation system: React.js inventory dashboard, Node.js REST API for auth and listing data, Chrome (MV3) + Firefox (WebExtensions) + Edge extension clients, IndexedDB for local extension state, and category-specific form-filling workflows per marketplace.",
       stack: [
         { name: "JavaScript", why: "Primary language across the React app, Node.js API, and all three browser extension clients." },
-        { name: "React.js", why: "Inventory management dashboard — sellers create, edit, categorise, and queue listings for posting." },
+        { name: "React.js", why: "Inventory management dashboard — sellers create, edit, categorize, and queue listings for posting." },
         { name: "Node.js", why: "REST API backend: authentication, listing data, category workflows, posting status, and extension configuration." },
         { name: "Chrome Extensions (MV3)", why: "Manifest V3 service worker + content scripts for Chrome and Edge. Authenticates against the Node API, fetches listings from IndexedDB, and drives the marketplace UI." },
         { name: "Firefox WebExtensions", why: "WebExtensions-compatible extension for Firefox using the same API surface and IndexedDB schema." },
@@ -2154,7 +2154,7 @@ window.PROJECT_DEEP_DIVES = [
         ],
       },
       modules: [
-        { name: "React inventory dashboard", responsibility: "Web UI where sellers create, edit, categorise, and queue listings. Displays posting status per listing in real time." },
+        { name: "React inventory dashboard", responsibility: "Web UI where sellers create, edit, categorize, and queue listings. Displays posting status per listing in real time." },
         { name: "Node.js REST API", responsibility: "Handles authentication, serves listing data and category workflow config to extensions, and receives posting status updates." },
         { name: "Chrome / Edge extension (MV3)", responsibility: "MV3 service worker manages the job queue from IndexedDB. Content script injects into the marketplace page, reads the job, fills the form, and reports the result." },
         { name: "Firefox extension (WebExtensions)", responsibility: "Same logic as the Chrome extension, adapted for Firefox's background page lifecycle and WebExtensions permission model." },
@@ -2216,7 +2216,7 @@ window.PROJECT_DEEP_DIVES = [
         {
           title: "Firefox vs Chrome API differences",
           problem: "Firefox's WebExtensions API differs from Chrome's MV3 in background lifecycle, storage events, and promise vs callback patterns — a single codebase breaks silently on one browser.",
-          solution: "Thin browser-detect shim wraps the diverging APIs. The core extension logic is shared; browser-specific behaviour is isolated to the shim and build targets.",
+          solution: "Thin browser-detect shim wraps the diverging APIs. The core extension logic is shared; browser-specific behavior is isolated to the shim and build targets.",
         },
         {
           title: "Keeping IndexedDB in sync with the API",
@@ -2240,7 +2240,7 @@ window.PROJECT_DEEP_DIVES = [
         "Built the Chrome (MV3), Firefox (WebExtensions), and Edge extension clients sharing one API surface.",
         "Designed the IndexedDB schema inside the extension for token storage, job queue, listing cache, and status tracking.",
         "Built category-specific form-filling workflows configurable from the API.",
-        "Wrote the browser-compatibility shim normalising Chrome/Firefox/Edge API differences.",
+        "Wrote the browser-compatibility shim normalizing Chrome/Firefox/Edge API differences.",
         "Implemented safe posting intervals and retry logic using IndexedDB-persisted timestamps.",
       ],
       database: {
