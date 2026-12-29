@@ -2,9 +2,9 @@ window.PROJECT_DEEP_DIVES = [
   {
     id: "whatsapp-saas",
     index: "01",
-    title: "WhatsApp, SMS & RCS Communication SaaS Platform",
+    title: "WhatsApp & RCS Communication SaaS Platform",
     cardDescription:
-      "A business messaging platform that helps teams send and track WhatsApp, SMS, RCS, and email campaigns automatically.",
+      "A business messaging platform that helps teams send and track WhatsApp and RCS, and email campaigns automatically.",
     role: "Backend Platform Engineer",
     cardImpact:
       "Automated communication workflows and reduced manual campaign effort by an estimated 60%.",
@@ -12,14 +12,14 @@ window.PROJECT_DEEP_DIVES = [
       "Private client project — source code is not public. Verification: sanitized architecture, workflow, and sequence diagrams in the Team Lead view; production figures (message volume, latency) are reported from internal dashboards and provider delivery receipts, not independently measured.",
     showcase: {
       src: "assets/project_images/main.png",
-      alt: "WhatsApp, SMS and RCS communication SaaS platform dashboard",
+      alt: "WhatsApp and RCS communication SaaS platform dashboard",
       caption: "Messaging Platform Dashboard",
       width: 3200,
       height: 1800,
     },
     hiring: {
       summary:
-        "Helps businesses communicate with customers across WhatsApp, SMS, RCS, and email from one system, while tracking delivery and follow-ups automatically.",
+        "Helps businesses communicate with customers across WhatsApp and RCS, and email from one system, while tracking delivery and follow-ups automatically.",
       problem:
         "Companies often manage campaigns across multiple providers and channels, which makes messaging inconsistent, hard to track, and dependent on manual follow-up work.",
       why:
@@ -28,7 +28,7 @@ window.PROJECT_DEEP_DIVES = [
         "Designed and built backend services for campaign execution, provider integrations, webhook processing, and real-time monitoring.",
       contributions: [
         "Campaign orchestration across multiple messaging channels.",
-        "Provider abstraction for WhatsApp, email, SMS, and RCS workflows.",
+        "Provider abstraction for WhatsApp, email and RCS workflows.",
         "Asynchronous background processing for high-volume sends.",
         "Webhook ingestion with duplicate protection and delivery-state tracking.",
         "Automation workflows for follow-up actions and chained steps.",
@@ -64,7 +64,7 @@ window.PROJECT_DEEP_DIVES = [
         { name: "WebSockets", why: "Live campaign progress and alerts." },
         { name: "Meta WhatsApp Business API", why: "Primary WhatsApp delivery channel." },
         { name: "Amazon SES / Postfix SMTP", why: "Email delivery providers behind abstraction." },
-        { name: "SMS / RCS providers", why: "Additional customer messaging channels." },
+        { name: "RCS providers", why: "Additional customer messaging channels." },
         { name: "AI template checks", why: "Pre-send content risk screening." },
       ],
       architecture: {
@@ -74,7 +74,7 @@ window.PROJECT_DEEP_DIVES = [
             title: "Users & Providers",
             nodes: [
               { id: "dashboard", label: "Campaign dashboard", kind: "user" },
-              { id: "providers", label: "WhatsApp / SMS / RCS / Email", kind: "external" },
+              { id: "providers", label: "WhatsApp / RCS / Email", kind: "external" },
             ],
           },
           {
@@ -117,7 +117,7 @@ window.PROJECT_DEEP_DIVES = [
       },
       modules: [
         { name: "Campaign management", responsibility: "Audience selection, scheduling, progress tracking, and campaign lifecycle." },
-        { name: "Provider adapters", responsibility: "Normalize WhatsApp, SMS, RCS, and email delivery behind a common interface." },
+        { name: "Provider adapters", responsibility: "Normalize WhatsApp and RCS, and email delivery behind a common interface." },
         { name: "Automation engine", responsibility: "Configurable actions such as questions, API calls, templates, and chained follow-ups." },
         { name: "Contact validation", responsibility: "Detect duplicate, invalid, missing, or malformed contact data before send." },
         { name: "Webhook service", responsibility: "Receive provider events, verify context, and hand off heavy processing asynchronously." },
@@ -186,7 +186,7 @@ window.PROJECT_DEEP_DIVES = [
         "Backend architecture and service decomposition for campaign execution.",
         "Asynchronous job pipeline with Celery, RabbitMQ, and Redis.",
         "Webhook ingestion, idempotency, and delivery-state management.",
-        "Provider integrations for WhatsApp, email, SMS, and RCS channels.",
+        "Provider integrations for WhatsApp, email and RCS channels.",
         "Automation workflows, contact validation, and realtime monitoring.",
       ],
       database: {

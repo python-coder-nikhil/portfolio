@@ -38,7 +38,7 @@ GitHub: https://github.com/python-coder-nikhil
 
 ## Selected projects
 
-- WhatsApp, SMS & RCS Communication SaaS Platform — multi-channel messaging, webhook processing, asynchronous campaigns, provider abstraction, and real-time delivery tracking
+- WhatsApp & RCS Communication SaaS Platform — multi-channel messaging, webhook processing, asynchronous campaigns, provider abstraction, and real-time delivery tracking
 - Bulk Email Marketing SaaS Platform — queued bulk delivery, campaign scheduling, engagement tracking, credit management, and provider abstraction
 - Outbound & Inbound Calling Infrastructure — multi-tenant telephony, IVR flows, call lifecycle management, and containerized services
 - Kype — AI News & Crypto Alerting Platform — natural-language alerting, provider routing, deduplication, relevance filtering, and notifications

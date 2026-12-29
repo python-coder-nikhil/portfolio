@@ -13,7 +13,7 @@
     skills:
       "Python • Django • DRF • FastAPI • PostgreSQL • MySQL • Redis • AWS • Docker • Linux • Nginx • Gunicorn • Webhooks • WhatsApp Business API • AWS SES",
     projects:
-      "WhatsApp/SMS/RCS SaaS • Bulk Email SaaS • Calling Infrastructure • Kype AI Alerts • E-Commerce Admin • Image-to-Video • Namo Sewa • RAG Chatbot • Video Automation • Wallet Billing • Marketplace Automation",
+      "WhatsApp/RCS SaaS • Bulk Email SaaS • Calling Infrastructure • Kype AI Alerts • E-Commerce Admin • Image-to-Video • Namo Sewa • RAG Chatbot • Video Automation • Wallet Billing • Marketplace Automation",
     experience:
       "Python Developer @ ITSolution4India (Oct 2025-Present) • Junior Web Developer @ Gaurish Technologies (Jun 2023-Sep 2025)",
     contact:

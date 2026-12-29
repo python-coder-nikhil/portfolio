@@ -336,7 +336,7 @@ def process_event(provider, event_id, payload):
           <h2>Step 3: make side effects idempotent too</h2>
           <p>
             Deduplication handles redelivery. But your handler can also fail
-            halfway — after sending the SMS but before marking the event
+            halfway — after sending the message but before marking the event
             processed — and the retry will replay the whole thing. Two defenses:
           </p>
           <ul>
