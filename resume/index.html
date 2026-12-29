@@ -10,6 +10,7 @@
     />
     <meta name="author" content="Nikhil Sharma" />
     <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#060a14" />
     <link rel="canonical" href="https://nikhil-python-dev.vercel.app/resume" />
 
     <meta property="og:type" content="profile" />
@@ -106,6 +107,26 @@
     />
     <link rel="apple-touch-icon" href="/assets/favicon-64.png" />
     <link rel="stylesheet" href="/css/fonts.css?v=20251226" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio-theme");
+          if (!theme)
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta)
+            meta.setAttribute(
+              "content",
+              theme === "light" ? "#f7f9ff" : "#060a14",
+            );
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="/css/styles.css?v=20251226p" />
     <style>
       .resume-hero {
@@ -249,7 +270,7 @@
               <ul>
                 <li><strong>Languages:</strong> Python, SQL, JavaScript</li>
                 <li><strong>Backend:</strong> Django, Django REST Framework, FastAPI, Flask, Node.js, Celery, RabbitMQ, Cron Jobs</li>
-                <li><strong>Databases:</strong> PostgreSQL, pgvector, MySQL, Redis, SQLite, MongoDB, ChromaDB, Casendra</li>
+                <li><strong>Databases:</strong> PostgreSQL, pgvector, MySQL, Redis, SQLite, MongoDB, ChromaDB, Cassandra</li>
                 <li><strong>Cloud &amp; DevOps:</strong> AWS (EC2, S3, RDS, SES), Docker, Linux, Nginx, Gunicorn, GitHub Actions</li>
                 <li><strong>Frontend:</strong> React.js, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap</li>
                 <li><strong>Integrations:</strong> WhatsApp Business API, Amazon SES, Webhooks, Firebase FCM, WebSockets, Third-Party APIs</li>

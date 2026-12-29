@@ -265,7 +265,7 @@ img, svg { max-width: 100%; }
 
 .section { padding: 96px 0; position: relative; }
 .section-alt { background: linear-gradient(180deg, rgba(17, 26, 51, 0.34), rgba(17, 26, 51, 0.12)); border-block: 1px solid rgba(148, 170, 220, 0.08); }
-.section-head { max-width: 780px; margin-bottom: 48px; }
+.section-head { max-width: fit-content; margin-bottom: 48px; }
 .section-head h2, .contact-copy h2 { margin: 0 0 16px; font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.05; letter-spacing: -0.05em; }
 .section-head p:last-child, .contact-copy > p:not(.eyebrow) { color: var(--muted); font-size: 1.05rem; }
 

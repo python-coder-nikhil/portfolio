@@ -507,7 +507,6 @@
           >
         </nav>
         <div class="nav-actions">
-          <span class="nav-status"><i aria-hidden="true"></i>Open to work</span>
           <button class="kbd-btn" id="kbdHelp" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
           <button
             class="theme-toggle"
@@ -853,7 +852,7 @@
               <h3>Databases</h3>
               <div class="chips">
                 <span>PostgreSQL</span><span>pgvector</span><span>MySQL</span><span>Redis</span
-                ><span>SQLite</span><span>MongoDB</span><span>ChromaDB</span><span>Casendra</span>
+                ><span>SQLite</span><span>MongoDB</span><span>ChromaDB</span><span>Cassandra</span>
               </div>
             </article>
             <article class="skill-card reveal fx-card-glow">
@@ -2155,12 +2154,6 @@
               <span class="post-meta">9 min read</span>
             </a>
           </div>
-          <p style="margin-top: 28px">
-            <a class="btn btn-secondary" href="/blog"
-              >View all articles
-              <svg class="icon"><use href="#icon-arrow" /></svg
-            ></a>
-          </p>
         </div>
       </section>
 
@@ -2324,10 +2317,23 @@
     </footer>
 
     <script src="js/utils.js?v=20251226k" defer></script>
-    <script src="js/project-data.js?v=20261229f" defer></script>
-    <script src="js/project-deep-dive.js?v=20261229c" defer></script>
-    <script src="js/portfolio-tools.js?v=20261229a" defer></script>
     <script src="js/main.js?v=20261229b" defer></script>
-    <script src="js/futuristic.js?v=20261229a" defer></script>
+    <script>
+      // Heavy interactive modules load after the load event so they don't
+      // block first paint / inflate Total Blocking Time on slow devices.
+      window.addEventListener("load", function () {
+        [
+          "js/project-data.js?v=20261229f",
+          "js/project-deep-dive.js?v=20261229c",
+          "js/portfolio-tools.js?v=20261229b",
+          "js/futuristic.js?v=20261229a",
+        ].forEach(function (src) {
+          var el = document.createElement("script");
+          el.src = src;
+          el.async = false;
+          document.body.appendChild(el);
+        });
+      });
+    </script>
   </body>
 </html>

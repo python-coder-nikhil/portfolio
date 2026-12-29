@@ -141,10 +141,11 @@
   const chipKeywords = (chip) => norm(chip).split(" ").filter((word) => word.length > 2 && !["and", "the", "for", "with", "apis", "api"].includes(word));
 
   const initSkillEvidence = () => {
+    const usageCount = new Map();
     document.querySelectorAll(".skill-card").forEach((card) => {
       if (card.querySelector(".skill-evidence")) return;
       const chips = [...card.querySelectorAll(".chips span")].map((chip) => chip.textContent);
-      const scores = projects.map((project, index) => {
+      const ranked = projects.map((project, index) => {
         const hay = projectHaystack[index] || "";
         let score = 0;
         chips.forEach((chip) => {
@@ -153,8 +154,20 @@
           if (hay.includes(norm(chip))) score += 4;
         });
         return { project, score };
-      }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score).slice(0, 2);
-      if (!scores.length) return;
+      }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score);
+      if (!ranked.length) return;
+
+      // Cap how often one project can be featured so evidence spreads across projects
+      const scores = [];
+      for (const item of ranked) {
+        if (scores.length >= 2) break;
+        if ((usageCount.get(item.project.id) || 0) < 3) scores.push(item);
+      }
+      for (const item of ranked) {
+        if (scores.length >= 2) break;
+        if (!scores.includes(item)) scores.push(item);
+      }
+      scores.forEach((item) => usageCount.set(item.project.id, (usageCount.get(item.project.id) || 0) + 1));
       const evidence = document.createElement("div");
       evidence.className = "skill-evidence";
       evidence.innerHTML = `<span>Used in</span><div class="skill-evidence-links">${scores.map(({ project }) => `<button type="button" class="skill-evidence-link" data-project="${project.id}">${project.title}</button>`).join("")}</div>`;
@@ -448,6 +461,10 @@
       window.setTimeout(heavy, 300);
     }
   };
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
   if (document.readyState !== "loading") init();
 })();
