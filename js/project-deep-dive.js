@@ -8,6 +8,10 @@
   let lastFocused = null;
   let closeTimer = null;
   let modal = null;
+  let preview = null;
+  let previewTrigger = null;
+  let previewCloseTimer = null;
+  let previewClosing = false;
   let cardsEnhanced = false;
 
   const escapeHtml = (value) =>
@@ -81,7 +85,7 @@
     if (document.querySelector('link[href^="css/deep-dive.css"]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "css/deep-dive.css?v=20251226m";
+    link.href = "css/deep-dive.css?v=20261229a";
     document.head.append(link);
   };
 
@@ -155,6 +159,92 @@
     }
   };
 
+  const ensurePreview = () => {
+    if (preview) return preview;
+    preview = document.createElement("div");
+    preview.id = "projectShowcasePreview";
+    preview.className = "dd-preview-overlay";
+    preview.hidden = true;
+    preview.innerHTML = `
+      <div class="dd-preview-backdrop" data-dd-preview-close></div>
+      <section class="dd-preview-panel" role="dialog" aria-modal="true" aria-labelledby="ddPreviewTitle" aria-describedby="ddPreviewCaption">
+        <div class="dd-preview-toolbar">
+          <p class="dd-preview-title" id="ddPreviewTitle">Product preview</p>
+          <button class="dd-preview-close" type="button" data-dd-preview-close aria-label="Close enlarged preview">×</button>
+        </div>
+        <div class="dd-preview-media"><img class="dd-preview-image" alt="" decoding="async"></div>
+        <p class="dd-preview-caption" id="ddPreviewCaption"></p>
+      </section>
+    `;
+    document.body.append(preview);
+
+    preview.addEventListener("click", (event) => {
+      if (event.target.closest("[data-dd-preview-close]")) closePreview();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!preview || preview.hidden || !preview.classList.contains("is-open")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        closePreview();
+        return;
+      }
+      if (event.key === "Tab") {
+        if (!preview.contains(document.activeElement)) {
+          event.preventDefault();
+          preview.querySelector(".dd-preview-close")?.focus();
+          return;
+        }
+        trapFocus(preview, event);
+      }
+    });
+
+    return preview;
+  };
+
+  const openPreview = (trigger) => {
+    const showcase = currentProject?.showcase;
+    if (!showcase?.src) return;
+
+    previewTrigger = trigger;
+    const overlay = ensurePreview();
+    const image = overlay.querySelector(".dd-preview-image");
+    image.src = showcase.src;
+    image.alt = showcase.alt || showcase.caption || "Project preview";
+    if (showcase.width) image.setAttribute("width", showcase.width);
+    else image.removeAttribute("width");
+    if (showcase.height) image.setAttribute("height", showcase.height);
+    else image.removeAttribute("height");
+    overlay.querySelector("#ddPreviewTitle").textContent = currentProject?.title || "Product preview";
+    overlay.querySelector("#ddPreviewCaption").textContent = showcase.caption || "";
+
+    window.clearTimeout(previewCloseTimer);
+    previewClosing = false;
+    overlay.hidden = false;
+    void overlay.offsetWidth;
+    overlay.classList.add("is-open");
+    modal?.setAttribute("aria-hidden", "true");
+    window.requestAnimationFrame(() => overlay.querySelector(".dd-preview-close")?.focus());
+  };
+
+  const closePreview = (restoreFocus = true) => {
+    if (!preview) return;
+    const isOpen = !preview.hidden && preview.classList.contains("is-open");
+    if (!isOpen && !previewClosing) return;
+
+    preview.classList.remove("is-open");
+    previewClosing = true;
+    window.clearTimeout(previewCloseTimer);
+    const trigger = previewTrigger;
+    previewCloseTimer = window.setTimeout(() => {
+      preview.hidden = true;
+      previewClosing = false;
+      modal?.removeAttribute("aria-hidden");
+      if (restoreFocus && trigger instanceof HTMLElement && document.contains(trigger)) trigger.focus();
+    }, reducedMotion ? 0 : 180);
+  };
+
   const openProject = (id) => {
     const project = projects.find((item) => item.id === id);
     if (!project) return;
@@ -178,6 +268,7 @@
 
   const closeModal = () => {
     if (!modal || modal.hidden) return;
+    closePreview(false);
     modal.classList.remove("is-open");
     document.body.classList.remove("dd-open");
     window.clearTimeout(closeTimer);
@@ -199,11 +290,39 @@
       button.setAttribute("aria-selected", String(selected));
       button.classList.toggle("is-active", selected);
     });
+    closePreview(false);
     const body = modal.querySelector("#ddBody");
     body.innerHTML = activeView === "team" ? renderTeamView(currentProject) : renderHiringView(currentProject);
     body.classList.toggle("dd-view-hiring", activeView === "hiring");
     body.classList.toggle("dd-view-team", activeView === "team");
     bindInteractions(body);
+  };
+
+  const renderShowcase = (project) => {
+    const showcase = project.showcase;
+    if (!showcase?.src) return "";
+
+    const dimensions = [
+      showcase.width ? `width="${escapeHtml(showcase.width)}"` : "",
+      showcase.height ? `height="${escapeHtml(showcase.height)}"` : "",
+    ].filter(Boolean).join(" ");
+    const caption = escapeHtml(showcase.caption || "Product preview");
+
+    return `
+      <section class="dd-panel dd-showcase">
+        <div class="dd-panel-head">
+          <div><p class="dd-kicker">Visual showcase</p><h3>Product preview</h3></div>
+          <span class="dd-showcase-tag">Click to enlarge</span>
+        </div>
+        <figure class="dd-showcase-figure">
+          <button class="dd-showcase-button" type="button" data-dd-preview aria-label="Enlarge ${caption} preview">
+            <img class="dd-showcase-image" src="${escapeHtml(showcase.src)}" alt="${escapeHtml(showcase.alt || showcase.caption || "Project preview")}" ${dimensions} loading="lazy" decoding="async">
+            <span class="dd-showcase-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M11 8v6M8 11h6"></path></svg><span>Enlarge</span></span>
+          </button>
+          <figcaption class="dd-showcase-caption">${caption}</figcaption>
+        </figure>
+      </section>
+    `;
   };
 
   const renderHiringView = (project) => {
@@ -224,6 +343,7 @@
         <button type="button" class="dd-action" data-dd-discuss>Discuss this project</button>
         <button type="button" class="dd-action dd-action-ghost" data-dd-copy>Copy summary</button>
       </div>
+      ${renderShowcase(project)}
       <div class="dd-grid-2 mt-5">
         ${panel("The problem", `<p class="dd-copy">${escapeHtml(hiring.problem)}</p>`)}
         ${panel("Why it mattered", `<p class="dd-copy">${escapeHtml(hiring.why)}</p>`)}
@@ -273,6 +393,8 @@
         ${renderArchitecture(team.architecture)}
       </section>
 
+      ${team.ingestionArchitecture ? `<section class="dd-panel mt-5"><div class="dd-panel-head"><div><p class="dd-kicker">Document ingestion</p><h3>${escapeHtml(team.ingestionArchitecture.title || "Document ingestion")}</h3></div><span class="dd-legend"><i class="dd-legend-user"></i>User <i class="dd-legend-api"></i> API <i class="dd-legend-worker"></i> Worker <i class="dd-legend-data"></i> Data <i class="dd-legend-ai"></i> AI</span></div>${renderArchitecture(team.ingestionArchitecture)}</section>` : ""}
+
       <section class="dd-panel mt-5">
         <h3>Core modules</h3>
         <div class="dd-module-grid">
@@ -315,6 +437,7 @@
       <div class="dd-grid-2 mt-5">
         ${panel("My technical contribution", listHtml(team.contribution))}
         ${renderDatabasePanel(team.database, project.id)}
+        ${project.planned?.length ? panel("Planned / not claimed", listHtml(project.planned)) : ""}
       </div>
     `;
   };
@@ -556,6 +679,9 @@
 
   const bindInteractions = (body) => {
     clearTimers(body);
+
+    const previewButton = body.querySelector("[data-dd-preview]");
+    previewButton?.addEventListener("click", () => openPreview(previewButton));
 
     body.querySelectorAll("[data-dd-play]").forEach((button) => {
       button.addEventListener("click", () => {

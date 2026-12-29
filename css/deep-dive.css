@@ -1005,3 +1005,220 @@ body.dd-open { overflow: hidden; }
   .dd-play.is-playing { animation: none !important; }
   .dd-modal::after { opacity: 0; }
 }
+
+/* Project showcase and enlarged preview */
+.dd-showcase { overflow: hidden; }
+.dd-showcase-tag {
+  flex: none;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.dd-showcase-figure { margin: 0; }
+.dd-showcase-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  cursor: zoom-in;
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.dd-showcase-button:hover {
+  border-color: rgba(125, 211, 252, 0.48);
+  background: linear-gradient(180deg, rgba(125, 211, 252, 0.07), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 16px 36px rgba(2, 8, 23, 0.24), 0 0 0 1px rgba(125, 211, 252, 0.08);
+}
+.dd-showcase-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(58vh, 560px);
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.dd-showcase-zoom {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  border-radius: 999px;
+  background: rgba(8, 15, 35, 0.82);
+  color: #dbeafe;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.dd-showcase-zoom svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.dd-showcase-button:hover .dd-showcase-zoom,
+.dd-showcase-button:focus-visible .dd-showcase-zoom {
+  transform: translateY(-1px);
+  border-color: rgba(125, 211, 252, 0.62);
+  background: rgba(14, 116, 144, 0.78);
+}
+.dd-showcase-caption {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.dd-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.dd-preview-overlay[hidden] { display: none; }
+.dd-preview-overlay.is-open { opacity: 1; }
+.dd-preview-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 20, 0.84);
+  backdrop-filter: blur(14px);
+}
+.dd-preview-panel {
+  position: relative;
+  width: min(1180px, 100%);
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(13, 20, 40, 0.96), rgba(8, 13, 28, 0.98));
+  box-shadow: var(--shadow), 0 0 60px rgba(56, 189, 248, 0.12);
+  transform: translateY(12px) scale(0.985);
+  transition: transform 0.2s ease;
+}
+.dd-preview-overlay.is-open .dd-preview-panel { transform: translateY(0) scale(1); }
+.dd-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dd-preview-title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dd-preview-close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.dd-preview-close:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 123, 123, 0.55);
+  background: rgba(255, 123, 123, 0.1);
+}
+.dd-preview-media {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.025);
+  scrollbar-width: thin;
+}
+.dd-preview-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 205px);
+  height: auto;
+  object-fit: contain;
+}
+.dd-preview-caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+[data-theme="light"] .dd-showcase-button {
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+}
+[data-theme="light"] .dd-showcase-button:hover {
+  border-color: rgba(47, 111, 179, 0.46);
+  background: linear-gradient(180deg, #ffffff, #eef4fb);
+  box-shadow: 0 16px 34px rgba(16, 24, 40, 0.1), 0 0 0 1px rgba(47, 111, 179, 0.1);
+}
+[data-theme="light"] .dd-preview-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.98));
+}
+[data-theme="light"] .dd-preview-backdrop { background: rgba(15, 23, 42, 0.4); }
+[data-theme="light"] .dd-preview-media { background: #f1f5f9; }
+
+@media (max-width: 720px) {
+  .dd-showcase-button { padding: 8px; border-radius: 16px; }
+  .dd-showcase-image { max-height: min(52vh, 420px); }
+  .dd-showcase-zoom { padding: 7px 9px; font-size: 0.64rem; }
+  .dd-preview-overlay { padding: 12px; }
+  .dd-preview-panel { max-height: calc(100vh - 24px); gap: 10px; padding: 12px; border-radius: 20px; }
+  .dd-preview-title { font-size: 0.66rem; }
+  .dd-preview-media { padding: 8px; border-radius: 14px; }
+  .dd-preview-image { max-height: calc(100vh - 175px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-preview-overlay,
+  .dd-preview-panel,
+  .dd-showcase-button,
+  .dd-showcase-zoom,
+  .dd-preview-close { transition: none !important; }
+}

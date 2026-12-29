@@ -12,6 +12,7 @@ GitHub: https://github.com/python-coder-nikhil
 
 - Name: Nikhil Sharma
 - Role: Python Backend Developer
+- Company: ITSolution4India (also written ITSolutions4India / IT Solutions 4 India)
 - Location: New Delhi, India
 - Availability: Open to Python Backend Developer, Senior Python Developer, Backend Developer, and Python AI Engineer opportunities
 - Focus: Python, Django, Django REST Framework, FastAPI, REST APIs, PostgreSQL, Redis, Celery, RabbitMQ, AWS, Docker, webhooks, SaaS, automation, and AI/RAG integrations
@@ -43,11 +44,11 @@ GitHub: https://github.com/python-coder-nikhil
 - Kype — AI News & Crypto Alerting Platform — natural-language alerting, provider routing, deduplication, relevance filtering, and notifications
 - E-Commerce Admin Panel — RBAC, vendor isolation, inventory, order/payment lifecycle, notifications, live chat, and announcements
 - Agentic Image-to-Video Generation Platform — image analysis, segmentation, motion synthesis, model routing, and render pipeline
-- Haryana Namo Sewa Portal — civic engagement platform with OTP/JWT auth, RBAC, notifications, and AI-assisted assignment workflows
-- AI-Powered Chatbot & RAG Platform — knowledge-base ingestion, semantic search, pgvector, Ollama, and session-aware chat
+- Namo Sewa Portal — volunteer registration, OTP/password auth, event management, admin workflows, WhatsApp notifications, and Hindi/English support
+- Assistly — AI Chatbot & RAG System — semantic search, pgvector, conversation memory, file uploads, and Hugging Face/Ollama model support
 - AI-Powered Video Automation Platform — scraping, media processing, AI content generation, and YouTube publishing automation
 - Django Wallet-Based Session Billing System — wallet ledger, per-minute metering, and duplicate-deduction protection
-- Multi-Browser Marketplace Posting Automation — React dashboard, Node.js API, and Chrome, Firefox, and Edge extensions
+- Zenlite — Multi-Browser Marketplace Posting Automation — React dashboard, Node.js API, and Chrome, Firefox, and Edge extensions
 
 ## Contact
 

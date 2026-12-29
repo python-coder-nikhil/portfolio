@@ -15,9 +15,9 @@
     projects:
       "WhatsApp/SMS/RCS SaaS • Bulk Email SaaS • Calling Infrastructure • Kype AI Alerts • E-Commerce Admin • Image-to-Video • Namo Sewa • RAG Chatbot • Video Automation • Wallet Billing • Marketplace Automation",
     experience:
-      "Python Developer @ ITSolution4India (Oct 2025–Present) • Junior Web Developer @ Gaurish Technologies (Jun 2023–Sep 2025)",
+      "Python Developer @ ITSolution4India (Oct 2025-Present) • Junior Web Developer @ Gaurish Technologies (Jun 2023-Sep 2025)",
     contact:
-      "Email ns998011@gmail.com • LinkedIn / GitHub linked in footer and contact section.",
+      "Email ns998011@gmail.com · LinkedIn and GitHub are linked in the contact section.",
     clear: "__CLEAR__",
   };
 

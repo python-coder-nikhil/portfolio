@@ -430,6 +430,159 @@
     }, { passive: true });
   }
 
+  const escapeInfoHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[char]));
+
+  const skillBriefs = {
+    languages: "Python carries most backend work; SQL supports schema and query design; JavaScript is used where frontend or admin interfaces need it.",
+    backend: "Django/DRF and FastAPI cover API design; Flask appears in smaller services; Celery, RabbitMQ, and Cron Jobs handle asynchronous and scheduled work.",
+    frontend: "React/Next.js are used for dashboards and admin interfaces; HTML, CSS, Tailwind, and Bootstrap keep those interfaces consistent.",
+    databases: "PostgreSQL and MySQL hold relational business data; Redis supports caching and queues; MongoDB and SQLite cover document or lightweight cases.",
+    clouddevops: "AWS EC2/S3/RDS/SES plus Docker, Linux/Nginx/Gunicorn, and GitHub Actions cover deployment, storage, mail, and CI.",
+    integrations: "WhatsApp Business API, Amazon SES, webhooks, Firebase FCM, WebSockets, and third-party APIs connect the backend to external channels.",
+    aiautomation: "Playwright, Selenium, and BeautifulSoup support automation; RAG, pgvector, Ollama, Hugging Face, and LangChain support AI-assisted features.",
+    tools: "Git/GitHub for versioning, Postman for API checks, VS Code for development, pytest and Swagger/OpenAPI for tests and docs.",
+  };
+
+  const experienceBriefs = [
+    {
+      scope: "Current backend delivery role focused on APIs, messaging systems, integrations, and deployment workflows.",
+      note: "The bullets below are the shipped scope for this role.",
+    },
+    {
+      scope: "Earlier role focused on Django web applications, REST APIs, admin reporting, data sync, and automation.",
+      note: "The bullets below are the shipped scope for this role.",
+    },
+  ];
+
+  const infoOverlay = document.createElement("div");
+  infoOverlay.className = "info-modal-overlay";
+  infoOverlay.innerHTML = `
+    <div class="info-modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" aria-describedby="infoModalBody">
+      <div class="info-modal-head">
+        <div class="info-modal-title-wrap">
+          <span class="info-modal-glyph" id="infoModalGlyph" aria-hidden="true">•</span>
+          <div class="info-modal-heading">
+            <p class="info-modal-eyebrow" id="infoModalEyebrow">Detail brief</p>
+            <h3 id="infoModalTitle"></h3>
+            <p class="info-modal-subtitle" id="infoModalSubtitle"></p>
+          </div>
+        </div>
+        <button class="info-modal-close" id="infoModalClose" type="button" aria-label="Close details">×</button>
+      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>`;
+  document.body.appendChild(infoOverlay);
+
+  const infoTitle = infoOverlay.querySelector("#infoModalTitle");
+  const infoSubtitle = infoOverlay.querySelector("#infoModalSubtitle");
+  const infoEyebrow = infoOverlay.querySelector("#infoModalEyebrow");
+  const infoGlyph = infoOverlay.querySelector("#infoModalGlyph");
+  const infoBody = infoOverlay.querySelector("#infoModalBody");
+  const infoClose = infoOverlay.querySelector("#infoModalClose");
+  let infoTrigger = null;
+
+  const infoFocusables = () => [...infoOverlay.querySelectorAll("button, a, [tabindex]")]
+    .filter((el) => !el.disabled && el.getAttribute("aria-hidden") !== "true");
+
+  const closeInfoModal = (restoreFocus = true) => {
+    if (!infoOverlay.classList.contains("is-open")) return;
+    infoOverlay.classList.remove("is-open");
+    document.body.classList.remove("info-modal-open");
+    const trigger = infoTrigger;
+    infoTrigger = null;
+    if (restoreFocus && trigger) {
+      if (prefersReducedMotion) trigger.focus({ preventScroll: true });
+      else window.setTimeout(() => trigger.focus({ preventScroll: true }), 180);
+    }
+  };
+
+  const openInfoModal = (card) => {
+    const isSkill = Boolean(card.closest(".skills-grid"));
+    const title = card.querySelector("h3")?.textContent.trim() || "Details";
+    const chips = [...card.querySelectorAll(".chips span")].map((el) => el.textContent.trim()).filter(Boolean);
+    const glyphText = title.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase() || "•";
+    let eyebrow = isSkill ? "Skill brief" : "Experience brief";
+    let subtitle = "";
+    let note = "";
+    let items = [];
+
+    if (isSkill) {
+      const key = title.toLowerCase().replace(/[^a-z0-9]+/g, "");
+      subtitle = "Engineering stack category";
+      note = skillBriefs[key] || "This category groups tools used across backend, API, data, cloud, and automation work.";
+    } else {
+      const index = [...document.querySelectorAll(".timeline-card")].indexOf(card);
+      const brief = experienceBriefs[index] || experienceBriefs[0];
+      subtitle = [
+        card.querySelector(".company")?.textContent.trim(),
+        card.querySelector(".timeline-meta time")?.textContent.trim(),
+      ].filter(Boolean).join(" · ");
+      note = `${brief.scope} ${brief.note}`;
+      items = [...card.querySelectorAll(".bullet-list li")].map((el) => el.textContent.trim()).filter(Boolean);
+    }
+
+    infoTitle.textContent = title;
+    infoSubtitle.textContent = subtitle;
+    infoEyebrow.textContent = eyebrow;
+    infoGlyph.textContent = glyphText;
+    infoBody.innerHTML = `
+      <p class="info-modal-note">${escapeInfoHtml(note)}</p>
+      ${items.length ? `<ul class="info-modal-list">${items.map((item) => `<li>${escapeInfoHtml(item)}</li>`).join("")}</ul>` : ""}
+      ${chips.length ? `<div class="info-modal-chips">${chips.map((chip) => `<span>${escapeInfoHtml(chip)}</span>`).join("")}</div>` : ""}`;
+
+    infoTrigger = card;
+    document.body.classList.add("info-modal-open");
+    infoOverlay.classList.add("is-open");
+    window.requestAnimationFrame(() => infoClose?.focus());
+  };
+
+  infoClose?.addEventListener("click", () => closeInfoModal());
+  infoOverlay.addEventListener("click", (event) => {
+    if (event.target === infoOverlay) closeInfoModal();
+  });
+  infoOverlay.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      closeInfoModal();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const focusable = infoFocusables();
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  [...document.querySelectorAll(".skill-card, .timeline-card")].forEach((card) => {
+    const isSkill = Boolean(card.closest(".skills-grid"));
+    const title = card.querySelector("h3")?.textContent.trim() || "Details";
+    card.classList.add("is-info-card");
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", isSkill ? `View ${title} details` : `View ${title} experience details`);
+    card.addEventListener("click", () => openInfoModal(card));
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openInfoModal(card);
+      }
+    });
+  });
+
   const form = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
   const fields = {

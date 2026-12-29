@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Blog — Python Backend Engineering | Nikhil Sharma</title>
+    <title>Nikhil Sharma — Python Backend Developer at ITSolution4India | Blog</title>
     <meta
       name="description"
-      content="Articles on Python backend engineering by Nikhil Sharma: Django REST Framework webhooks, FastAPI vs Django, multi-tenant SaaS architecture, PostgreSQL, Redis, and AWS."
+      content="Articles on Python backend engineering by Nikhil Sharma, Python Backend Developer at ITSolution4India: Django REST Framework webhooks, FastAPI vs Django, multi-tenant SaaS architecture, PostgreSQL, Redis, and AWS."
     />
     <meta name="author" content="Nikhil Sharma" />
     <meta name="robots" content="index,follow" />
@@ -17,11 +17,11 @@
     <meta property="og:site_name" content="Nikhil Sharma" />
     <meta
       property="og:title"
-      content="Blog — Python Backend Engineering | Nikhil Sharma"
+      content="Nikhil Sharma — Python Backend Developer at ITSolution4India | Blog"
     />
     <meta
       property="og:description"
-      content="Articles on Django, FastAPI, webhooks, SaaS architecture, PostgreSQL, Redis, and AWS."
+      content="Articles on Python backend engineering by Nikhil Sharma, Python Backend Developer at ITSolution4India: Django, FastAPI, webhooks, SaaS architecture, PostgreSQL, Redis, and AWS."
     />
     <meta
       property="og:image"
@@ -35,11 +35,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Blog — Python Backend Engineering | Nikhil Sharma"
+      content="Nikhil Sharma — Python Backend Developer at ITSolution4India | Blog"
     />
     <meta
       name="twitter:description"
-      content="Articles on Django, FastAPI, webhooks, SaaS architecture, PostgreSQL, Redis, and AWS."
+      content="Articles on Python backend engineering by Nikhil Sharma, Python Backend Developer at ITSolution4India: Django, FastAPI, webhooks, SaaS architecture, PostgreSQL, Redis, and AWS."
     />
     <meta
       name="twitter:image"
@@ -54,8 +54,15 @@
         "url": "https://nikhil-python-dev.vercel.app/blog",
         "author": {
           "@type": "Person",
+          "@id": "https://nikhil-python-dev.vercel.app/#person",
           "name": "Nikhil Sharma",
-          "url": "https://nikhil-python-dev.vercel.app"
+          "jobTitle": "Python Backend Developer",
+          "worksFor": { "@type": "Organization", "name": "ITSolution4India", "alternateName": ["ITSolutions4India", "IT Solutions 4 India"] },
+          "url": "https://nikhil-python-dev.vercel.app",
+          "sameAs": [
+            "https://www.linkedin.com/in/nikhil-sharma-286b6221b",
+            "https://github.com/python-coder-nikhil"
+          ]
         },
         "description": "Articles on Python backend engineering: Django, FastAPI, webhooks, SaaS architecture, PostgreSQL, Redis, and AWS."
       }
@@ -152,22 +159,33 @@
           ></span>
           <span class="brand-text">Nikhil <span>Sharma</span></span>
         </a>
-        <nav class="primary-nav" aria-label="Primary navigation">
+        <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
           <a href="/#about">About</a>
           <a href="/#projects">Projects</a>
           <a href="/#experience">Experience</a>
           <a href="/blog" aria-current="page">Blog</a>
           <a href="/#contact">Contact</a>
+          <a class="nav-resume" href="/resume">Resume</a>
         </nav>
         <div class="nav-actions">
           <button
             class="theme-toggle"
             id="themeToggle"
             type="button"
-            aria-label="Toggle color theme"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
           >
             <svg class="icon icon-sun"><use href="#icon-sun" /></svg>
             <svg class="icon icon-moon"><use href="#icon-moon" /></svg>
+          </button>
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="primaryNav"
+          >
+            <span></span><span></span><span></span>
           </button>
         </div>
       </div>
@@ -245,17 +263,75 @@
     </footer>
 
     <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-      document
-        .getElementById("themeToggle")
-        .addEventListener("click", function () {
-          var el = document.documentElement;
-          var next = el.dataset.theme === "light" ? "dark" : "light";
-          el.dataset.theme = next;
+      (function () {
+        var year = document.getElementById("year");
+        if (year) year.textContent = new Date().getFullYear();
+
+        var header = document.getElementById("siteHeader");
+        var navToggle = document.getElementById("navToggle");
+        var primaryNav = document.getElementById("primaryNav");
+        var themeToggle = document.getElementById("themeToggle");
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        var setTheme = function (theme) {
+          document.documentElement.dataset.theme = theme;
+          if (themeMeta)
+            themeMeta.setAttribute(
+              "content",
+              theme === "light" ? "#f7f9ff" : "#060a14",
+            );
           try {
-            localStorage.setItem("portfolio-theme", next);
+            localStorage.setItem("portfolio-theme", theme);
           } catch (e) {}
+          if (themeToggle) {
+            var isLight = theme === "light";
+            themeToggle.setAttribute("aria-pressed", String(isLight));
+            themeToggle.setAttribute(
+              "aria-label",
+              isLight ? "Switch to dark mode" : "Switch to light mode",
+            );
+          }
+        };
+
+        if (themeToggle)
+          themeToggle.addEventListener("click", function () {
+            setTheme(
+              document.documentElement.dataset.theme === "light"
+                ? "dark"
+                : "light",
+            );
+          });
+        setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+
+        var setNav = function (open) {
+          if (!header || !navToggle) return;
+          header.classList.toggle("nav-open", open);
+          navToggle.setAttribute("aria-expanded", String(open));
+          navToggle.setAttribute(
+            "aria-label",
+            open ? "Close navigation" : "Open navigation",
+          );
+        };
+
+        if (navToggle)
+          navToggle.addEventListener("click", function () {
+            setNav(!header.classList.contains("nav-open"));
+          });
+        if (primaryNav)
+          primaryNav.addEventListener("click", function (event) {
+            if (event.target.closest("a")) setNav(false);
+          });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") setNav(false);
         });
+
+        var onScroll = function () {
+          if (header)
+            header.classList.toggle("scrolled", window.scrollY > 12);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      })();
     </script>
   </body>
 </html>

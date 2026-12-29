@@ -78,7 +78,7 @@
     paletteIndex = 0;
     const list = palette.querySelector(".cp-list");
     list.innerHTML = paletteItems.length
-      ? paletteItems.map((command, index) => `<button type="button" class="cp-item${index === 0 ? " is-active" : ""}" role="option" data-index="${index}"><span>${command.label}</span><small>${command.hint}</small></button>`).join("")
+      ? paletteItems.map((command, index) => `<button type="button" class="cp-item${index === paletteIndex ? " is-active" : ""}" role="option" aria-selected="${index === paletteIndex}" data-index="${index}"><span>${command.label}</span><small>${command.hint}</small></button>`).join("")
       : `<p class="cp-empty">No commands found.</p>`;
     list.querySelectorAll(".cp-item").forEach((item) => item.addEventListener("click", () => { paletteIndex = Number(item.dataset.index); runPaletteItem(); }));
   };
@@ -344,8 +344,17 @@
   };
 
   /* Desktop section dot navigator */
+  const SECTION_DOT_LABELS = {
+    about: "About",
+    skills: "Skills",
+    experience: "Experience",
+    projects: "Projects",
+    engineering: "Engineering",
+    impact: "Impact",
+    contact: "Contact",
+  };
   const initSectionDots = () => {
-    const ids = ["about", "skills", "experience", "projects", "engineering", "impact", "contact"];
+    const ids = Object.keys(SECTION_DOT_LABELS);
     const nav = document.createElement("nav");
     nav.className = "section-dots";
     nav.setAttribute("aria-label", "Section navigation");
@@ -353,7 +362,7 @@
       const link = document.createElement("a");
       link.href = `#${id}`;
       link.dataset.target = id;
-      link.setAttribute("aria-label", `Go to ${id}`);
+      link.setAttribute("aria-label", `Go to ${SECTION_DOT_LABELS[id] || id}`);
       nav.append(link);
     });
     document.body.append(nav);
