@@ -38,6 +38,7 @@ GitHub: https://github.com/python-coder-nikhil
 
 ## Selected projects
 
+- Distributed Job Scheduler — custom distributed scheduling engine with SKIP LOCKED claiming, transactional outbox to RabbitMQ, self-healing workers, job dependencies, JWT RBAC, React dashboard, and Prometheus/Grafana observability (public open-source project with CI)
 - WhatsApp & RCS Communication SaaS Platform — multi-channel messaging, webhook processing, asynchronous campaigns, provider abstraction, and real-time delivery tracking
 - Bulk Email Marketing SaaS Platform — queued bulk delivery, campaign scheduling, engagement tracking, credit management, and provider abstraction
 - Outbound & Inbound Calling Infrastructure — multi-tenant telephony, IVR flows, call lifecycle management, and containerized services

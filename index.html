@@ -1102,10 +1102,76 @@
           </div>
 
           <div class="projects-grid" id="projectsGrid">
-            <article class="project-card reveal fx-card-glow" data-category="saas">
+            <article class="project-card reveal fx-card-glow" data-category="automation" data-verified="true">
               <div class="project-top">
                 <div class="project-meta">
                   <span class="project-index">01</span>
+                </div>
+                <h3>Distributed Job Scheduler</h3>
+              </div>
+              <p class="project-desc">
+                A Celery/Airflow-style job scheduling platform with a custom
+                distributed engine, RabbitMQ task distribution, self-healing
+                workers, and a React dashboard.
+              </p>
+              <div class="project-block">
+                <h4>Architecture & challenges</h4>
+                <ul>
+                  <li>
+                    Multi-replica schedule claiming with
+                    <code>SELECT … FOR UPDATE SKIP LOCKED</code> — zero
+                    duplicate dispatch under racing schedulers.
+                  </li>
+                  <li>
+                    Transactional outbox guarantees no job is lost between
+                    database commit and broker publish.
+                  </li>
+                  <li>
+                    Lease-based crash recovery requeues abandoned work;
+                    idempotency keys make redelivery safe.
+                  </li>
+                  <li>
+                    Job dependencies with cycle prevention, retries with
+                    exponential backoff, and dead-letter routing.
+                  </li>
+                </ul>
+              </div>
+              <details class="project-details">
+                <summary>Features & solution</summary>
+                <p>
+                  Cron and one-time scheduling, distributed Python workers,
+                  JWT auth with RBAC, execution analytics, live SSE updates,
+                  Prometheus metrics, Grafana dashboards, and a full React
+                  admin UI. Verified by failure injection: worker kills,
+                  RabbitMQ outages, and 3-scheduler race tests.
+                </p>
+              </details>
+              <p class="project-impact">
+                <strong>Impact:</strong> verified exactly-once schedule
+                claiming across racing schedulers, automatic crash recovery,
+                and zero lost jobs under broker outages — 71 backend tests and
+                8 Playwright E2E tests, all green in CI.
+              </p>
+              <div class="chips">
+                <span>Python</span><span>FastAPI</span><span>SQLAlchemy</span
+                ><span>PostgreSQL</span><span>RabbitMQ</span><span>Redis</span
+                ><span>React</span><span>TypeScript</span><span>Docker</span
+                ><span>Prometheus</span><span>Grafana</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/python-coder-nikhil/distributed-job-scheduler"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub <svg class="icon"><use href="#icon-external" /></svg
+                ></a>
+              </div>
+            </article>
+
+            <article class="project-card reveal fx-card-glow" data-category="saas">
+              <div class="project-top">
+                <div class="project-meta">
+                  <span class="project-index">02</span>
                 </div>
                 <h3>WhatsApp & RCS Communication SaaS Platform</h3>
               </div>
@@ -1158,7 +1224,7 @@
             <article class="project-card reveal fx-card-glow" data-category="saas">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">02</span>
+                  <span class="project-index">03</span>
                 </div>
                 <h3>Bulk Email Marketing SaaS Platform</h3>
               </div>
@@ -1203,7 +1269,7 @@
             <article class="project-card reveal fx-card-glow" data-category="automation">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">03</span>
+                  <span class="project-index">04</span>
                 </div>
                 <h3>Outbound & Inbound Calling Infrastructure</h3>
               </div>
@@ -1248,7 +1314,7 @@
             <article class="project-card reveal fx-card-glow" data-category="ai">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">04</span>
+                  <span class="project-index">05</span>
                 </div>
                 <h3>Kype — AI News & Crypto Alerting Platform</h3>
               </div>
@@ -1296,7 +1362,7 @@
             <article class="project-card reveal fx-card-glow" data-category="web">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">05</span>
+                  <span class="project-index">06</span>
                 </div>
                 <h3>E-Commerce Admin Panel</h3>
               </div>
@@ -1340,7 +1406,7 @@
             <article class="project-card reveal fx-card-glow" data-category="ai">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">06</span>
+                  <span class="project-index">07</span>
                 </div>
                 <h3>Agentic Image-to-Video Generation Platform</h3>
               </div>
@@ -1399,7 +1465,7 @@
             <article class="project-card reveal fx-card-glow" data-category="web" data-verified="true">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">07</span>
+                  <span class="project-index">08</span>
                 </div>
                 <h3>Namo Sewa Portal</h3>
               </div>
@@ -1450,7 +1516,7 @@
             <article class="project-card reveal fx-card-glow" data-category="ai" data-verified="true">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">08</span>
+                  <span class="project-index">09</span>
                 </div>
                 <h3>Assistly — AI Chatbot &amp; RAG System</h3>
               </div>
@@ -1502,7 +1568,7 @@
             <article class="project-card reveal fx-card-glow" data-category="ai">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">09</span>
+                  <span class="project-index">10</span>
                 </div>
                 <h3>AI-Powered Video Automation Platform</h3>
               </div>
@@ -1549,7 +1615,7 @@
             <article class="project-card reveal fx-card-glow" data-category="saas">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">10</span>
+                  <span class="project-index">11</span>
                 </div>
                 <h3>Django Wallet-Based Session Billing System</h3>
               </div>
@@ -1588,7 +1654,7 @@
             <article class="project-card reveal fx-card-glow" data-category="automation" data-verified="true">
               <div class="project-top">
                 <div class="project-meta">
-                  <span class="project-index">11</span>
+                  <span class="project-index">12</span>
                 </div>
                 <h3>Zenlite — Multi-Browser Marketplace Posting Automation</h3>
               </div>

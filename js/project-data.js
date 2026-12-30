@@ -1,7 +1,237 @@
 window.PROJECT_DEEP_DIVES = [
   {
-    id: "whatsapp-saas",
+    id: "distributed-job-scheduler",
     index: "01",
+    title: "Distributed Job Scheduler",
+    cardDescription:
+      "A Celery/Airflow-style scheduling platform with a custom distributed engine, RabbitMQ task distribution, self-healing workers, and a React dashboard.",
+    role: "Solo Designer & Builder",
+    cardImpact:
+      "Verified exactly-once schedule claiming across racing schedulers, automatic crash recovery, and zero lost jobs under broker outages.",
+    evidenceNote:
+      "Public open-source project — source code, tests, CI pipeline, and documentation are publicly verifiable on GitHub.",
+    showcase: {
+      src: "assets/project_images/djs-dashboard.webp",
+      alt: "Distributed Job Scheduler dashboard showing jobs, executions, and workers",
+      caption: "Scheduler dashboard — jobs, executions, and live worker status",
+      width: 1600,
+      height: 1000,
+    },
+    hiring: {
+      summary:
+        "A platform for scheduling and executing jobs reliably across a fleet of workers — the kind of system behind Celery, Sidekiq, and Airflow.",
+      problem:
+        "Teams running background jobs need guarantees most queues do not provide: no duplicate schedules when multiple schedulers run, no lost jobs when a worker or broker crashes, and visibility into every execution.",
+      why:
+        "Job failures are silent and expensive — a missed report or stale pipeline is only noticed downstream. Scheduling infrastructure has to be correct under failure, not just on the happy path.",
+      role:
+        "Designed and built the full system end-to-end: database schema, scheduling engine, broker integration, workers, API, dashboard, tests, CI, and deployment configuration.",
+      contributions: [
+        "Custom scheduling engine claiming due schedules with SELECT … FOR UPDATE SKIP LOCKED for multi-replica safety.",
+        "Transactional outbox pattern — executions and broker events commit atomically, then publish with broker confirms.",
+        "Distributed workers with registry-whitelisted task handlers, leases, heartbeats, and exponential-backoff retries.",
+        "Crash recovery service that detects stale workers and requeues abandoned executions.",
+        "Job dependency graph with cycle prevention; cron and one-time schedules with bounded missed-run catch-up.",
+        "FastAPI REST + SSE API with JWT auth and admin/operator/viewer RBAC.",
+        "React 19 + TypeScript dashboard with live updates, filtering, bulk actions, and dark mode.",
+        "Prometheus metrics and Grafana dashboards; Docker Compose development and production overrides.",
+      ],
+      howItWorks: [
+        "A user creates a job with a cron or one-time schedule through the dashboard or API.",
+        "Scheduler replicas claim due schedules using row-level locks — no two instances dispatch the same slot.",
+        "Each claim writes the execution record and an outbox event in a single transaction.",
+        "A publisher drains outbox events to RabbitMQ and waits for publisher confirms.",
+        "Workers consume tasks, execute whitelisted handlers, and report status and heartbeats.",
+        "If a worker dies, its lease expires and the recovery loop requeues the execution for retry.",
+      ],
+      value:
+        "Reliable scheduled execution without framework magic — every guarantee (no duplicate dispatch, no lost jobs, safe retries) is implemented, tested under failure injection, and documented.",
+      achievements: [
+        "Exactly 20 executions from 20 due jobs claimed by 3 racing scheduler instances — zero duplicates.",
+        "Worker killed mid-task recovered automatically through lease expiry and succeeded on attempt 2.",
+        "RabbitMQ outage held dispatch safely; all pending work published and executed on restart.",
+        "71 backend tests, 4 Vitest unit tests, 8 Playwright E2E tests, and a green 3-job CI pipeline on GitHub.",
+      ],
+    },
+    team: {
+      summary:
+        "Independently built full-stack system: async FastAPI backend, custom scheduler and worker processes, PostgreSQL, RabbitMQ, Redis, React dashboard, and Prometheus/Grafana observability.",
+      stack: [
+        { name: "Python 3.12", why: "Backend language across API, scheduler, and workers." },
+        { name: "FastAPI", why: "Async REST API, SSE streaming, and OpenAPI docs." },
+        { name: "SQLAlchemy 2.0 async + Alembic", why: "ORM, migrations, and transaction control." },
+        { name: "PostgreSQL", why: "System of record for jobs, schedules, executions, and outbox." },
+        { name: "RabbitMQ (aio-pika)", why: "Durable task broker with confirms, retries, and dead-letter queues." },
+        { name: "Redis", why: "Caching and readiness-checked coordination state." },
+        { name: "React 19 + TypeScript", why: "Admin dashboard with TanStack Query and SSE live updates." },
+        { name: "Docker Compose", why: "One-command local stack plus a production override file." },
+        { name: "Prometheus + Grafana", why: "Metrics collection and pre-provisioned dashboards." },
+      ],
+      architecture: {
+        title: "Dispatch and execution path",
+        columns: [
+          {
+            title: "Users",
+            nodes: [
+              { id: "user", label: "Admin user", kind: "user" },
+              { id: "spa", label: "React dashboard", kind: "user" },
+            ],
+          },
+          {
+            title: "API Layer",
+            nodes: [
+              { id: "fastapi", label: "FastAPI REST + SSE", kind: "api" },
+              { id: "auth", label: "JWT + RBAC", kind: "api" },
+              { id: "jobsapi", label: "Job / schedule APIs", kind: "api" },
+            ],
+          },
+          {
+            title: "Scheduling Core",
+            nodes: [
+              { id: "sched", label: "Scheduler engine", kind: "worker" },
+              { id: "outbox", label: "Outbox publisher", kind: "worker" },
+              { id: "recovery", label: "Recovery service", kind: "worker" },
+            ],
+          },
+          {
+            title: "Broker & Workers",
+            nodes: [
+              { id: "rabbit", label: "RabbitMQ", kind: "worker" },
+              { id: "workers", label: "Task workers", kind: "worker" },
+              { id: "registry", label: "Task registry", kind: "worker" },
+            ],
+          },
+          {
+            title: "Data & Observability",
+            nodes: [
+              { id: "pg", label: "PostgreSQL", kind: "data" },
+              { id: "redis", label: "Redis", kind: "data" },
+              { id: "prom", label: "Prometheus / Grafana", kind: "data" },
+            ],
+          },
+        ],
+        edges: [
+          { from: "user", to: "spa", label: "manages jobs" },
+          { from: "spa", to: "fastapi", label: "REST / SSE" },
+          { from: "fastapi", to: "auth", label: "verify JWT" },
+          { from: "jobsapi", to: "pg", label: "persist state" },
+          { from: "sched", to: "pg", label: "claim due (SKIP LOCKED)" },
+          { from: "sched", to: "outbox", label: "execution + event, 1 tx" },
+          { from: "outbox", to: "rabbit", label: "publish + confirm" },
+          { from: "rabbit", to: "workers", label: "deliver task" },
+          { from: "workers", to: "registry", label: "resolve handler" },
+          { from: "workers", to: "pg", label: "status + heartbeat" },
+          { from: "recovery", to: "pg", label: "scan stale leases" },
+          { from: "prom", to: "fastapi", label: "scrape /metrics" },
+        ],
+      },
+      modules: [
+        { name: "Scheduler engine", responsibility: "Claims due schedules race-free across replicas and writes execution + outbox atomically." },
+        { name: "Outbox publisher", responsibility: "Drains unpublished events to RabbitMQ with publisher confirms and retry." },
+        { name: "Worker runtime", responsibility: "Consumes tasks, executes whitelisted handlers, honors leases and timeouts, reports heartbeats." },
+        { name: "Task registry", responsibility: "Maps task types to safe handlers — API users can never submit arbitrary code." },
+        { name: "Recovery service", responsibility: "Detects stale workers, requeues abandoned executions, and prunes heartbeat/log tables." },
+        { name: "API + dashboard", responsibility: "REST and SSE interfaces, JWT RBAC, filters, bulk actions, and live execution views." },
+      ],
+      workflowTitle: "Job execution lifecycle",
+      workflow: [
+        { title: "Define job", detail: "User creates a job with a cron or one-time schedule via API or dashboard." },
+        { title: "Claim slot", detail: "Scheduler replicas lock due schedule rows with SKIP LOCKED — no duplicates." },
+        { title: "Commit dispatch", detail: "Execution record (PENDING) and outbox event commit in one transaction." },
+        { title: "Publish", detail: "Outbox publisher sends the event to RabbitMQ and waits for a confirm." },
+        { title: "Execute", detail: "A worker consumes the task, runs the whitelisted handler, and reports status." },
+        { title: "Recover", detail: "Dead workers' leases expire; the recovery loop requeues executions for retry." },
+      ],
+      sequenceTitle: "Publish and execute path",
+      sequence: {
+        actors: ["Scheduler", "PostgreSQL", "Outbox Publisher", "RabbitMQ", "Worker"],
+        messages: [
+          { from: 0, to: 1, label: "INSERT execution + outbox event", kind: "request" },
+          { from: 1, to: 0, label: "commit (atomic)", kind: "response" },
+          { from: 2, to: 1, label: "SELECT unpublished events", kind: "request" },
+          { from: 1, to: 2, label: "pending events", kind: "response" },
+          { from: 2, to: 3, label: "publish + confirm", kind: "request" },
+          { from: 3, to: 4, label: "deliver task", kind: "event" },
+          { from: 4, to: 1, label: "UPDATE status / heartbeat", kind: "request" },
+        ],
+      },
+      apis: [
+        "Jobs CRUD with filtering, sorting, pagination, bulk cancel, and CSV export.",
+        "Schedules for cron and one-time jobs with timezone-aware next-run computation.",
+        "Executions history with status, attempts, logs, and manual retry.",
+        "Job dependencies endpoints with cycle prevention.",
+        "Workers, queues, and analytics endpoints plus SSE live event stream.",
+        "Health and readiness probes; optional bearer-token-protected /metrics.",
+      ],
+      auth: [
+        "JWT access tokens with rotating single-use refresh tokens (row-locked against races).",
+        "Role-based access control: admin, operator, and viewer.",
+        "Rate-limited authentication endpoints and bcrypt password hashing.",
+      ],
+      data: [
+        "PostgreSQL is the system of record; SKIP LOCKED row locks make schedule claiming safe across replicas.",
+        "The outbox_events table is the consistency boundary between database commits and broker publishes.",
+        "Idempotency keys on executions make at-least-once delivery safe for consumers.",
+        "Worker leases and heartbeats bound how long crashed work stays invisible before requeue.",
+      ],
+      async: [
+        "Scheduler, outbox publisher, and worker runtimes are independent async loops that scale horizontally.",
+        "Retries use exponential backoff with a cap; permanent failures route to the dead-letter queue.",
+        "SSE streams push live execution events to the dashboard with token refresh on reconnect.",
+      ],
+      challenges: [
+        {
+          title: "Duplicate dispatch across schedulers",
+          problem: "Multiple scheduler replicas polling the same due rows can dispatch the same job twice.",
+          solution: "SELECT … FOR UPDATE SKIP LOCKED inside the dispatch transaction — each row is claimed by exactly one instance.",
+        },
+        {
+          title: "Database-to-broker consistency",
+          problem: "A crash between committing an execution and publishing to RabbitMQ loses the job silently.",
+          solution: "Transactional outbox: execution + event commit atomically; a publisher drains events with broker confirms.",
+        },
+        {
+          title: "Worker crashes mid-task",
+          problem: "A killed worker leaves executions stuck in RUNNING forever.",
+          solution: "Leases + heartbeats: recovery detects stale workers and requeues abandoned executions for retry.",
+        },
+        {
+          title: "Duplicate message delivery",
+          problem: "At-least-once brokers redeliver after crashes — consumers must tolerate replays.",
+          solution: "Idempotency keys on executions plus safe handler design; verified by killing a worker mid-task.",
+        },
+        {
+          title: "Dependencies blocking one-time jobs",
+          problem: "Audit found a one-time schedule was consumed and disabled while its dependency was unmet — the job would never run.",
+          solution: "Keep ONCE schedules pending with throttled re-checks until dependencies succeed; regression-tested live.",
+        },
+      ],
+      contribution: [
+        "Scheduling engine with race-free claiming and bounded missed-run catch-up.",
+        "Transactional outbox and confirmed publishing to RabbitMQ.",
+        "Worker runtime with task registry, leases, retries, and dead-letter handling.",
+        "Crash recovery, job dependencies, cancellation, and idempotency.",
+        "FastAPI + React dashboard, JWT RBAC, Prometheus/Grafana, CI, and production compose.",
+      ],
+      database: {
+        title: "Core data domains",
+        note: "Correctness comes from row locks, atomic transactions, and idempotency boundaries — not application-level hope.",
+        entities: [
+          { name: "Job", fields: ["name", "task_type", "payload", "status", "owner"], relations: ["has many Schedules", "has many Executions", "has many Dependencies"] },
+          { name: "JobSchedule", fields: ["kind", "cron_expr", "timezone", "next_run_at", "enabled"], relations: ["belongs to Job"] },
+          { name: "JobExecution", fields: ["status", "attempt", "idempotency_key", "scheduled_for"], relations: ["belongs to Job", "belongs to Schedule", "assigned to Worker"] },
+          { name: "JobDependency", fields: ["job", "depends_on_job"], relations: ["belongs to two Jobs", "cycle-checked"] },
+          { name: "Worker", fields: ["hostname", "status", "concurrency", "last_heartbeat"], relations: ["has many Heartbeats", "has many Executions"] },
+          { name: "OutboxEvent", fields: ["event_type", "payload", "published_at", "attempts"], relations: ["references Execution"] },
+          { name: "User", fields: ["email", "hashed_password", "role"], relations: ["has many Jobs", "has many RefreshTokens"] },
+          { name: "RefreshToken", fields: ["token_hash", "expires_at", "revoked"], relations: ["belongs to User"] },
+        ],
+      },
+    },
+  },
+  {
+    id: "whatsapp-saas",
+    index: "02",
     title: "WhatsApp & RCS Communication SaaS Platform",
     cardDescription:
       "A business messaging platform that helps teams send and track WhatsApp and RCS, and email campaigns automatically.",
@@ -204,7 +434,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "bulk-email-saas",
-    index: "02",
+    index: "03",
     title: "Bulk Email Marketing SaaS Platform",
     cardDescription:
       "A bulk email platform that helps marketing teams send large campaigns, track engagement, and control sending costs.",
@@ -400,7 +630,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "calling-infrastructure",
-    index: "03",
+    index: "04",
     title: "Outbound & Inbound Calling Infrastructure",
     cardDescription:
       "Phone infrastructure that can place outbound campaigns and route inbound callers through custom menus to the right agent.",
@@ -591,7 +821,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "kype-alerts",
-    index: "04",
+    index: "05",
     title: "Kype — AI News & Crypto Alerting Platform",
     cardDescription:
       "An alerting platform where users describe what they want to monitor in their own language and get notified when matching news or market updates appear.",
@@ -786,7 +1016,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "ecommerce-admin",
-    index: "05",
+    index: "06",
     title: "E-Commerce Admin Panel",
     cardDescription:
       "A full-stack e-commerce admin panel covering role management, vendor management, inventory, order and payment tracking, live notifications, in-app chat, and announcement management.",
@@ -1019,7 +1249,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "image-to-video",
-    index: "06",
+    index: "07",
     title: "Agentic Image-to-Video Generation Platform",
     cardDescription:
       "An AI tool that turns a still image into a short video by detecting elements like water, smoke, or clouds and animating them realistically.",
@@ -1205,7 +1435,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "namo-sewa",
-    index: "07",
+    index: "08",
     title: "Namo Sewa Portal",
     cardDescription:
       "A volunteer management and registration platform that streamlines onboarding, event participation, and coordination through one web portal.",
@@ -1422,7 +1652,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "rag-chatbot",
-    index: "08",
+    index: "09",
     title: "Assistly — AI Chatbot & RAG System",
     cardDescription:
       "An AI-powered chatbot that combines conversational memory, semantic retrieval, file context, and multi-model generation for context-aware answers.",
@@ -1670,7 +1900,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "video-automation",
-    index: "09",
+    index: "10",
     title: "AI-Powered Video Automation Platform",
     cardDescription:
       "An automation pipeline that finds vehicle listings, creates marketing content and voiceovers, and publishes videos without manual editing.",
@@ -1855,7 +2085,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "wallet-billing",
-    index: "10",
+    index: "11",
     title: "Django Wallet-Based Session Billing System",
     cardDescription:
       "Independent technical assessment: a prepaid wallet system that tracks session usage minute by minute and prevents duplicate charges.",
@@ -2037,7 +2267,7 @@ window.PROJECT_DEEP_DIVES = [
   },
   {
     id: "marketplace-automation",
-    index: "11",
+    index: "12",
     title: "Zenlite — Multi-Browser Marketplace Posting Automation",
     cardDescription:
       "Browser extensions I built for Chrome, Firefox, and Edge — sellers manage inventory in a React dashboard, and the extensions authenticate against a Node.js API and handle all marketplace posting automatically.",
