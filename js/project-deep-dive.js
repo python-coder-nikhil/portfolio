@@ -36,7 +36,12 @@
   const enhanceProjectCards = () => {
     const cards = [...document.querySelectorAll(".project-card")];
     cards.forEach((card, index) => {
-      const project = projects[index];
+      // Match by the slug rendered into the HTML so a stale cached
+      // project-data.js can never silently pair a card with the wrong
+      // deep dive. Cards without a slug fall back to DOM order.
+      const project = card.dataset.project
+        ? projects.find((p) => p.id === card.dataset.project)
+        : projects[index];
       if (!project) return;
 
       card.dataset.project = project.id;
